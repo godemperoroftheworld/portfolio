@@ -17,6 +17,8 @@
   --color-muted-foreground: var(--a-base-4);
   --color-border: var(--a-base-8);
   --color-primary: var(--a-primary);
+  --color-error: var(--a-danger);
+  --color-warning: var(--a-warning-dark);
 }
 
 @utility grid-icon-picker {

@@ -86,6 +86,7 @@ apostrophe({
     'lucide-icon-field': {},
     'icon-widget': {},
     'google-fonts': {},
+    'theme-editor': {},
     'apos-tailwind': {},
     webhook: {}
   }

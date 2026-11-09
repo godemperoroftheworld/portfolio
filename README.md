@@ -179,15 +179,21 @@ A saved widget stores the area key as `widget.type`. A registry key written with
 - Do not add component styles to `main.css`.
 - Tailwind scans source files for literal class names. Avoid constructing class names dynamically.
 
-The default theme uses daisyUI's built-in `light` and `dark` themes. To customise, add a `@plugin "daisyui/theme"` block in `main.css`.
+The default theme uses daisyUI's built-in `light` and `dark` themes. Use Global → Appearance → Theme to customise them, or add a `@plugin "daisyui/theme"` block in `main.css` for a build-time theme.
 
 Tailwind and Reka UI are also available to admin UI extensions under `backend/modules/*/ui/apos`.
 
-### Appearance
+### Theme editor
 
-Global → Appearance controls the heading, body, optional accent, and optional monospace fonts.
+Global → Appearance → Theme is based on the daisyUI theme generator. It edits the `light` and `dark` palettes in tabs with a live preview covering semantic colours, radius, border width, and effects. It supports some daisyUI presets
 
-The fields use a searchable Google Fonts combobox backed by the Google Fonts Developer API. Create a Google Cloud API key with the Google Fonts Developer API enabled and add it to `backend/.env`.
+The editor stores overriden values on the Global document as JSON. At render time `frontend/src/components/ThemeStyles.astro` turns them into CSS variable overrides for daisyUI's built-in themes, so changing the theme does not require a Tailwind rebuild. Blank fields inherit defaults.
+
+Because the overrides are emitted with the page, static builds bake in the theme at build time. Republish after changing it.
+
+### Fonts
+
+Global → Appearance also controls the heading, body, optional accent, and optional monospace fonts. The fields use a searchable Google Fonts combobox backed by the Google Fonts Developer API. Create a Google Cloud API key with the Google Fonts Developer API enabled and add it to `backend/.env`.
 
 ```bash
 GOOGLE_FONTS_API_KEY=your-key

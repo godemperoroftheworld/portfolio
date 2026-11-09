@@ -18,5 +18,6 @@ public/css/master-*.less
 # ignore generated js
 app.js
 modules/**/index.js
+modules/**/lib/**/*.js
 lib/**/*.js
 types/**/*.js

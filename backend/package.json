@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node app",
     "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test test/*.test.js",
     "lint": "eslint --fix .",
     "format": "prettier --write .",
     "dev": "tsc && concurrently -k -n tsc,apos \"tsc --watch --preserveWatchOutput\" \"cross-env nodemon\"",

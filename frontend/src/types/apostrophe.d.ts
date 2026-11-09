@@ -14,6 +14,7 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     navLinks?: { label?: string; [key: string]: unknown }[];
     socialLinks?: { network?: string; linkUrl?: string }[];
     // Appearance
+    theme?: string;
     headingFont?: string;
     bodyFont?: string;
     accentFont?: string;

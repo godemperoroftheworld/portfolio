@@ -1,0 +1,14 @@
+---
+import type { AposGlobal } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import { getThemeCss } from "@src/utils/theme";
+
+interface Props {
+  site?: AposGlobal;
+}
+
+const { site } = Astro.props;
+
+const themeCss = getThemeCss(site?.theme);
+---
+
+{themeCss && <style is:inline set:html={themeCss} />}

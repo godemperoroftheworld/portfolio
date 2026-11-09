@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar.astro";
 import SEO from "../components/SEO.astro";
 import Icons from "@src/components/Icons.astro";
 import Fonts from "@src/components/Fonts.astro";
+import ThemeStyles from "@src/components/ThemeStyles.astro";
 import "@src/styles/main.css";
 
 interface Props {
@@ -36,6 +37,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Fonts site={site} />
+    <ThemeStyles site={site} />
   </Fragment>
 
   <Fragment slot="standardHead">

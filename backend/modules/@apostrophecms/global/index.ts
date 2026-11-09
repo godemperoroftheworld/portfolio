@@ -88,6 +88,11 @@ export default {
           }
         }
       },
+      theme: {
+        type: 'siteTheme',
+        label: 'Theme',
+        help: 'Customise the daisyUI light and dark colour palettes, radius, and component effects. Leave a token blank to use its daisyUI default.'
+      },
       headingFont: {
         ...googleFontField,
         label: 'Heading font',
@@ -120,7 +125,7 @@ export default {
       },
       appearance: {
         label: 'Appearance',
-        fields: ['headingFont', 'bodyFont', 'accentFont', 'monoFont']
+        fields: ['theme', 'headingFont', 'bodyFont', 'accentFont', 'monoFont']
       }
     }
   }
