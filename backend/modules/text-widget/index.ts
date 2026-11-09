@@ -20,7 +20,9 @@ const typographyStyles: AposStyleField = {
         choices: [
           { label: 'Default', value: '' },
           { label: 'Heading', value: 'font-heading' },
-          { label: 'Body', value: 'font-body' }
+          { label: 'Body', value: 'font-body' },
+          { label: 'Accent', value: 'font-accent' },
+          { label: 'Monospace', value: 'font-mono' }
         ]
       },
       size: {

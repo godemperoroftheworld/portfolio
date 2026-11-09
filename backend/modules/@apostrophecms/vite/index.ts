@@ -1,7 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
 
-// The admin UI Vite build does not load the project's PostCSS config, so it
-// needs Tailwind's Vite plugin injected directly.
+// Admin Vite build skips the project PostCSS config; inject Tailwind here.
 export default {
   extendMethods() {
     return {

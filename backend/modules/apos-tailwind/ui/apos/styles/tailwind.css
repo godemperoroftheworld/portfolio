@@ -1,9 +1,24 @@
 @layer theme, base, components, utilities;
 
+/* Skip preflight */
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css';
 
-/* Preflight is intentionally omitted so Apostrophe's admin styles are not reset. */
 @source "../../../..";
-/* Avoid generating utilities for Apostrophe's own admin UI classes. */
+/* Exclude apostrophe cms core stuff */
 @source not "../../../../@apostrophecms";
+
+/* Map tailwind -> admin theme */
+@theme {
+  --color-foreground: var(--a-text-primary);
+  --color-popover: var(--a-background-primary);
+  --color-popover-foreground: var(--a-text-primary);
+  --color-muted: var(--a-base-9);
+  --color-muted-foreground: var(--a-base-4);
+  --color-border: var(--a-base-8);
+  --color-primary: var(--a-primary);
+}
+
+@utility grid-icon-picker {
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+}

@@ -1,5 +1,10 @@
-import type { ModuleDefinition } from 'apostrophe';
+import type { AposField, ModuleDefinition } from 'apostrophe';
 import { link } from '../../../lib/link.js';
+
+const googleFontField = {
+  type: 'google-font',
+  max: 100
+} satisfies AposField;
 
 export default {
   fields: {
@@ -82,6 +87,26 @@ export default {
             }
           }
         }
+      },
+      headingFont: {
+        ...googleFontField,
+        label: 'Heading font',
+        help: 'Pick a Google Fonts family. Leave blank to use the system font stack.'
+      },
+      bodyFont: {
+        ...googleFontField,
+        label: 'Body font',
+        help: 'Pick a Google Fonts family. Leave blank to use the system font stack.'
+      },
+      accentFont: {
+        ...googleFontField,
+        label: 'Accent font (optional)',
+        help: 'Used by the "font-accent" utility. Leave blank to inherit the body font.'
+      },
+      monoFont: {
+        ...googleFontField,
+        label: 'Monospace font (optional)',
+        help: 'Used by the "font-mono" utility. Leave blank to use the system monospace stack.'
       }
     },
     group: {
@@ -91,11 +116,11 @@ export default {
       },
       navigation: {
         label: 'Navigation',
-        fields: ['_logo', 'navLinks']
+        fields: ['_logo', 'navLinks', 'socialLinks']
       },
-      social: {
-        label: 'Social',
-        fields: ['socialLinks']
+      appearance: {
+        label: 'Appearance',
+        fields: ['headingFont', 'bodyFont', 'accentFont', 'monoFont']
       }
     }
   }

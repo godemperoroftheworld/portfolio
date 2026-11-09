@@ -1,7 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
 
-// This module only ships admin UI assets. The Vite/Tailwind wiring lives in
-// modules/@apostrophecms/vite/index.ts.
+// Admin UI assets only; Vite/Tailwind wiring lives in @apostrophecms/vite.
 export default {
   options: {
     label: 'Admin UI Tailwind'

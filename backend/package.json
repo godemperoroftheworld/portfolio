@@ -49,6 +49,7 @@
     "apostrophe": "^4.34.0",
     "cross-env": "^10.1.0",
     "dotenv": "^17.4.2",
+    "reka-ui": "^2.11.0",
     "tailwindcss": "^4.3.5",
     "vite": "^6.4.6"
   },

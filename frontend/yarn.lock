@@ -902,12 +902,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify-icons/ph@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@iconify-icons/ph@npm:2.0.0"
+"@iconify-json/lucide@npm:^1.2.152":
+  version: 1.2.152
+  resolution: "@iconify-json/lucide@npm:1.2.152"
   dependencies:
     "@iconify/types": "npm:*"
-  checksum: 10c0/6404964c54400fd4288907f6330b1168dfc8ad8273aa42295d2cec326527345196f4c41238e4bb71b495d9b1c7c791e4c061f4648b388abe9dd77412b8ab3883
+  checksum: 10c0/9cc4755068495ec276388145a91a335cf927e74a68198417cf7251fee3542ae9a9e12101e2de200bc24d79e473699506b58c2139fbb83f6b9b640a13a33c9cda
   languageName: node
   linkType: hard
 
@@ -2050,7 +2050,7 @@ __metadata:
     "@astrojs/cloudflare": "npm:^14.4.2"
     "@astrojs/node": "npm:^11.1.7"
     "@eslint/js": "npm:^10.0.1"
-    "@iconify-icons/ph": "npm:^2.0.0"
+    "@iconify-json/lucide": "npm:^1.2.152"
     "@iconify-json/ph": "npm:^1.2.2"
     "@tailwindcss/typography": "npm:^0.5.20"
     "@tailwindcss/vite": "npm:^4.3.3"

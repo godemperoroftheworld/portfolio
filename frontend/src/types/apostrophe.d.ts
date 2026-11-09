@@ -13,6 +13,11 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     _logo?: Record<string, unknown>[];
     navLinks?: { label?: string; [key: string]: unknown }[];
     socialLinks?: { network?: string; linkUrl?: string }[];
+    // Appearance
+    headingFont?: string;
+    bodyFont?: string;
+    accentFont?: string;
+    monoFont?: string;
     // SEO
     seoSiteCanonicalUrl: string;
     seoSocialProfiles: string;

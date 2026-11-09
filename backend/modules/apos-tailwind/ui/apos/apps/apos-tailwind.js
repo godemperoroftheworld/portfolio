@@ -1,4 +1,4 @@
 import '../styles/tailwind.css';
 
-// include tailwind in admin bundle
+// Bundle Tailwind for the admin UI.
 export default function aposTailwind() {}

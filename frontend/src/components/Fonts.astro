@@ -1,0 +1,42 @@
+---
+import type { AposGlobal } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import { getFontStack, getGoogleFontsHref } from "@src/utils/fonts";
+
+interface Props {
+  site?: AposGlobal;
+}
+
+const { site } = Astro.props;
+
+const fontsHref = getGoogleFontsHref([
+  site?.headingFont,
+  site?.bodyFont,
+  site?.accentFont,
+  site?.monoFont,
+]);
+
+const stacks = {
+  heading: getFontStack(site?.headingFont),
+  body: getFontStack(site?.bodyFont),
+  accent: getFontStack(site?.accentFont),
+  mono: getFontStack(site?.monoFont, "mono"),
+};
+
+const fontCss = Object.entries(stacks)
+  .filter(([, stack]) => stack)
+  .map(([role, stack]) => `--site-font-${role}:${stack};`)
+  .join("");
+---
+
+{fontsHref && (
+  <>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href={fontsHref} />
+  </>
+)}
+{fontCss && <style is:inline set:html={`:root{${fontCss}}`} />}

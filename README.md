@@ -27,6 +27,12 @@ openssl rand -base64 32   # APOS_EXTERNAL_FRONT_KEY
 openssl rand -hex 32      # APOS_SESSION_SECRET
 ```
 
+Create the first user
+
+```bash
+cd backend && node app @apostrophecms/user:add yourusername admin
+```
+
 Start both apps:
 
 ```bash
@@ -35,8 +41,6 @@ yarn dev
 
 - Frontend: <http://localhost:4321>
 - CMS admin: <http://localhost:3000/login>
-
-Create the first admin user at the CMS login page. After that, edit content from the Astro frontend so in-context editing is available.
 
 ## Environment variables
 
@@ -57,6 +61,7 @@ Create the first admin user at the CMS login page. After that, edit content from
 | `APOS_DEFAULT_DB_ADAPTER` | Database adapter. Defaults to `sqlite`. |
 | `APOS_BASE_URL` | Public URL of the Astro frontend. Defaults to `http://localhost:4321`. |
 | `APOS_STATIC_BASE_URL` | Public URL used for static builds. Defaults to `http://localhost:4321`. |
+| `GOOGLE_FONTS_API_KEY` | Required for the Google Fonts picker in Global → Appearance. The key is used server-side only and the font list is cached for 24 hours. |
 
 ### Optional: S3-compatible uploads
 
@@ -175,6 +180,22 @@ A saved widget stores the area key as `widget.type`. A registry key written with
 - Tailwind scans source files for literal class names. Avoid constructing class names dynamically.
 
 The default theme uses daisyUI's built-in `light` and `dark` themes. To customise, add a `@plugin "daisyui/theme"` block in `main.css`.
+
+Tailwind and Reka UI are also available to admin UI extensions under `backend/modules/*/ui/apos`.
+
+### Appearance
+
+Global → Appearance controls the heading, body, optional accent, and optional monospace fonts.
+
+The fields use a searchable Google Fonts combobox backed by the Google Fonts Developer API. Create a Google Cloud API key with the Google Fonts Developer API enabled and add it to `backend/.env`.
+
+```bash
+GOOGLE_FONTS_API_KEY=your-key
+```
+
+Only the selected families are requested through a Google Fonts `<link>` at render time; no font files are bundled into the frontend. Leaving a font blank falls back to the system stack, and the accent font falls back to the body font.
+
+Static builds bake the selected font links into the generated pages, so republish after changing them. If you add a Content Security Policy, allow `https://fonts.googleapis.com` in `style-src` and `https://fonts.gstatic.com` in `font-src`.
 
 ## Media
 
