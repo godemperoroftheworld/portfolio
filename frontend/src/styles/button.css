@@ -1,0 +1,25 @@
+@utility btn {
+  @apply font-normal transition-all duration-300;
+
+  &:not(.btn-ghost, .btn-outline) {
+    @apply border border-base-300 shadow-sm;
+  }
+
+  &:hover {
+    @apply -translate-y-0.5;
+  }
+}
+
+@utility btn-ghost {
+  &:hover {
+    @apply border-transparent bg-transparent text-primary shadow-none;
+  }
+}
+
+@utility btn-outline {
+  @apply text-base-content;
+
+  &:hover {
+    @apply shadow-sm;
+  }
+}

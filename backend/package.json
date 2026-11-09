@@ -1,0 +1,77 @@
+{
+  "name": "astro-cms-quickstart-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ApostropheCMS backend for the Astro CMS Quickstart.",
+  "main": "app.js",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node app",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --fix .",
+    "format": "prettier --write .",
+    "dev": "tsc && concurrently -k -n tsc,apos \"tsc --watch --preserveWatchOutput\" \"cross-env nodemon\"",
+    "build": "tsc && cross-env NODE_ENV=production node app @apostrophecms/asset:build",
+    "serve": "cross-env NODE_ENV=production PORT=3000 node app",
+    "release": "yarn install && yarn build && yarn migrate",
+    "migrate": "cross-env NODE_ENV=production node app @apostrophecms/migration:migrate"
+  },
+  "nodemonConfig": {
+    "delay": 1000,
+    "verbose": true,
+    "watch": [
+      "./app.js",
+      "./modules/**/*",
+      "./lib/**/*.js",
+      "./views/**/*.html"
+    ],
+    "ignoreRoot": [
+      ".git"
+    ],
+    "ignore": [
+      "**/ui/apos/",
+      "**/ui/src/",
+      "**ui/public/",
+      "locales/*.json",
+      "public/uploads/",
+      "public/apos-frontend/*.js",
+      "data/"
+    ],
+    "ext": "json, js, html, scss, vue"
+  },
+  "dependencies": {
+    "@apostrophecms/seo": "^1.7.1",
+    "@apostrophecms/sitemap": "^1.5.1",
+    "@apostrophecms/vite": "^1.1.0",
+    "@iconify-json/lucide": "^1.2.152",
+    "@tailwindcss/vite": "^4.3.5",
+    "apostrophe": "^4.34.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "concurrently": "^10.0.6",
+    "eslint": "^10.12.0",
+    "eslint-config-apostrophe": "^6.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "nodemon": "^3.0.1",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vue-eslint-parser": "^10.4.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher": true,
+    "better-sqlite3": true,
+    "esbuild": true,
+    "fsevents": true,
+    "sharp": true,
+    "unrs-resolver": true,
+    "vue-demi": true
+  },
+  "packageManager": "yarn@4.18.1"
+}

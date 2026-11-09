@@ -1,0 +1,162 @@
+---
+import { Icon } from "astro-icon/components";
+import {
+  getAttachmentUrl,
+  getAttachmentSrcset,
+  getWidth,
+  getHeight,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import Icons from "./Icons.astro";
+import NavbarItem from "./NavbarItem.astro";
+import type { NavLink, SocialLink } from "../utils/link";
+import LangPicker from "@src/components/LangPicker.astro";
+import type { AposLocale } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+
+interface Props {
+  siteTitle?: string;
+  logo?: any;
+  homeHref?: string;
+  links: NavLink[];
+  socials: SocialLink[];
+  i18n: AposLocale;
+  localizations: AposLocale[];
+}
+
+const {
+  homeHref = "/",
+  siteTitle,
+  logo,
+  links,
+  socials,
+  i18n,
+  localizations,
+} = Astro.props;
+
+const logoSrc = logo ? getAttachmentUrl(logo) : null;
+const logoAlt = logo?.alt || logo?.attachment?._alt || siteTitle;
+const title = siteTitle || "Astro CMS Quickstart";
+---
+
+<nav
+  class="navbar top-0 h-24 justify-between border-b border-base-200 bg-base-100 [&_a]:rounded-box"
+  aria-label="Main navigation"
+>
+  <div class="navbar-start min-w-fit">
+    <a class="btn btn-ghost font-heading text-3xl" href={homeHref}>
+      {logoSrc ? (
+        <img
+          src={logoSrc}
+          alt={logoAlt}
+          class="h-12 w-auto"
+          srcset={getAttachmentSrcset(logo)}
+          width={getWidth(logo)}
+          height={getHeight(logo)}
+          decoding="async"
+        />
+      ) : (
+        title
+      )}
+    </a>
+  </div>
+
+  <div class="navbar-center max-md:hidden">
+    <ul class="menu menu-horizontal gap-2 menu-lg">
+      {links.map((link) => <NavbarItem link={link} />)}
+    </ul>
+  </div>
+
+  <div class="navbar-end">
+    <div class="group md:hidden">
+      <button
+        type="button"
+        id="mobile-menu"
+        class="btn swap btn-square swap-rotate btn-ghost"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+      >
+        <Icon
+          name="ph:list"
+          class="size-8 swap-off"
+          aria-hidden="true"
+          focusable="false"
+        />
+        <Icon
+          name="ph:x"
+          class="size-8 swap-on"
+          aria-hidden="true"
+          focusable="false"
+        />
+      </button>
+      <div
+        id="mobile-menu-panel"
+        class="fixed top-24 left-0 hidden h-[calc(100svh-6rem)] w-dvw origin-top scale-95 flex-col items-center gap-8 rounded-box bg-base-100 p-8 opacity-0 transition transition-discrete duration-200 starting:group-data-[open]:scale-95 starting:group-data-[open]:opacity-0 motion-reduce:transition-none group-data-[open]:flex group-data-[open]:scale-100 group-data-[open]:opacity-100"
+      >
+        {localizations.length > 1 && (
+          <LangPicker
+            class="mx-auto select-lg"
+            i18n={i18n}
+            localizations={localizations}
+          />
+        )}
+
+        {socials.length > 0 && (
+          <Icons
+            socials={socials}
+            class="flex justify-center gap-4"
+            iconClass="size-10"
+            label="Social media"
+          />
+        )}
+
+        <ul class="menu w-72 gap-4 menu-xl p-0">
+          {links.map((link) => <NavbarItem link={link} wide />)}
+        </ul>
+      </div>
+    </div>
+    {socials.length > 0 && (
+      <Icons socials={socials} class="gap-2 max-xl:hidden" label="Social media" />
+    )}
+    {localizations.length > 1 && (
+      <LangPicker
+        class="ml-4 select-sm max-md:hidden"
+        i18n={i18n}
+        localizations={localizations}
+      />
+    )}
+  </div>
+</nav>
+
+<script>
+  const setMenuOpen = (open: boolean) => {
+    const toggle = document.getElementById("mobile-menu");
+    const group = toggle?.closest<HTMLElement>(".group");
+    if (!toggle || !group) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.classList.toggle("swap-active", open);
+    group.toggleAttribute("data-open", open);
+  };
+
+  document.addEventListener("click", (event) => {
+    const toggle = (event.target as Element | null)?.closest("#mobile-menu");
+    if (!toggle) return;
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const toggle = document.getElementById("mobile-menu");
+    if (toggle?.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  @media (width < 48rem) {
+    :global(html:has(#mobile-menu[aria-expanded="true"])) {
+      overflow: hidden;
+    }
+  }
+</style>

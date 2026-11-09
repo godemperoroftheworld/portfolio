@@ -1,0 +1,48 @@
+---
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import { getLinkPath, opensInNewTab } from "../utils/link";
+
+const { widget = {} } = Astro.props;
+
+const isDisabled = widget.isDisabled === true;
+const attrs = stylesAttributes(widget, {
+  class: [
+    "btn flex uppercase tracking-wider",
+    isDisabled && "btn-disabled",
+  ]
+    .filter(Boolean)
+    .join(" "),
+});
+const href = getLinkPath(widget);
+const newTab = opensInNewTab(widget.linkTarget);
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<a
+  {...attrs}
+  href={isDisabled ? undefined : href}
+  target={newTab && !isDisabled ? "_blank" : undefined}
+  rel={newTab && !isDisabled ? "noopener noreferrer" : undefined}
+  aria-disabled={isDisabled ? "true" : undefined}
+  tabindex={isDisabled ? -1 : undefined}
+>
+  {widget.label || ""}
+</a>
+
+<style>
+  .btn {
+    min-width: fit-content;
+  }
+</style>
+
+<style is:global>
+  @media (min-width: 16rem) {
+    .apos-area-widget-wrapper[data-apos-test="widget:button"] .btn-wide {
+      width: 16rem;
+      min-width: fit-content;
+    }
+  }
+</style>

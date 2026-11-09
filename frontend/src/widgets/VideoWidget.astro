@@ -1,0 +1,46 @@
+---
+import { aposFetch } from "@apostrophecms/apostrophe-astro/helpers/server";
+
+const { widget = {} } = Astro.props;
+const placeholder = widget?.aposPlaceholder === true;
+const videoUrl = placeholder ? "https://youtu.be/Q5UX9yexEyM" : widget?.video?.url;
+
+let embedHtml = "";
+let aspectRatio = "16 / 9";
+
+if (videoUrl) {
+  try {
+    const query = new URLSearchParams({ url: videoUrl });
+    const response = await aposFetch(
+      `/api/v1/@apostrophecms/oembed/query?${query}`,
+    );
+
+    if (response.ok) {
+      const result = await response.json();
+      embedHtml = result.html ?? "";
+
+      if (result.width && result.height) {
+        aspectRatio = `${result.width} / ${result.height}`;
+      }
+    }
+  } catch {}
+}
+---
+
+{videoUrl &&
+  (embedHtml ? (
+    <div
+      class="relative w-full overflow-hidden rounded-box [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:size-full"
+      style={{ aspectRatio }}
+      set:html={embedHtml}
+    />
+  ) : (
+    <a
+      class="link link-primary"
+      href={videoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Watch video
+    </a>
+  ))}

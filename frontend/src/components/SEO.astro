@@ -1,0 +1,57 @@
+---
+import type {
+  AposGlobal,
+  AposLocale,
+  AposPage,
+} from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+
+interface Props {
+  global: AposGlobal;
+  page?: AposPage;
+  localizations?: AposLocale[];
+}
+
+const { global, page, localizations = [] } = Astro.props;
+
+const DEFAULT_LOCALE = "en";
+
+const siteName = global.seoSiteName;
+const description = global.seoSiteDescription;
+
+const siteUrl = global.seoSiteCanonicalUrl;
+
+const toCanonicalUrl = (href: string) => {
+  try {
+    return new URL(href, siteUrl).href.replace(/\/+$/, "");
+  } catch {
+    return href;
+  }
+};
+
+const canonicalUrl = toCanonicalUrl(page?._url ?? siteUrl);
+
+const alternates = localizations
+  .filter((localization) => localization.available && localization._url)
+  .map((localization) => ({
+    hreflang: localization.locale,
+    href: toCanonicalUrl(localization._url as string),
+  }));
+
+const defaultHref = alternates.find(
+  (alternate) => alternate.hreflang === DEFAULT_LOCALE,
+)?.href;
+---
+
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{alternates.length > 1 &&
+  alternates.map((alternate) => (
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  ))}
+{defaultHref && (
+  <link rel="alternate" hreflang="x-default" href={defaultHref} />
+)}
+<meta property="og:type" content="website" />
+{page?.title && <meta property="og:title" content={page.title ?? siteName} />}
+{siteName && <meta property="og:site_name" content={siteName} />}
+{description && <meta property="og:description" content={description} />}
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}

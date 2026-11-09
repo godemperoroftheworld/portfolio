@@ -1,0 +1,45 @@
+---
+import type { AposLocale } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+
+interface Props {
+  class?: string;
+  i18n: AposLocale;
+  localizations?: AposLocale[];
+}
+
+const { class: className, i18n, localizations = [] } = Astro.props;
+
+const otherLocalizations = localizations.filter(
+  (localization) => localization.locale !== i18n.locale,
+);
+---
+
+<select
+  class:list={["lang-picker select w-fit", className]}
+  aria-label="Language"
+>
+  <option value={i18n.locale} selected>
+    {i18n.label}
+  </option>
+  {otherLocalizations.map((localization) => (
+    <option value={localization.locale} data-url={localization.homePageUrl}>
+      {localization.label}
+    </option>
+  ))}
+</select>
+
+<script>
+  const selects = document.querySelectorAll<HTMLSelectElement>(".lang-picker");
+
+  const navigate = (select: HTMLSelectElement) => {
+    const selected = select.selectedOptions[0];
+    const url = selected?.dataset.url;
+    if (url) {
+      window.location.href = url;
+    }
+  };
+
+  selects.forEach((select) =>
+    select.addEventListener("change", () => navigate(select)),
+  );
+</script>

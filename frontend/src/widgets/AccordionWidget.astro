@@ -1,0 +1,34 @@
+---
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+
+interface Widget {
+  title?: string;
+  body?: Record<string, unknown>;
+  defaultOpen?: boolean;
+  _id?: string;
+}
+interface Props {
+  widget: Widget;
+}
+
+const { widget = {} } = Astro.props;
+
+const attrs = stylesAttributes(widget, {
+  class:
+    "collapse bg-base-100 border border-base-300 open:border-accent transition-colors",
+});
+const id = `accordion-${widget._id ?? 0}`;
+const open = widget.defaultOpen !== false;
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<details {...attrs} open={open} name={id}>
+  <summary class="collapse-title font-semibold">{widget.title}</summary>
+  <div class="collapse-content prose max-w-full text-sm">
+    {widget.body && <AposArea area={widget.body} />}
+  </div>
+</details>

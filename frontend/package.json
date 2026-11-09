@@ -1,0 +1,57 @@
+{
+  "name": "astro-cms-quickstart-frontend",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Astro frontend for the Astro CMS Quickstart.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "lint": "eslint --fix .",
+    "format": "prettier --write .",
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:worker": "patch-package && APOS_BUILD=worker astro build",
+    "build:static": "APOS_BUILD=static astro build",
+    "preview": "astro preview",
+    "serve": "HOST=0.0.0.0 PORT=4321 node ./dist/server/entry.mjs",
+    "deploy": "wrangler deploy --config ./dist/server/wrangler.json",
+    "deploy:static": "wrangler deploy --config wrangler-static.jsonc",
+    "preview:static": "APOS_BUILD=static astro preview",
+    "astro": "astro",
+    "generate-types": "wrangler types"
+  },
+  "dependencies": {
+    "@apostrophecms/apostrophe-astro": "^1.17.0",
+    "@astrojs/cloudflare": "^14.4.2",
+    "@astrojs/node": "^11.1.7",
+    "@iconify-json/lucide": "^1.2.152",
+    "@iconify-json/ph": "^1.2.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.4.0",
+    "astro-icon": "^1.2.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^26.6.5",
+    "daisyui": "^5.7.50",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-better-tailwindcss": "^4.9.1",
+    "eslint-plugin-jsx-a11y-x": "^0.2.0",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.1",
+    "tailwind-animations": "^1.0.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^8.3.5",
+    "wrangler": "^4.152.0"
+  },
+  "packageManager": "yarn@4.18.1"
+}

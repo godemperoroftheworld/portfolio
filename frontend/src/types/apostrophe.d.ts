@@ -1,0 +1,61 @@
+declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
+  export interface AposPage {
+    title?: string;
+    type?: string;
+    _url?: string;
+    _children?: AposPage[];
+    // Other
+    [key: string]: unknown;
+  }
+
+  export interface AposGlobal {
+    siteTitle?: string;
+    _logo?: Record<string, unknown>[];
+    navLinks?: { label?: string; [key: string]: unknown }[];
+    socialLinks?: { network?: string; linkUrl?: string }[];
+    // SEO
+    seoSiteCanonicalUrl: string;
+    seoSocialProfiles: string;
+    seoJsonLdOrganization: string;
+    seoSiteDescription: string;
+    seoSiteName: string;
+    llmsTxtSelection: string;
+    robotsTxtSelection: string;
+    robotsAISelective: string[];
+    // Other
+    [key: string]: unknown;
+  }
+
+  export interface AposLocale {
+    locale: string;
+    label: string;
+    homePageUrl: string;
+    available?: boolean;
+    current?: boolean;
+    title?: string;
+    direction?: string;
+    _url?: string;
+  }
+
+  export interface AposData {
+    page?: AposPage;
+    home?: AposPage;
+    global?: AposGlobal;
+    locale?: string;
+    i18n: AposLocale;
+    localizations?: Array<AposLocale>;
+    piece?: Record<string, unknown>;
+    user?: Record<string, unknown> | null;
+    query?: Record<string, unknown>;
+    redirect?: boolean;
+    url?: string;
+    status?: number;
+    notFound?: boolean;
+    template?: string;
+    aposResponseHeaders?: Headers;
+    errorFetchingPage?: unknown;
+    [key: string]: unknown;
+  }
+
+  export default function aposPageFetch(request: Request): Promise<AposData>;
+}

@@ -1,0 +1,102 @@
+import type { ModuleDefinition } from 'apostrophe';
+import { link } from '../../../lib/link.js';
+
+export default {
+  fields: {
+    add: {
+      siteTitle: {
+        type: 'string',
+        label: 'Site Title',
+        required: true
+      },
+      _logo: {
+        type: 'relationship',
+        withType: '@apostrophecms/image',
+        label: 'Logo',
+        help: 'Shown in the navbar in place of the site title.',
+        max: 1
+      },
+      navLinks: {
+        type: 'array',
+        label: 'Navigation Links',
+        help: 'Shown in the navbar, in order. Add a link to a page, a file, or any external URL.',
+        min: 0,
+        max: 10,
+        fields: {
+          add: {
+            label: {
+              type: 'string',
+              label: 'Label',
+              required: true
+            },
+            ...link,
+            children: {
+              type: 'array',
+              label: 'Sub-links',
+              help: 'Links shown in a dropdown under this item. The parent link still navigates; the arrow button opens the dropdown.',
+              min: 0,
+              max: 10,
+              fields: {
+                add: {
+                  label: {
+                    type: 'string',
+                    label: 'Label',
+                    required: true
+                  },
+                  ...link
+                }
+              }
+            }
+          }
+        }
+      },
+      socialLinks: {
+        type: 'array',
+        label: 'Social Links',
+        help: 'Icons shown beside the navigation links. The icon is chosen by network.',
+        min: 0,
+        max: 10,
+        fields: {
+          add: {
+            network: {
+              type: 'select',
+              label: 'Network',
+              choices: [
+                { label: 'Instagram', value: 'instagram' },
+                { label: 'Facebook', value: 'facebook' },
+                { label: 'TikTok', value: 'tiktok' },
+                { label: 'X', value: 'x' },
+                { label: 'YouTube', value: 'youtube' },
+                { label: 'Threads', value: 'threads' },
+                { label: 'Pinterest', value: 'pinterest' },
+                { label: 'Spotify', value: 'spotify' },
+                { label: 'Email', value: 'email' },
+                { label: 'Other', value: 'other' }
+              ],
+              def: 'instagram'
+            },
+            linkUrl: {
+              type: 'url',
+              label: 'URL',
+              required: true
+            }
+          }
+        }
+      }
+    },
+    group: {
+      basics: {
+        label: 'Site',
+        fields: ['siteTitle']
+      },
+      navigation: {
+        label: 'Navigation',
+        fields: ['_logo', 'navLinks']
+      },
+      social: {
+        label: 'Social',
+        fields: ['socialLinks']
+      }
+    }
+  }
+} satisfies ModuleDefinition;

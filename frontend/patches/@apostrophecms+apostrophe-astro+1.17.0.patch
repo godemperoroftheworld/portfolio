@@ -1,0 +1,254 @@
+# Replaces `undici` (and `zlib`) in the SSR proxy path with the platform
+# `fetch`, otherwise it busts the cloudflare worker
+diff --git a/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js b/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
+index 70078ad..a999a27 100644
+--- a/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
++++ b/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
+@@ -18,7 +18,6 @@
+ // next request; this gracefully handles any boot racing conditions. A host the
+ // backend does not serve (a non-JSON answer, e.g. a multisite orphan) is
+ // remembered briefly instead.
+-import { request } from 'undici';
+ import { logError } from './log.js';
+ 
+ import { defineMiddleware } from 'astro:middleware';
+@@ -74,33 +73,34 @@ async function fetchManifest(host) {
+     'apos-external-front-key': EXTERNAL_FRONT_KEY
+   };
+   if (host) {
+-    headers.host = host;
++    // `fetch` derives Host from the URL and cannot override it, so the
++    // original host is forwarded separately.
++    headers['x-forwarded-host'] = host;
+   }
+-  // `fetch` never sends a custom Host; undici's `request` does.
+-  const res = await request(url.href, { headers });
+-  const ok = res.statusCode >= 200 && res.statusCode < 300;
+-  const isJson = (res.headers['content-type'] || '').includes('json');
++  const res = await fetch(url.href, { headers });
++  const ok = res.status >= 200 && res.status < 300;
++  const isJson = (res.headers.get('content-type') || '').includes('json');
+   if (!ok || !isJson) {
+-    await res.body.dump().catch(() => {});
++    await res.body?.cancel().catch(() => {});
+   }
+   // Only Apostrophe's own 404 is JSON. Any other 404 (e.g. a multisite orphan
+   // for an unknown host) must not count towards disabling the feature.
+-  if (res.statusCode === 404 && isJson) {
++  if (res.status === 404 && isJson) {
+     const err = new Error('literal-routes endpoint not found (404)');
+     err.notFound = true;
+     throw err;
+   }
+   if (!isJson) {
+     const err = new Error(
+-      `literal-routes manifest not served for host ${host || '(none)'} (${res.statusCode})`
++      `literal-routes manifest not served for host ${host || '(none)'} (${res.status})`
+     );
+     err.unknownHost = true;
+     throw err;
+   }
+   if (!ok) {
+-    throw new Error(`literal-routes manifest fetch failed (${res.statusCode})`);
++    throw new Error(`literal-routes manifest fetch failed (${res.status})`);
+   }
+-  const { patterns, scope } = await res.body.json();
++  const { patterns, scope } = await res.json();
+   return {
+     matchers: (patterns || []).map(toRegExp),
+     scope
+diff --git a/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js b/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
+index 3c5f288..192072d 100644
+--- a/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
++++ b/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
+@@ -1,30 +1,12 @@
+ import config from 'apostrophe-astro-config/config';
+-import { request } from 'undici';
+-import zlib from 'zlib';
+-import { promisify } from 'util';
+-import { logError, logWarn } from './log.js';
+-
+-// Promisify zlib functions
+-const gunzipAsync = promisify(zlib.gunzip);
+-const inflateAsync = promisify(zlib.inflate);
+-const brotliDecompressAsync = promisify(zlib.brotliDecompress);
++import { logError } from './log.js';
+ 
+ const excludedHeadersLower = new Set(config.excludeRequestHeaders?.map(h => h.toLowerCase()) || []);
+-
+-function looksLikeChunkedEncoding(buffer) {
+-  const str = buffer.toString('utf8');
+-
+-  // chunked responses start with a hex line followed by \r\n
+-  // and end with "0\r\n\r\n"
+-  const startsWithHex = /^[0-9a-fA-F]+\r\n/.test(str);
+-  const endsWithTerminator = /0\r\n\r\n$/.test(str);
+-
+-  return startsWithHex && endsWithTerminator;
+-}
++const hopByHopHeaders = new Set([ 'connection', 'upgrade', 'host' ]);
++const noBodyStatuses = new Set([ 204, 205, 304 ]);
+ 
+ export default async function aposResponse(req) {
+   try {
+-    // Host header should not contain the protocol or a path
+     const host = req.headers.get('host');
+     if (host?.includes('/')) {
+       return new Response('Invalid Host header', {
+@@ -33,130 +15,51 @@ export default async function aposResponse(req) {
+       });
+     }
+ 
+-    // Prepare URL for the backend request
+     const url = new URL(req.url);
+-
+-    const aposHost = config.aposHost;
+     let pathname = url.pathname;
+-
+-    // Apostrophe redirects prefix-only paths (e.g. `/my-prefix`) to
+-    // the trailing-slash form (`/my-prefix/`) with a 301.  During
+-    // static builds Astro may request the base path without the slash,
+-    // causing aposPageFetch to receive HTML instead of JSON.
+-    // Ensure a trailing slash when the pathname is exactly the prefix.
+     if (config.aposPrefix && pathname === config.aposPrefix) {
+       pathname += '/';
+     }
+ 
+-    const aposUrl = new URL(aposHost + pathname);
++    const aposUrl = new URL(config.aposHost + pathname);
+     aposUrl.search = url.search;
+ 
+-    // Headers that undici rejects unconditionally — strip them before
+-    // forwarding to the backend regardless of user configuration.
+-    // `Connection: Upgrade` and a bare `Upgrade` header both trigger
+-    // UND_ERR_INVALID_ARG in undici when passed through a proxy.
+-    const undiciRejectedHeaders = new Set([ 'connection', 'upgrade' ]);
+-
+-    // Prepare headers, excluding any specified in config
+-    const requestHeaders = {};
+-    for (const [name, value] of req.headers) {
++    const requestHeaders = new Headers();
++    for (const [ name, value ] of req.headers) {
+       const lower = name.toLowerCase();
+-      if (!excludedHeadersLower.has(lower) && !undiciRejectedHeaders.has(lower)) {
+-        requestHeaders[name] = value;
++      if (!excludedHeadersLower.has(lower) && !hopByHopHeaders.has(lower)) {
++        requestHeaders.set(name, value);
+       }
+     }
+-
+-    // Make the request to the backend
+-    const res = await request(aposUrl.href, {
+-      headers: requestHeaders,
+-      method: req.method,
+-      body: req.body
+-    });
+-    // Prepare response headers
+-    const responseHeaders = new Headers();
+-    Object.entries(res.headers).forEach(([key, value]) => {
+-      if (Array.isArray(value)) {
+-        value.forEach(v => responseHeaders.append(key, v));
+-      } else {
+-        responseHeaders.set(key, value);
+-      }
+-    });
+-
+-    const { headers, statusCode, ...rest } = res;
+-
+-    // Statuses we forward with no body: 204/304 carry none, and for
+-    // redirects (301/302/307/308) Location + Set-Cookie are all the client
+-    // needs. Dump the undici body so its socket returns to the pool, and
+-    // strip the entity headers that described it - a stale Content-Length
+-    // would make the client wait for bytes that never arrive.
+-    if ([204, 304, 301, 302, 307, 308].includes(statusCode)) {
+-      await res.body.dump().catch(() => {});
+-      responseHeaders.delete('content-length');
+-      responseHeaders.delete('content-encoding');
+-      responseHeaders.delete('transfer-encoding');
+-      return new Response(null, { ...rest, status: statusCode, headers: responseHeaders });
+-    }
+-
+-    // Check for content-encoding header
+-    const contentEncoding = res.headers['content-encoding'] || '';
+-
+-    // If no compression or HEAD/CONNECT request, return as-is
+-    if (!contentEncoding || req.method === 'HEAD' || req.method === 'CONNECT') {
+-      return new Response(res.body, { ...rest, status: statusCode, headers: responseHeaders });
++    if (host) {
++      requestHeaders.set('x-forwarded-host', host);
+     }
+ 
+-    // Parse and process content encodings
+-    const codings = contentEncoding.toLowerCase().split(',').map(x => x.trim());
++    const hasBody = ![ 'GET', 'HEAD' ].includes(req.method);
+ 
+-    try {
+-      // Get the body as an ArrayBuffer
+-      const bodyArrayBuffer = await res.body.arrayBuffer();
+-
+-      // Convert to Buffer for Node.js zlib functions
+-      let buffer = Buffer.from(bodyArrayBuffer);
+-
+-      // Apply decoders in order
+-      for (const coding of codings) {
+-        try {
+-          if (coding === 'gzip' || coding === 'x-gzip') {
+-            buffer = await gunzipAsync(buffer);
+-          } else if (coding === 'deflate') {
+-            buffer = await inflateAsync(buffer);
+-          } else if (coding === 'br') {
+-            buffer = await brotliDecompressAsync(buffer);
+-          }
+-          // Skip unknown encodings silently
+-        } catch (decompressError) {
+-          logError(decompressError);
+-          // If decompression fails, return original response
+-          return new Response(new Uint8Array(bodyArrayBuffer), {
+-            ...rest,
+-            status: statusCode,
+-            headers: responseHeaders
+-          });
+-        }
+-      }
++    const res = await fetch(aposUrl.href, {
++      method: req.method,
++      headers: requestHeaders,
++      body: hasBody ? req.body : undefined,
++      redirect: 'manual',
++      ...(hasBody ? { duplex: 'half' } : {})
++    });
+ 
+-      if (looksLikeChunkedEncoding(buffer)) {
+-        logWarn('Response appears to be chunked-encoded. undici may not have decoded it.');
+-      }
++    // `fetch` decompresses the body but leaves the entity headers describing
++    // the encoded payload, so those must not be forwarded.
++    const responseHeaders = new Headers(res.headers);
++    responseHeaders.delete('content-encoding');
++    responseHeaders.delete('content-length');
++    responseHeaders.delete('transfer-encoding');
+ 
+-      // Create response with decoded data and remove content-encoding header
+-      responseHeaders.delete('content-encoding');
++    const body = noBodyStatuses.has(res.status) ? null : res.body;
+ 
+-      return new Response(buffer, {
+-        ...rest,
+-        status: statusCode,
+-        headers: responseHeaders
+-      });
+-    } catch (bodyError) {
+-      logError(bodyError);
+-      // If we can't process the body, fall back to the original response
+-      return new Response(res.body, { ...rest, status: statusCode, headers: responseHeaders });
+-    }
++    return new Response(body, {
++      status: res.status,
++      headers: responseHeaders
++    });
+   } catch (error) {
+     logError(error);
+-    // Handle any unexpected errors
+     return new Response(`Server error: ${error.message}`, { status: 500 });
+   }
+ }

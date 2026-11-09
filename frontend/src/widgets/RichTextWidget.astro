@@ -1,0 +1,48 @@
+---
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+
+const { widget = {} } = Astro.props;
+const { content } = widget;
+
+const attrs = stylesAttributes(widget, {
+  class: "rich-text max-w-full",
+});
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<div {...attrs} set:html={content} />
+
+<style is:global>
+  .rich-text,
+  .ProseMirror {
+    h1 {
+      font-size: var(--prose-h1);
+      line-height: 1.05;
+    }
+    h2 {
+      font-size: var(--prose-h2);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--prose-h3);
+      line-height: 1.25;
+    }
+    h4 {
+      font-size: var(--prose-h4);
+      line-height: 1.35;
+    }
+    a {
+      text-decoration: underline;
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  .ProseMirror :last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
+
+const { widget = {} } = Astro.props;
+
+const linked = hasLink(widget);
+const attrs = stylesAttributes(widget, {
+  class: linked ? "transition-all hover:text-primary not-prose" : "not-prose",
+});
+const newTab = linked && opensInNewTab(widget.linkTarget);
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+{linked ? (
+  <a
+    {...attrs}
+    href={getLinkPath(widget)}
+    target={newTab ? "_blank" : undefined}
+    rel={newTab ? "noopener noreferrer" : undefined}
+  >
+    {widget.text || ""}
+  </a>
+) : (
+  <p {...attrs}>{widget.text || ""}</p>
+)}
+
+<style is:global>
+  .apos-area-widget-wrapper[data-area-label="Text"]
+    .apos-area-widget-rendered-widget
+    > div {
+    display: flex;
+  }
+</style>

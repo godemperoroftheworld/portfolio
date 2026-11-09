@@ -1,0 +1,76 @@
+---
+import {
+  getAttachmentUrl,
+  getAttachmentSrcset,
+  getFocalPoint,
+  getWidth,
+  getHeight,
+  slugify,
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import placeholderImg from "../../public/images/image-widget-placeholder.png";
+import Figure from "../components/Figure.astro";
+
+interface Link {
+  url: string;
+  title?: string;
+  target?: string;
+  rel?: string | null;
+}
+
+const { widget = {} } = Astro.props;
+const placeholder = widget?.aposPlaceholder;
+const imageObj = widget?._image?.[0];
+
+const src = placeholder ? placeholderImg.src : getAttachmentUrl(imageObj);
+
+const srcset = placeholder ? "" : getAttachmentSrcset(imageObj);
+const objectPosition = placeholder ? "center center" : getFocalPoint(imageObj);
+// Avoid layout shift when dimensions are missing.
+const width = imageObj ? getWidth(imageObj) : undefined;
+const height = imageObj ? getHeight(imageObj) : undefined;
+const aspectRatio = width && height ? `${width}/${height}` : undefined;
+
+const imageAttrs = stylesAttributes(widget, { class: "img-widget__image" });
+
+let link: Link | undefined = {
+  url: widget.linkHref,
+  title: widget.linkHrefTitle || widget.caption,
+  target: widget.linkTarget,
+  rel: null,
+};
+const image = {
+  src,
+  alt: imageObj?.alt || imageObj?.attachment?._alt || "",
+  style: imageAttrs.class,
+  inlineStyle: imageAttrs.style,
+  srcset,
+  objectPosition,
+  width,
+  height,
+  aspectRatio,
+};
+
+switch (widget.linkTo) {
+  case "none": {
+    link = undefined;
+    break;
+  }
+  case "_url": {
+    link.rel = widget.target === "_blank" ? "noopener noreferrer" : null;
+    break;
+  }
+  default: {
+    // slugify the linkTo value to reference the widget field.
+    const name = "_" + slugify(widget.linkTo);
+    const item = widget[name]?.[0];
+    link.url = item?._url;
+    link.title = widget.linkTitle || item?.title;
+    break;
+  }
+}
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<Figure image={image} link={link} caption={widget.caption} />

@@ -1,0 +1,11 @@
+:root {
+  --prose-h1: 3em;
+  --prose-h2: 2em;
+  --prose-h3: 1.5em;
+  --prose-h4: 1.25em;
+}
+
+.apos-rich-text-editor__editor .ProseMirror {
+  font-size: inherit;
+  line-height: inherit;
+}

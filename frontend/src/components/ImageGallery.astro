@@ -1,0 +1,99 @@
+---
+import type { HTMLAttributes } from "astro/types";
+export interface GalleryItem {
+  id: string;
+  src?: string;
+  srcset?: string;
+  alt?: string;
+  href?: string;
+  hidden?: boolean;
+  width?: number;
+  height?: number;
+  objectPosition?: string;
+}
+
+interface Props {
+  items: GalleryItem[];
+  layout?: "grid" | "carousel";
+  alignment?: string;
+  linkLabel?: string;
+  label?: string;
+}
+
+const {
+  items = [],
+  layout = "grid",
+  alignment,
+  linkLabel = "View image",
+  label = "Image gallery",
+} = Astro.props;
+
+const alignmentClasses: Record<string, string> = {
+  "carousel-start": "justify-start carousel-start",
+  "carousel-center": "md:justify-center carousel-center",
+  "carousel-end": "md:justify-end carousel-end",
+};
+const alignmentClass = alignmentClasses[alignment ?? "carousel-start"];
+
+const isCarousel = layout === "carousel";
+const carouselAttrs: HTMLAttributes<"div"> = isCarousel
+  ? { role: "region", "aria-label": label, tabindex: "0" }
+  : {};
+const slideClass = "carousel-item w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4";
+const galleryClass = isCarousel
+  ? `items-center carousel ${alignmentClass} w-full gap-4`
+  : "grid grid-cols-1 justify-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
+const tileClass =
+  "relative block h-fit overflow-hidden rounded-box bg-base-200";
+const imageClass =
+  "aspect-4/5 w-full object-cover transition-all group-hover:scale-110 text-transparent duration-300";
+
+const tiles = items.map((item, index) => ({
+  Tag: item.href ? "a" : "div",
+  item,
+  linkAttrs: item.href
+    ? {
+        href: item.href,
+        rel: "noopener noreferrer",
+        target: "_blank",
+        "aria-label": item.alt || `${linkLabel} ${index + 1}`,
+      }
+    : {},
+}));
+---
+
+<div class={galleryClass} {...carouselAttrs}>
+  {tiles.map(({ Tag, item, linkAttrs }) => (
+    <Tag
+      class:list={[tileClass, isCarousel && slideClass, item.href && "group"]}
+      style={{ opacity: item.hidden ? 0.5 : 1 }}
+      {...linkAttrs}
+    >
+      <div class="absolute size-full skeleton" aria-hidden="true" />
+      <img
+        src={item.src}
+        srcset={item.srcset}
+        sizes={item.srcset ? "auto" : undefined}
+        alt={item.alt ?? ""}
+        width={item.width}
+        height={item.height}
+        loading="lazy"
+        decoding="async"
+        class={imageClass}
+        style={{ objectPosition: item.objectPosition }}
+        onload="this.classList.add('loaded'); this.previousElementSibling?.remove()"
+      />
+    </Tag>
+  ))}
+</div>
+
+<style>
+  img {
+    &:not(.loaded) {
+      opacity: 0;
+    }
+    &.loaded {
+      opacity: 1;
+    }
+  }
+</style>

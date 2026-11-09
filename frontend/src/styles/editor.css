@@ -1,0 +1,27 @@
+body[data-apos-generated] {
+  --apos-chrome: 111px;
+}
+body[data-apos-generated] > div[data-apos-refreshable] {
+  @apply flex flex-col;
+}
+body[data-apos-generated] .enable-trig {
+  animation: none;
+}
+
+main {
+  & > div > div > .apos-area > .apos-areas-widgets-list {
+    @apply space-y-6 lg:space-y-8;
+  }
+}
+
+.apos-rich-text-editor__editor .ProseMirror {
+  @apply max-w-full;
+}
+.apos-modal__body .apos-rich-text-editor__editor .ProseMirror {
+  @apply prose-sm;
+}
+.apos-rich-text-editor,
+.ProseMirror,
+.apos-area .apos-area {
+  @apply p-0!;
+}

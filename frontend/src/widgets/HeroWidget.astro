@@ -1,0 +1,34 @@
+---
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+import {
+  stylesAttributes,
+  stylesElements,
+  getAttachmentUrl,
+  getFocalPoint,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+
+const { widget = {} } = Astro.props;
+
+const image = widget.background?._image?.[0];
+const backgroundStyle = image
+  ? `background-image: url('${getAttachmentUrl(image)}'); background-position: ${getFocalPoint(image)};`
+  : "";
+const attrs = stylesAttributes(widget, {
+  class: "hero mx-auto hero-height",
+  style: backgroundStyle,
+});
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<div {...attrs}>
+  <div class="hero-content max-w-5xl">
+    <AposArea area={widget.content} />
+  </div>
+</div>
+
+<style is:global>
+  .hero-content .prose {
+    font-size: inherit;
+    line-height: inherit;
+  }
+</style>

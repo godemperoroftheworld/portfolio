@@ -1,0 +1,73 @@
+---
+export interface Props {
+  image: {
+    src: string;
+    alt?: string | null;
+    style?: string | null;
+    srcset?: string;
+    objectPosition: string;
+    width?: number | string;
+    height?: number | string;
+    aspectRatio?: string;
+    inlineStyle?: string | null;
+  };
+  caption?: string;
+  link?: {
+    url: string;
+    title?: string | null;
+    target?: string | null;
+    rel?: string | null;
+  };
+  style?: string | null;
+}
+
+const { image, caption, link, style } = Astro.props;
+
+const imageStyle = [
+  `object-position: ${image.objectPosition};`,
+  image.aspectRatio ? `--aspect-ratio: ${image.aspectRatio};` : null,
+  image.inlineStyle || null,
+]
+  .filter(Boolean)
+  .join("");
+const linkLabel = link && !image.alt ? (link.title ?? undefined) : undefined;
+const linkRel =
+  link?.rel ?? (link?.target === "_blank" ? "noopener noreferrer" : undefined);
+---
+
+<figure class={style}>
+  {link ? (
+    <a
+      href={link.url}
+      title={link.title}
+      target={link.target}
+      rel={linkRel}
+      aria-label={linkLabel}
+    >
+      <img
+        class={image.style}
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        srcset={image.srcset}
+        style={imageStyle}
+        width={image.width}
+        height={image.height}
+      />
+    </a>
+  ) : (
+    <img
+      class={image.style}
+      src={image.src}
+      alt={image.alt}
+      loading="lazy"
+      decoding="async"
+      srcset={image.srcset}
+      style={imageStyle}
+      width={image.width}
+      height={image.height}
+    />
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

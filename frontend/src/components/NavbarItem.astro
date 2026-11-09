@@ -1,0 +1,141 @@
+---
+import { Icon } from "astro-icon/components";
+import type { NavLink } from "../utils/link";
+import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
+
+interface Props {
+  link: NavLink;
+  wide?: boolean;
+}
+
+const { link, wide } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const children = (link.children ?? []).filter(
+  (child) => child.label && hasLink(child),
+);
+const hasChildren = children.length > 0;
+
+const isCurrent = (item: NavLink, recur = true): boolean => {
+  if (
+    item.children?.length &&
+    recur &&
+    item.children.some((child) => isCurrent(child, false))
+  ) {
+    return true;
+  }
+  return Boolean(pathname && getLinkPath(item).endsWith(pathname));
+};
+
+const linkClasses = (item: NavLink) => [
+  "btn btn-ghost text-lg",
+  isCurrent(item, false) && "font-bold!",
+  isCurrent(item) && "border-transparent! bg-transparent! text-primary",
+  wide && "h-12 min-w-58",
+];
+
+const linkAttrs = (item: NavLink, extra = "") => {
+  const newTab = opensInNewTab(item.linkTarget as string[] | undefined);
+  const active = isCurrent(item);
+  const href = getLinkPath(item);
+
+  return {
+    href,
+    target: newTab ? "_blank" : undefined,
+    rel: newTab ? "noopener noreferrer" : undefined,
+    class: [linkClasses(item).filter(Boolean).join(" "), extra]
+      .filter(Boolean)
+      .join(" "),
+    "aria-current": active ? "page" : undefined,
+  };
+};
+
+const submenuId = `nav-submenu-${crypto.randomUUID()}`;
+---
+
+{hasChildren ? (
+  <li
+    class="group dropdown dropdown-end dropdown-bottom dropdown-hover flex! flex-row! items-center"
+    data-nav-dropdown
+  >
+    <a {...linkAttrs(link, "max-md:flex-1 md:pr-0")}>{link.label}</a>
+    <button
+      type="button"
+      class:list={[
+        "btn btn-ghost btn-sm",
+        "aria-expanded:text-primary aria-expanded:[&>svg]:rotate-180",
+        "max-md:absolute max-md:top-0 max-md:right-0 max-md:size-12 max-md:px-0 md:px-4",
+      ]}
+      aria-expanded="false"
+      aria-controls={submenuId}
+      aria-label={`${link.label} submenu`}
+      data-nav-dropdown-toggle
+    >
+      <Icon
+        name="ph:caret-down-bold"
+        class:list={[
+          "size-4 transition-all md:group-hover:rotate-180 max-md:size-6",
+          isCurrent(link) ? "text-primary" : "text-base-content",
+        ]}
+        aria-hidden="true"
+        focusable="false"
+      />
+    </button>
+    <ul
+      id={submenuId}
+      class="menu dropdown-content left-0 ms-0! mt-0! w-full min-w-fit rounded-box p-2 max-md:static! max-md:basis-full max-md:bg-base-200/50 md:bg-base-200"
+    >
+      {children.map((child) => (
+        <li>
+          <a {...linkAttrs(child)} style="padding-block: 0">
+            {child.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </li>
+) : (
+  <li>
+    <a {...linkAttrs(link)}>{link.label}</a>
+  </li>
+)}
+
+<script>
+  const close = (dropdown: HTMLElement) => {
+    dropdown.classList.remove("dropdown-open");
+    dropdown.classList.add("dropdown-close");
+    dropdown
+      .querySelector<HTMLButtonElement>("[data-nav-dropdown-toggle]")
+      ?.setAttribute("aria-expanded", "false");
+  };
+
+  document
+    .querySelectorAll<HTMLElement>("[data-nav-dropdown]")
+    .forEach((dropdown) => {
+      const toggle = dropdown.querySelector<HTMLButtonElement>(
+        "[data-nav-dropdown-toggle]",
+      );
+      if (!toggle) return;
+
+      toggle.addEventListener("click", () => {
+        const open = dropdown.classList.toggle("dropdown-open");
+        dropdown.classList.toggle("dropdown-close", !open);
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      dropdown.addEventListener("pointerenter", () => {
+        dropdown.classList.remove("dropdown-close");
+      });
+      document.addEventListener("click", (event) => {
+        if (!dropdown.contains(event.target as Node)) {
+          close(dropdown);
+        }
+      });
+
+      dropdown.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          close(dropdown);
+          toggle.focus();
+        }
+      });
+    });
+</script>

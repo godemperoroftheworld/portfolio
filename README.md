@@ -1,0 +1,254 @@
+# Astro CMS Quickstart
+
+A production-minded starter for content-driven websites.
+
+- **Frontend:** Astro, Tailwind CSS, daisyUI
+- **Backend:** ApostropheCMS with the official Astro bridge
+- **Language:** TypeScript on the backend, typed Astro components on the frontend
+- **Deploy targets:** Node SSR, static output, or Cloudflare Workers
+
+## Requirements
+
+- Node.js `>=22.12.0` (the included `.nvmrc` pins `22.23.4`)
+- Yarn 4 through Corepack: `corepack enable`
+
+## Quick start
+
+```bash
+yarn install
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+Generate the two secrets and put the **same** front key in both env files:
+
+```bash
+openssl rand -base64 32   # APOS_EXTERNAL_FRONT_KEY
+openssl rand -hex 32      # APOS_SESSION_SECRET
+```
+
+Start both apps:
+
+```bash
+yarn dev
+```
+
+- Frontend: <http://localhost:4321>
+- CMS admin: <http://localhost:3000/login>
+
+Create the first admin user at the CMS login page. After that, edit content from the Astro frontend so in-context editing is available.
+
+## Environment variables
+
+### `frontend/.env`
+
+| Variable | Description |
+| --- | --- |
+| `APOS_HOST` | URL of the ApostropheCMS backend. Defaults to `http://localhost:3000`. |
+| `APOS_EXTERNAL_FRONT_KEY` | Shared secret that authenticates the Astro frontend to ApostropheCMS. Must match the backend value. |
+
+### `backend/.env`
+
+| Variable | Description |
+| --- | --- |
+| `APOS_EXTERNAL_FRONT_KEY` | Shared secret that authenticates the Astro frontend to ApostropheCMS. Must match the frontend value. |
+| `APOS_SESSION_SECRET` | Secret used to sign admin sessions. |
+| `APOS_DEV` | Set to `1` for local development. |
+| `APOS_DEFAULT_DB_ADAPTER` | Database adapter. Defaults to `sqlite`. |
+| `APOS_BASE_URL` | Public URL of the Astro frontend. Defaults to `http://localhost:4321`. |
+| `APOS_STATIC_BASE_URL` | Public URL used for static builds. Defaults to `http://localhost:4321`. |
+
+### Optional: S3-compatible uploads
+
+Uploads use the local filesystem by default. Set all four required S3 variables to switch to S3-compatible storage.
+
+| Variable | Description |
+| --- | --- |
+| `APOS_S3_ENDPOINT` | S3-compatible endpoint. |
+| `APOS_S3_REGION` | Region. Defaults to `auto`. |
+| `APOS_S3_BUCKET` | Bucket name. |
+| `APOS_S3_KEY` | Access key. |
+| `APOS_S3_SECRET` | Secret key. |
+| `APOS_S3_CDN_URL` | Optional CDN URL. |
+
+### Optional: publish webhook
+
+| Variable | Description |
+| --- | --- |
+| `APOS_WEBHOOK_URL` | URL that receives a `POST` after a document is published. |
+| `APOS_WEBHOOK_SECRET` | Optional bearer token sent with the webhook request. |
+| `APOS_WEBHOOK_THROTTLE_MS` | Minimum time between deliveries. Defaults to one hour. |
+
+## Scripts
+
+| Command             | What it does                                                                                           |
+|---------------------|--------------------------------------------------------------------------------------------------------|
+| `yarn dev`          | Runs the backend and Astro dev server together.                                                        |
+| `yarn build`        | Builds the frontend for Node SSR and the backend assets.                                               |
+| `yarn build:static` | Builds the static frontend. Requires a backend running at `APOS_HOST`.                                 |
+| `yarn build:worker` | Builds the frontend for Cloudflare Workers (frontend only). Requires a backend running at `APOS_HOST`. |
+| `yarn serve`        | Serves the Node builds locally.                                                                        |
+| `yarn serve:static` | Previews the static frontend build.                                                                    |
+| `yarn migrate`      | Runs ApostropheCMS database migrations.                                                                |
+| `yarn upgrade`      | Upgrades dependencies in both apps.                                                                    |
+
+## Project structure
+
+```
+astro-cms-quickstart/
+├── backend/
+│   ├── app.ts                  # ApostropheCMS module configuration
+│   ├── lib/                    # Shared field and style helpers
+│   ├── modules/                # Project modules and core overrides
+│   │   ├── @apostrophecms/     # Configuration for core modules
+│   │   ├── default-page/       # Default page type
+│   │   ├── hero-widget/        # Hero widget
+│   │   └── ...
+│   └── views/                  # Backend-only fallback templates
+├── frontend/
+│   ├── astro.config.mjs        # Astro, Tailwind, and Apostrophe integration
+│   ├── src/
+│   │   ├── components/         # Shared Astro components
+│   │   ├── layouts/            # AposLayout wrapper
+│   │   ├── pages/              # Catch-all CMS route
+│   │   ├── styles/             # Tailwind entry point and global styles
+│   │   ├── templates/          # Page type registry
+│   │   ├── utils/              # Link and social helpers
+│   │   └── widgets/            # Widget registry and components
+│   └── public/                 # Static assets
+└── webhook/                    # Optional Cloudflare Worker for deploy hooks
+```
+
+## How content flows
+
+ApostropheCMS defines every schema, widget, page type, and piece. The Astro frontend never defines data shapes; it receives content over REST and maps it to components.
+
+The integration provides:
+
+- `aposPageFetch` for loading a page
+- `AposLayout`, `AposArea`, and `AposTemplate` components
+- In-context editing when the frontend is visited by a logged-in editor
+
+## Adding a page type
+
+1. Create `backend/modules/my-page/index.ts` with `extend: '@apostrophecms/page-type'` and the fields you need.
+2. Register it in `backend/app.ts` under `modules` using `'my-page': {}`.
+3. Add it to the `types` array in `backend/modules/@apostrophecms/page/index.ts`.
+4. Create `frontend/src/templates/MyPage.astro`.
+5. Map the page type in `frontend/src/templates/index.ts`:
+
+```ts
+import MyPage from "./MyPage.astro";
+
+export default {
+  "default-page": DefaultPage,
+  "@apostrophecms/home-page": HomePage,
+  "my-page": MyPage,
+};
+```
+
+## Adding a widget
+
+1. Create `backend/modules/my-widget/index.ts` with `extend: '@apostrophecms/widget-type'`, `options.label`, and `fields.add`.
+2. Register it in `backend/app.ts` as `'my-widget': {}`.
+3. Create `frontend/src/widgets/MyWidget.astro`. Widget data arrives as `Astro.props.widget`.
+4. Add it to `frontend/src/widgets/index.ts`.
+5. Enable it in an area by adding the module name **without** `-widget` to the area's `widgets` config.
+
+### The `-widget` suffix
+
+The same widget has different names depending on where you use it.
+
+| Location | Value | Example for `feature-card-widget` |
+| --- | --- | --- |
+| `backend/app.ts` `modules` | Full module name | `'feature-card-widget': {}` |
+| Area `widgets` config | Module name without `-widget` | `'feature-card': {}` |
+| `frontend/src/widgets/index.ts` | Area key, without `-widget` | `'feature-card': FeatureCardWidget` |
+
+A saved widget stores the area key as `widget.type`. A registry key written with the suffix renders nothing.
+
+## Styling
+
+- Global styles and the Tailwind entry point live in `frontend/src/styles/main.css`.
+- Prefer daisyUI component classes, then Tailwind utilities, then a component-scoped `<style>` block.
+- Do not add component styles to `main.css`.
+- Tailwind scans source files for literal class names. Avoid constructing class names dynamically.
+
+The default theme uses daisyUI's built-in `light` and `dark` themes. To customise, add a `@plugin "daisyui/theme"` block in `main.css`.
+
+## Media
+
+- Local uploads work out of the box.
+- Set the `APOS_S3_*` variables to use S3-compatible storage.
+- Image widgets use the attachment helpers from `@apostrophecms/apostrophe-astro`.
+
+## Internationalisation
+
+This starter ships with English only, but has locale wiring in place
+
+To add a locale:
+
+1. Add it to `locales` in `backend/app.ts`.
+2. Add translation keys under `backend/modules/@apostrophecms/i18n/i18n/`.
+3. Restart the backend and publish the translated versions of each page.
+
+The language picker in the navbar appears automatically when more than one locale is available.
+
+## Deployment
+
+### Node SSR
+
+```bash
+yarn build
+yarn serve
+```
+
+The backend listens on port `3000`; the frontend on `4321`. Put a reverse proxy in front of them and point `APOS_HOST` and `APOS_BASE_URL` at the public URLs.
+
+### Static frontend
+
+A static build fetches every page and asset from Apostrophe at build time, so the backend must be running and reachable at `APOS_HOST` first. Build and start it in one terminal:
+
+```bash
+yarn build-backend
+yarn serve-backend
+```
+
+Then build the frontend in another terminal:
+
+```bash
+yarn build:static
+```
+
+If your content lives on a deployed backend, set `APOS_HOST` in `frontend/.env` (or the shell) to that URL instead of starting one locally. Deploy `frontend/dist/` to any static host.
+
+### Cloudflare Workers
+
+`yarn build:worker` builds only the frontend, since Workers is a frontend deployment target. Deploy the Apostrophe backend separately and point `APOS_HOST` at its public URL.
+
+```bash
+yarn build:worker
+cd frontend
+yarn deploy
+```
+
+The `frontend/wrangler-static.jsonc` file is used for the static deploy path. Update its `name` before deploying.
+
+### Publish webhook
+
+Set `APOS_WEBHOOK_URL` to a URL that should be notified after each publish. This is commonly a deploy hook that rebuilds the static frontend.
+
+The optional `webhook/` Worker is a small proxy for a Cloudflare deploy hook:
+
+```bash
+cd webhook
+cp .dev.vars.example .dev.vars
+# set CLOUDFLARE_HOOK
+yarn deploy
+```
+
+Then point `APOS_WEBHOOK_URL` at the deployed Worker URL.
+
+## License
+
+MIT

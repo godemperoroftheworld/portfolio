@@ -1,0 +1,33 @@
+import RichTextWidget from "./RichTextWidget.astro";
+import ImageWidget from "./ImageWidget.astro";
+import VideoWidget from "./VideoWidget.astro";
+import LayoutWidget from "@apostrophecms/apostrophe-astro/widgets/LayoutWidget.astro";
+import LayoutColumnWidget from "@apostrophecms/apostrophe-astro/widgets/LayoutColumnWidget.astro";
+import FileWidget from "./FileWidget.astro";
+import HeroWidget from "./HeroWidget.astro";
+import ButtonWidget from "./ButtonWidget.astro";
+import ContainerWidget from "./ContainerWidget.astro";
+import FlexWidget from "./FlexWidget.astro";
+import ImageGalleryWidget from "./ImageGalleryWidget.astro";
+import TextWidget from "./TextWidget.astro";
+import AccordionWidget from "./AccordionWidget.astro";
+import IconWidget from "./IconWidget.astro";
+
+const widgetComponents = {
+  "@apostrophecms/rich-text": RichTextWidget,
+  "@apostrophecms/image": ImageWidget,
+  "@apostrophecms/video": VideoWidget,
+  "@apostrophecms/layout": LayoutWidget,
+  "@apostrophecms/layout-column": LayoutColumnWidget,
+  "@apostrophecms/file": FileWidget,
+  hero: HeroWidget,
+  button: ButtonWidget,
+  container: ContainerWidget,
+  flex: FlexWidget,
+  "image-gallery": ImageGalleryWidget,
+  text: TextWidget,
+  accordion: AccordionWidget,
+  icon: IconWidget,
+};
+
+export default widgetComponents;

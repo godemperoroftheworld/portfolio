@@ -1,0 +1,34 @@
+{
+  "name": "astro-cms-quickstart",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A content-first starter built with Astro and ApostropheCMS.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "yarn install-frontend && yarn install-backend",
+    "install-frontend": "cd frontend && yarn install",
+    "install-backend": "cd backend && yarn install",
+    "dev": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"cd backend && yarn dev\" \"cd frontend && yarn dev\"",
+    "build": "yarn build-frontend && yarn build-backend",
+    "build:static": "yarn build-frontend:static",
+    "build:worker": "yarn build-frontend:worker",
+    "build-frontend": "cd frontend && yarn build",
+    "build-frontend:worker": "cd frontend && yarn build:worker",
+    "build-frontend:static": "cd frontend && yarn build:static",
+    "build-backend": "cd backend && yarn build",
+    "migrate": "cd backend && yarn migrate",
+    "serve": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"cd backend && yarn serve\" \"cd frontend && yarn serve\"",
+    "serve:static": "cd frontend && yarn preview:static",
+    "serve-frontend": "cd frontend && yarn serve",
+    "serve-backend": "cd backend && yarn serve",
+    "upgrade": "cd frontend && yarn upgrade && cd ../backend && yarn upgrade"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  },
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
