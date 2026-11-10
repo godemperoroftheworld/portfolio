@@ -157,7 +157,7 @@ interface Props {
 const props = defineProps<Props>();
 const model = defineModel<FieldValue>({ required: true });
 
-const MAX_RESULTS = 50;
+const MAX_RESULTS = 100;
 const PREVIEW_TEXT = 'The quick brown fox jumps over the lazy dog.';
 const previewFontsLoaded = new Set<string>();
 
