@@ -12,6 +12,7 @@ import ImageGalleryWidget from "./ImageGalleryWidget.astro";
 import TextWidget from "./TextWidget.astro";
 import AccordionWidget from "./AccordionWidget.astro";
 import IconWidget from "./IconWidget.astro";
+import EmbedWidget from "./EmbedWidget.astro";
 
 const widgetComponents = {
   "@apostrophecms/rich-text": RichTextWidget,
@@ -28,6 +29,7 @@ const widgetComponents = {
   text: TextWidget,
   accordion: AccordionWidget,
   icon: IconWidget,
+  embed: EmbedWidget,
 };
 
 export default widgetComponents;

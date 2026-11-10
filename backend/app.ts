@@ -85,6 +85,7 @@ apostrophe({
     'accordion-widget': {},
     'lucide-icon-field': {},
     'icon-widget': {},
+    'embed-widget': {},
     'google-fonts': {},
     'theme-editor': {},
     'apos-tailwind': {},

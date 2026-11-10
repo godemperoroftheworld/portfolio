@@ -203,6 +203,8 @@ Static builds bake the selected font links into the generated pages, so republis
 - Local uploads work out of the box.
 - Set the `APOS_S3_*` variables to use S3-compatible storage.
 - Image widgets use the attachment helpers from `@apostrophecms/apostrophe-astro`.
+- The Embed widget accepts iframe-based embed code from providers such as YouTube, Vimeo, Google Maps, Spotify, and Calendly. Scripts, event handlers, inline styles, and non-HTTPS URLs are stripped before the widget is saved. Script-based embeds such as X and Instagram are not supported.
+- If you add a Content Security Policy, allow the iframe hosts you use in `frame-src`.
 
 ## Internationalisation
 

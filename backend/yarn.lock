@@ -2760,6 +2760,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/sanitize-html@npm:^2.16.2":
+  version: 2.16.2
+  resolution: "@types/sanitize-html@npm:2.16.2"
+  dependencies:
+    htmlparser2: "npm:^12.0"
+  checksum: 10c0/504d81fc97b8b780a1b903fe9538e2015630a0db314819689334348e76f960fd1731976c925e5b1e6eaece7db547119055a363e6f505233303dcf2a70aab9b2b
+  languageName: node
+  linkType: hard
+
 "@types/trusted-types@npm:^2.0.7":
   version: 2.0.7
   resolution: "@types/trusted-types@npm:2.0.7"
@@ -3824,6 +3833,7 @@ __metadata:
     "@iconify-json/lucide": "npm:^1.2.152"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@types/node": "npm:^26.6.5"
+    "@types/sanitize-html": "npm:^2.16.2"
     apostrophe: "npm:^4.34.0"
     concurrently: "npm:^10.0.6"
     cross-env: "npm:^10.1.0"
@@ -3834,6 +3844,7 @@ __metadata:
     nodemon: "npm:^3.0.1"
     prettier: "npm:^3.9.10"
     reka-ui: "npm:^2.11.0"
+    sanitize-html: "npm:^2.18.1"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:^6.0.3"
     typescript-eslint: "npm:^8.71.2"
@@ -6648,7 +6659,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"htmlparser2@npm:^12.0.0":
+"htmlparser2@npm:^12.0, htmlparser2@npm:^12.0.0":
   version: 12.0.0
   resolution: "htmlparser2@npm:12.0.0"
   dependencies:

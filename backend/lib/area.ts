@@ -3,7 +3,8 @@ export const media = {
   '@apostrophecms/video': {},
   '@apostrophecms/rich-text': {},
   '@apostrophecms/file': {},
-  text: {}
+  text: {},
+  embed: {}
 };
 
 export const column = {
