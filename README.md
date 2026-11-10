@@ -61,7 +61,6 @@ yarn dev
 | `APOS_DEFAULT_DB_ADAPTER` | Database adapter. Defaults to `sqlite`. |
 | `APOS_BASE_URL` | Public URL of the Astro frontend. Defaults to `http://localhost:4321`. |
 | `APOS_STATIC_BASE_URL` | Public URL used for static builds. Defaults to `http://localhost:4321`. |
-| `GOOGLE_FONTS_API_KEY` | Required for the Google Fonts picker in Global → Appearance. The key is used server-side only and the font list is cached for 24 hours. |
 
 ### Optional: S3-compatible uploads
 
@@ -193,11 +192,7 @@ Because the overrides are emitted with the page, static builds bake in the theme
 
 ### Fonts
 
-Global → Appearance also controls the heading, body, optional accent, and optional monospace fonts. The fields use a searchable Google Fonts combobox backed by the Google Fonts Developer API. Create a Google Cloud API key with the Google Fonts Developer API enabled and add it to `backend/.env`.
-
-```bash
-GOOGLE_FONTS_API_KEY=your-key
-```
+Global → Appearance also controls the heading, body, optional accent, and optional monospace fonts. The fields use a searchable combobox backed by Google Fonts' metadata.
 
 Only the selected families are requested through a Google Fonts `<link>` at render time; no font files are bundled into the frontend. Leaving a font blank falls back to the system stack, and the accent font falls back to the body font.
 

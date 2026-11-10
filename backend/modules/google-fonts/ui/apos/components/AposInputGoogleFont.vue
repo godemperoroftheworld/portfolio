@@ -273,8 +273,7 @@ async function loadFonts() {
     );
     fonts.value = results ?? [];
   } catch {
-    loadError.value =
-      'Could not load Google Fonts. Check GOOGLE_FONTS_API_KEY in the backend .env.';
+    loadError.value = 'Could not load Google Fonts. Try again later.';
   } finally {
     loading.value = false;
   }

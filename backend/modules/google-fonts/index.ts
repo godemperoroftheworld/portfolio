@@ -1,6 +1,6 @@
 import type { Apos, ModuleDefinition } from 'apostrophe';
 
-const GOOGLE_FONTS_API = 'https://www.googleapis.com/webfonts/v1/webfonts';
+const GOOGLE_FONTS_METADATA = 'https://fonts.google.com/metadata/fonts';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 interface GoogleFont {
@@ -9,7 +9,11 @@ interface GoogleFont {
 }
 
 interface GoogleFontsResponse {
-  items?: Array<{ family?: string; category?: string }>;
+  familyMetadataList?: Array<{
+    family?: string;
+    category?: string;
+    defaultSort?: number;
+  }>;
 }
 
 interface GoogleFontsModule {
@@ -38,14 +42,6 @@ export default {
   methods(self: GoogleFontsModule) {
     return {
       async getFonts(): Promise<GoogleFont[]> {
-        const key = process.env.GOOGLE_FONTS_API_KEY;
-        if (!key) {
-          throw self.apos.error(
-            'invalid',
-            'GOOGLE_FONTS_API_KEY is not set. The Google Fonts field requires a Google Fonts Developer API key.'
-          );
-        }
-
         if (self.fontsCache && Date.now() - self.fontsCacheAt < CACHE_TTL_MS) {
           return self.fontsCache;
         }
@@ -56,26 +52,30 @@ export default {
 
         self.fontsFetch = (async () => {
           try {
-            const url = new URL(GOOGLE_FONTS_API);
-            url.searchParams.set('key', key);
-            url.searchParams.set('sort', 'popularity');
-
-            const response = await fetch(url, {
+            const response = await fetch(GOOGLE_FONTS_METADATA, {
               signal: AbortSignal.timeout(10_000)
             });
 
             if (!response.ok) {
               throw new Error(
-                `Google Fonts API responded with ${response.status}`
+                `Google Fonts metadata responded with ${response.status}`
               );
             }
 
             const data = (await response.json()) as GoogleFontsResponse;
-            const fonts = (data.items ?? [])
+            const fonts = (data.familyMetadataList ?? [])
+              .sort(
+                (a, b) =>
+                  (a.defaultSort ?? Number.MAX_SAFE_INTEGER) -
+                  (b.defaultSort ?? Number.MAX_SAFE_INTEGER)
+              )
               .filter(
                 (item): item is GoogleFont => typeof item.family === 'string'
               )
-              .map(({ family, category }) => ({ family, category }));
+              .map(({ family, category }) => ({
+                family,
+                category: category?.toLowerCase()
+              }));
 
             self.fontsCache = fonts;
             self.fontsCacheAt = Date.now();
