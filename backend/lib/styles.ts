@@ -1,11 +1,20 @@
 import type { AposStyleField } from 'apostrophe';
-import { marginBottomStyle, marginTopStyle, marginXStyle } from './margin.js';
-import { paddingXStyle, paddingYStyle } from './padding.js';
-import { heightsStyle, widthsStyle } from './size.js';
-import { gapStyle, gapXStyle, gapYStyle, spacingYStyle } from './spacing.js';
-import { roundedStyle } from './round.js';
-import { shadowColorStyle, shadowStyle } from './shadow.js';
-import zIndexStyle from './layer.js';
+import {
+  marginBottomStyle,
+  marginTopStyle,
+  marginXStyle
+} from './block/margin.ts';
+import { paddingXStyle, paddingYStyle } from './block/padding.ts';
+import { heightsStyle, widthsStyle } from './block/size.ts';
+import {
+  gapStyle,
+  gapXStyle,
+  gapYStyle,
+  spacingYStyle
+} from './layout/spacing.ts';
+import { roundedStyle } from './block/round.ts';
+import { shadowColorStyle, shadowStyle } from './block/shadow.ts';
+import zIndexStyle from './block/layer.ts';
 
 function group(
   label: string,

@@ -1,5 +1,5 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { full } from '../../lib/area.js';
+import { full } from '../../lib/block/area.ts';
 
 export default {
   extend: '@apostrophecms/page-type',

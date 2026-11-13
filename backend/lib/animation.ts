@@ -1,7 +1,7 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
 
 const animationChoices: AposFieldChoice[] = [
-  { label: 'None', value: '' },
+  { label: 'Default', value: '' },
   { label: 'Fade in', value: 'animate-fade-in' },
   {
     label: 'Fade in up',
@@ -190,6 +190,7 @@ const animationStyles: AposStyleField = {
         label: 'Animation',
         help: 'Plays when the widget enters the viewport.',
         class: true,
+        def: '',
         choices: animationChoices
       },
       waitForScroll: {

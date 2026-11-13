@@ -1,7 +1,41 @@
 import type { ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { sanitizeEmbedCode } from '../../lib/embed.js';
-import { marginStyles } from '../../lib/styles.js';
+import sanitizeHtml from 'sanitize-html';
+import animationStyles from '../../lib/animation.ts';
+import { borderStyle } from '../../lib/block/border.ts';
+import { roundedStyle } from '../../lib/block/round.ts';
+import { widthsStyle } from '../../lib/block/size.ts';
+import { marginStyles } from '../../lib/styles.ts';
+
+const EMBED_ATTRIBUTES = [
+  'allow',
+  'allowfullscreen',
+  'frameborder',
+  'height',
+  'loading',
+  'referrerpolicy',
+  'sandbox',
+  'src',
+  'title',
+  'width'
+];
+
+const OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [...sanitizeHtml.defaults.allowedTags, 'iframe', 'img'],
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    iframe: EMBED_ATTRIBUTES
+  },
+  allowedSchemes: ['https'],
+  allowProtocolRelative: false
+};
+
+export function sanitizeEmbedCode(input: unknown): string {
+  if (typeof input !== 'string') {
+    return '';
+  }
+
+  return sanitizeHtml(input.trim(), OPTIONS);
+}
 
 export default {
   extend: '@apostrophecms/widget-type',
@@ -23,6 +57,9 @@ export default {
   },
   styles: {
     add: {
+      round: roundedStyle,
+      border: borderStyle,
+      width: widthsStyle,
       margin: marginStyles,
       animation: animationStyles
     }

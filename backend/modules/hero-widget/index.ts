@@ -1,15 +1,15 @@
 import type { ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { full } from '../../lib/area.js';
+import animationStyles from '../../lib/animation.ts';
+import { full } from '../../lib/block/area.ts';
 import backgroundStyles, {
   backgroundOpacity,
   backgroundColour
-} from '../../lib/background.js';
+} from '../../lib/block/background.ts';
 import {
   appearanceStyles,
   layerStyles,
   marginStyles
-} from '../../lib/styles.js';
+} from '../../lib/styles.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',

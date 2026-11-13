@@ -1,6 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { DEFAULT_THEMES, THEME_PRESETS } from './lib/presets.js';
-import { isEmptyTheme, parseTheme } from './lib/theme.js';
+import { DEFAULT_THEMES, THEME_PRESETS } from './lib/presets.ts';
+import { isEmptyTheme, parseTheme } from './lib/theme.ts';
 
 interface ThemeEditorModule {
   apos: any;

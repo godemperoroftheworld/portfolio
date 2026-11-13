@@ -1,9 +1,9 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { link } from '../../lib/link.js';
-import { marginStyles, layerStyles } from '../../lib/styles.js';
-import { colourStyle } from '../../lib/colour.js';
-import { scaleChoices } from '../../lib/scale.js';
+import animationStyles from '../../lib/animation.ts';
+import { link } from '../../lib/link.ts';
+import { marginStyles, layerStyles } from '../../lib/styles.ts';
+import { colourStyle } from '../../lib/colour.ts';
+import { scaleChoices } from '../../lib/util/scale.ts';
 
 const iconSizeStyle: AposStyleField = {
   type: 'select',

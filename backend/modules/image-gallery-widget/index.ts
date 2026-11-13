@@ -1,7 +1,17 @@
-import type { ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { carouselAlignmentStyle } from '../../lib/carousel.js';
-import { marginStyles, sizeStyles } from '../../lib/styles.js';
+import type { AposStyleField, ModuleDefinition } from 'apostrophe';
+import animationStyles from '../../lib/animation.ts';
+import { marginStyles, sizeStyles } from '../../lib/styles.ts';
+
+const carouselAlignmentStyle: AposStyleField = {
+  type: 'select',
+  label: 'Carousel alignment',
+  def: 'carousel-start',
+  choices: [
+    { label: 'Start', value: 'carousel-start' },
+    { label: 'Center', value: 'carousel-center' },
+    { label: 'End', value: 'carousel-end' }
+  ]
+};
 
 export default {
   extend: '@apostrophecms/widget-type',

@@ -1,5 +1,5 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
-import { scaleChoices } from './scale.js';
+import { scaleChoices } from '../util/scale.ts';
 
 const marginTop: AposFieldChoice[] = scaleChoices({
   xs: 'mt-1! sm:mt-2! lg:mt-3!',
@@ -32,6 +32,7 @@ const marginTopStyle: AposStyleField = {
   type: 'select',
   label: 'Top',
   class: true,
+  def: '',
   choices: marginTop
 };
 
@@ -39,6 +40,7 @@ const marginBottomStyle: AposStyleField = {
   type: 'select',
   label: 'Bottom',
   class: true,
+  def: '',
   choices: marginBottom
 };
 
@@ -46,6 +48,7 @@ const marginXStyle: AposStyleField = {
   type: 'select',
   label: 'Horizontal',
   class: true,
+  def: '',
   choices: marginX
 };
 

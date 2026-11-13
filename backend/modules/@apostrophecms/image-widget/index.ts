@@ -3,7 +3,7 @@ import {
   appearanceStyles,
   layerStyles,
   marginStyles
-} from '../../../lib/styles.js';
+} from '../../../lib/styles.ts';
 
 export default {
   options: {

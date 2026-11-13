@@ -4,17 +4,18 @@ export const media = {
   '@apostrophecms/rich-text': {},
   '@apostrophecms/file': {},
   text: {},
-  embed: {}
+  embed: {},
+  accordion: {},
+  icon: {},
+  button: {}
 };
 
 export const column = {
   ...media,
-  button: {},
   flex: {},
   container: {},
   'image-gallery': {},
-  accordion: {},
-  icon: {}
+
 };
 
 export const full = {

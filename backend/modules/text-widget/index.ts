@@ -1,9 +1,9 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { link } from '../../lib/link.js';
-import { marginStyles, layerStyles } from '../../lib/styles.js';
-import { colourStyle } from '../../lib/colour.js';
-import { scaleChoices } from '../../lib/scale.js';
+import animationStyles from '../../lib/animation.ts';
+import { link } from '../../lib/link.ts';
+import { marginStyles, layerStyles } from '../../lib/styles.ts';
+import { colourStyle } from '../../lib/colour.ts';
+import { scaleChoices } from '../../lib/util/scale.ts';
 
 const typographyStyles: AposStyleField = {
   type: 'object',
@@ -17,6 +17,7 @@ const typographyStyles: AposStyleField = {
         type: 'select',
         label: 'Font',
         class: true,
+        def: '',
         choices: [
           { label: 'Default', value: '' },
           { label: 'Heading', value: 'font-heading' },
@@ -29,6 +30,7 @@ const typographyStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
+        def: '',
         choices: scaleChoices({
           xs: 'text-sm sm:text-base',
           sm: 'text-base sm:text-lg',
@@ -41,6 +43,7 @@ const typographyStyles: AposStyleField = {
         type: 'select',
         label: 'Text align',
         class: true,
+        def: '',
         choices: [
           { label: 'Default', value: '' },
           { label: 'Left', value: 'text-left mr-auto' },

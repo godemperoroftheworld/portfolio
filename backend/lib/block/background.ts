@@ -3,7 +3,9 @@ import { AposStyleField } from 'apostrophe';
 const backgroundType: AposStyleField = {
   type: 'select',
   label: 'Background type',
+  def: '',
   choices: [
+    { label: 'Default', value: '' },
     { label: 'Solid', value: 'solid' },
     { label: 'Gradient', value: 'gradient' },
     { label: 'Image', value: 'image' }
@@ -15,7 +17,9 @@ function backgroundColour(alphaString = '--bg-alpha'): AposStyleField {
     type: 'select',
     label: 'Background',
     class: true,
+    def: '',
     choices: [
+      { label: 'Default', value: '' },
       { label: 'Base 100', value: `bg-base-100/(${alphaString})` },
       { label: 'Base 200', value: `bg-base-200/(${alphaString})` },
       { label: 'Base 300', value: `bg-base-300/(${alphaString})` },
@@ -41,7 +45,9 @@ const backgroundGradientType: AposStyleField = {
   type: 'select',
   label: 'Gradient Type',
   class: true,
+  def: '',
   choices: [
+    { label: 'Default', value: '' },
     { label: 'To top', value: 'bg-linear-to-t' },
     { label: 'To right', value: 'bg-linear-to-r' },
     { label: 'To bottom', value: 'bg-linear-to-b' },
@@ -54,7 +60,9 @@ const backgroundStartColour: AposStyleField = {
   type: 'select',
   label: 'Start colour',
   class: true,
+  def: '',
   choices: [
+    { label: 'Default', value: '' },
     { label: 'Base 100', value: 'from-base-100' },
     { label: 'Base 200', value: 'from-base-200' },
     { label: 'Base 300', value: 'from-base-300' },
@@ -77,7 +85,9 @@ const backgroundEndColour: AposStyleField = {
   type: 'select',
   label: 'End colour',
   class: true,
+  def: '',
   choices: [
+    { label: 'Default', value: '' },
     { label: 'Base 100', value: 'to-base-100' },
     { label: 'Base 200', value: 'to-base-200' },
     { label: 'Base 300', value: 'to-base-300' },

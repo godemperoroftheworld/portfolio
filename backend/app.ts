@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import apostrophe, { type AposConfig } from 'apostrophe';
-import { column } from './lib/area.js';
-import animationStyles from './lib/animation.js';
-import { marginStyles } from './lib/styles.js';
-import { scaleChoices } from './lib/scale.js';
+import { column } from './lib/block/area.ts';
+import animationStyles from './lib/animation.ts';
+import { marginStyles } from './lib/styles.ts';
+import { scaleChoices } from './lib/util/scale.ts';
 
 apostrophe({
   root: import.meta,

@@ -6,16 +6,28 @@ import {
 
 interface Props {
   widget: {
+    _edit?: boolean;
     code?: string;
   };
 }
 
 const { widget = {} } = Astro.props;
+const isEdit = Boolean(widget._edit && Astro.url.searchParams.get("aposEdit"));
 const attrs = stylesAttributes(widget, {
-  class:
-    "embed-widget w-full [&_iframe]:max-w-full [&_iframe]:border-0 [&_img]:max-w-full",
+  class: [
+    "relative overflow-hidden",
+    "[&_iframe]:block [&_iframe]:max-w-full [&_iframe]:border-0 [&_img]:block [&_img]:max-w-full",
+    isEdit && "pointer-events-none",
+  ]
+    .filter(Boolean)
+    .join(" "),
 });
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-{widget.code && <div {...attrs} set:html={widget.code} />}
+{widget.code && (
+  <div {...attrs}>
+    <div class="absolute inset-0 skeleton" />
+    <div class="relative w-full" set:html={widget.code} />
+  </div>
+)}

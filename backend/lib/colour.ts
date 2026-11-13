@@ -12,6 +12,7 @@ const colourStyle: AposStyleField = {
   type: 'select',
   label: 'Colour',
   class: true,
+  def: '',
   choices: colour
 };
 

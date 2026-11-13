@@ -3,7 +3,7 @@ import {
   hasLucideIcon,
   normalizeLucideIconName,
   searchLucideIcons
-} from '../../lib/lucideIcons.js';
+} from '../../lib/util/icons.ts';
 
 interface LucideIconFieldType {
   name: string;

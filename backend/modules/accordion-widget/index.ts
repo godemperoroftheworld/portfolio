@@ -1,7 +1,7 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { column } from '../../lib/area.js';
-import animationStyles from '../../lib/animation.js';
-import { appearanceStyles, marginStyles } from '../../lib/styles.js';
+import { column } from '../../lib/block/area.ts';
+import animationStyles from '../../lib/animation.ts';
+import { appearanceStyles, marginStyles } from '../../lib/styles.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',

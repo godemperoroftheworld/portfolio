@@ -1,4 +1,4 @@
-import type { ThemeMode } from './theme.js';
+import type { ThemeMode } from './theme.ts';
 
 // Generated from daisyui/theme/*.css. Update when bumping daisyUI.
 

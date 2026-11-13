@@ -1,5 +1,5 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
-import { scaleChoices } from './scale.js';
+import { scaleChoices } from '../util/scale.ts';
 
 const gaps: AposFieldChoice[] = scaleChoices({
   xs: 'gap-1 sm:gap-2 lg:gap-3',
@@ -37,6 +37,7 @@ const gapStyle: AposStyleField = {
   type: 'select',
   label: 'Gap',
   class: true,
+  def: '',
   choices: gaps
 };
 
@@ -44,6 +45,7 @@ const gapXStyle: AposStyleField = {
   type: 'select',
   label: 'Column gap',
   class: true,
+  def: '',
   choices: gapsX
 };
 
@@ -51,6 +53,7 @@ const gapYStyle: AposStyleField = {
   type: 'select',
   label: 'Row gap',
   class: true,
+  def: '',
   choices: gapsY
 };
 
@@ -58,6 +61,7 @@ const spacingYStyle: AposStyleField = {
   type: 'select',
   label: 'Between children',
   class: true,
+  def: '',
   choices: spacingY
 };
 

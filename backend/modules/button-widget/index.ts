@@ -1,11 +1,12 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.js';
-import { link } from '../../lib/link.js';
+import animationStyles from '../../lib/animation.ts';
+import { link } from '../../lib/link.ts';
 import {
   appearanceStyles,
   layerStyles,
   marginStyles
-} from '../../lib/styles.js';
+} from '../../lib/styles.ts';
+import { scaleChoices } from '../../lib/util/scale.ts';
 
 const buttonStyles: AposStyleField = {
   type: 'object',
@@ -19,6 +20,7 @@ const buttonStyles: AposStyleField = {
         type: 'select',
         label: 'Colour',
         class: true,
+        def: '',
         choices: [
           { label: 'Default', value: '' },
           { label: 'Accent', value: 'btn-accent' }
@@ -28,6 +30,7 @@ const buttonStyles: AposStyleField = {
         type: 'select',
         label: 'Variant',
         class: true,
+        def: '',
         choices: [
           { label: 'Default', value: '' },
           { label: 'Outline', value: 'btn-outline' },
@@ -38,18 +41,20 @@ const buttonStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        choices: [
-          { label: 'Extra small', value: 'btn-xs' },
-          { label: 'Small', value: 'btn-sm' },
-          { label: 'Medium', value: '' },
-          { label: 'Large', value: 'btn-lg' },
-          { label: 'Extra large', value: 'btn-xl' }
-        ]
+        def: '',
+        choices: scaleChoices({
+          xs: 'btn-xs',
+          sm: 'btn-sm',
+          md: 'btn-md',
+          lg: 'btn-lg',
+          xl: 'btn-xl'
+        })
       },
       shape: {
         type: 'select',
         label: 'Shape',
         class: true,
+        def: '',
         choices: [
           { label: 'Default', value: '' },
           { label: 'Wide', value: 'btn-wide' },
