@@ -1,0 +1,11 @@
+.enable-trig {
+    animation-play-state: paused;
+}
+
+.enable-trig.trig-down {
+    animation-play-state: running;
+}
+
+.enable-trig.trig-up {
+    animation: none;
+}

@@ -1,0 +1,19 @@
+@utility stack-y-* {
+    --stack-y-space: calc(var(--spacing) * --value(integer));
+
+    & > :not(:last-child) {
+        margin-block-end: var(--stack-y-space);
+    }
+
+    & > div > .apos-area > .apos-areas-widgets-list > :not(:last-child) {
+        margin-block-end: var(--stack-y-space);
+    }
+}
+
+@utility hero-height {
+    min-height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+
+    @media (width >= 48rem) {
+        height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+    }
+}

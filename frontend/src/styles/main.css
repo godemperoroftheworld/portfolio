@@ -2,7 +2,9 @@
 @import "tailwind-animations";
 @import "./editor.css";
 @import "./prose.css";
-@import "./button.css";
+@import "./trig.css";
+@import "./utils.css";
+@import "./safelist.css";
 
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
@@ -10,10 +12,6 @@
     light --default,
     dark --prefersdark;
 }
-
-@source "../../../backend";
-@source inline("bg-{base-100,base-200,base-300,primary,accent}/(--bg-alpha)");
-@source inline("bg-{base-100,base-200,base-300,primary,accent}/(--overlay-alpha)");
 
 @theme {
   --font-heading: var(--site-font-heading);
@@ -49,42 +47,4 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-}
-
-@utility stack-y-* {
-  --stack-y-space: calc(var(--spacing) * --value(integer));
-
-  & > :not(:last-child) {
-    margin-block-end: var(--stack-y-space);
-  }
-
-  & > div > .apos-area > .apos-areas-widgets-list > :not(:last-child) {
-    margin-block-end: var(--stack-y-space);
-  }
-}
-
-@utility hero-height {
-  min-height: calc(100svh - 6rem - var(--apos-chrome, 0px));
-
-  @media (width >= 48rem) {
-    height: calc(100svh - 6rem - var(--apos-chrome, 0px));
-  }
-}
-
-@utility prose {
-  & a:hover {
-    @apply transition-colors text-primary;
-  }
-}
-
-.enable-trig {
-  animation-play-state: paused;
-}
-
-.enable-trig.trig-down {
-  animation-play-state: running;
-}
-
-.enable-trig.trig-up {
-  animation: none;
 }
