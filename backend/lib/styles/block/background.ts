@@ -1,4 +1,5 @@
 import { AposStyleField } from 'apostrophe';
+import { colourChoices } from '../../util/colour.ts';
 
 const backgroundType: AposStyleField = {
   type: 'select',
@@ -18,13 +19,7 @@ function backgroundColour(alphaString = '--bg-alpha'): AposStyleField {
     label: 'Background',
     class: true,
     def: '',
-    choices: [
-      { label: 'Default', value: '' },
-      { label: 'Base 100', value: `bg-base-100/(${alphaString})` },
-      { label: 'Base 200', value: `bg-base-200/(${alphaString})` },
-      { label: 'Base 300', value: `bg-base-300/(${alphaString})` },
-      { label: 'Accent', value: `bg-accent/(${alphaString})` }
-    ],
+    choices: colourChoices('bg', { suffix: `/(${alphaString})` }),
     if: { backgroundType: 'solid' }
   };
 }
@@ -62,11 +57,7 @@ const backgroundStartColour: AposStyleField = {
   class: true,
   def: '',
   choices: [
-    { label: 'Default', value: '' },
-    { label: 'Base 100', value: 'from-base-100' },
-    { label: 'Base 200', value: 'from-base-200' },
-    { label: 'Base 300', value: 'from-base-300' },
-    { label: 'Accent', value: 'from-accent' },
+    ...colourChoices('from'),
     { label: 'Transparent', value: 'from-transparent' }
   ],
   if: { backgroundType: 'gradient' }
@@ -87,11 +78,7 @@ const backgroundEndColour: AposStyleField = {
   class: true,
   def: '',
   choices: [
-    { label: 'Default', value: '' },
-    { label: 'Base 100', value: 'to-base-100' },
-    { label: 'Base 200', value: 'to-base-200' },
-    { label: 'Base 300', value: 'to-base-300' },
-    { label: 'Accent', value: 'to-accent' },
+    ...colourChoices('to'),
     { label: 'Transparent', value: 'to-transparent' }
   ],
   if: { backgroundType: 'gradient' }

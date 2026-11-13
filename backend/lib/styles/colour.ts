@@ -1,12 +1,10 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
+import { colourChoices } from '../util/colour.ts';
 
-const colour: AposFieldChoice[] = [
-  { label: 'Default', value: '' },
-  { label: 'Base content', value: 'text-base-content' },
-  { label: 'Base content (faded)', value: 'text-base-content/70' },
-  { label: 'Accent content', value: 'text-accent-content' },
-  { label: 'Accent content (faded)', value: 'text-accent-content/70' }
-];
+const colour: AposFieldChoice[] = colourChoices('text', {
+  includeContent: true,
+  faded: true
+});
 
 const colourStyle: AposStyleField = {
   type: 'select',
@@ -16,4 +14,4 @@ const colourStyle: AposStyleField = {
   choices: colour
 };
 
-export { colour, colourStyle };
+export { colourStyle };

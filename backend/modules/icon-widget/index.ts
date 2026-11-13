@@ -6,7 +6,7 @@ import {
   layerStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
-import { scaleChoices } from '../../lib/styles/scale.ts';
+import { scaleChoices } from '../../lib/util/scale.ts';
 
 const iconSizeStyle: AposStyleField = {
   type: 'select',

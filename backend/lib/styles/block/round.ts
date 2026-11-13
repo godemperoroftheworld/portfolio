@@ -1,5 +1,5 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
-import { scaleChoices } from '../scale.ts';
+import { scaleChoices } from '../../util/scale.ts';
 
 const rounded: AposFieldChoice[] = [
   { label: 'Default', value: '' },

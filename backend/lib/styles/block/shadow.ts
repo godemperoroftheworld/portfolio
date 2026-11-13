@@ -1,5 +1,6 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
-import { scaleChoices } from '../scale.ts';
+import { colourChoices } from '../../util/colour.ts';
+import { scaleChoices } from '../../util/scale.ts';
 
 const shadow: AposFieldChoice[] = scaleChoices({
   xs: 'shadow-xs',
@@ -17,11 +18,9 @@ const shadowStyle: AposStyleField = {
   choices: shadow
 };
 
-const shadowColor: AposFieldChoice[] = [
-  { label: 'Default', value: '' },
-  { label: 'Base', value: 'shadow-base-200/20' },
-  { label: 'Accent', value: 'shadow-accent/20' }
-];
+const shadowColor: AposFieldChoice[] = colourChoices('shadow', {
+  suffix: '/30'
+});
 
 const shadowColorStyle: AposStyleField = {
   type: 'select',

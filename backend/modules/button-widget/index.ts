@@ -1,4 +1,8 @@
-import type { AposStyleField, ModuleDefinition } from 'apostrophe';
+import type {
+  AposFieldChoice,
+  AposStyleField,
+  ModuleDefinition
+} from 'apostrophe';
 import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
@@ -6,7 +10,12 @@ import {
   layerStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
-import { scaleChoices } from '../../lib/styles/scale.ts';
+import { colourChoices } from '../../lib/util/colour.ts';
+import { scaleChoices } from '../../lib/util/scale.ts';
+
+const buttonColour: AposFieldChoice[] = colourChoices('btn', {
+  includeBase: false
+});
 
 const buttonStyles: AposStyleField = {
   type: 'object',
@@ -21,10 +30,7 @@ const buttonStyles: AposStyleField = {
         label: 'Colour',
         class: true,
         def: '',
-        choices: [
-          { label: 'Default', value: '' },
-          { label: 'Accent', value: 'btn-accent' }
-        ]
+        choices: buttonColour
       },
       variant: {
         type: 'select',
@@ -34,7 +40,10 @@ const buttonStyles: AposStyleField = {
         choices: [
           { label: 'Default', value: '' },
           { label: 'Outline', value: 'btn-outline' },
-          { label: 'Ghost', value: 'btn-ghost' }
+          { label: 'Ghost', value: 'btn-ghost' },
+          { label: 'Soft', value: 'btn-soft' },
+          { label: 'Dash', value: 'btn-dash' },
+          { label: 'Link', value: 'btn-link' }
         ]
       },
       size: {

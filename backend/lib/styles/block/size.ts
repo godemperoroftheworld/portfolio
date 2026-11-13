@@ -1,5 +1,5 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
-import { scaleChoices } from '../scale.ts';
+import { scaleChoices } from '../../util/scale.ts';
 
 const widths: AposFieldChoice[] = scaleChoices({
   xs: 'w-full sm:w-1/4',
