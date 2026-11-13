@@ -1,10 +1,12 @@
 import type { ModuleDefinition } from 'apostrophe';
 import sanitizeHtml from 'sanitize-html';
-import animationStyles from '../../lib/animation.ts';
-import { borderStyle } from '../../lib/block/border.ts';
-import { roundedStyle } from '../../lib/block/round.ts';
-import { widthsStyle } from '../../lib/block/size.ts';
-import { marginStyles } from '../../lib/styles.ts';
+import {
+  animationStyles,
+  borderStyle,
+  marginStyles,
+  roundedStyle,
+  widthsStyle
+} from '../../lib/styles/index.ts';
 
 const EMBED_ATTRIBUTES = [
   'allow',

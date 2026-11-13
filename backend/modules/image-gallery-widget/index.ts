@@ -1,6 +1,9 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.ts';
-import { marginStyles, sizeStyles } from '../../lib/styles.ts';
+import {
+  animationStyles,
+  marginStyles,
+  sizeStyles
+} from '../../lib/styles/index.ts';
 
 const carouselAlignmentStyle: AposStyleField = {
   type: 'select',

@@ -14,8 +14,7 @@ export const column = {
   ...media,
   flex: {},
   container: {},
-  'image-gallery': {},
-
+  'image-gallery': {}
 };
 
 export const full = {

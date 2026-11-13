@@ -1,5 +1,5 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { full } from '../../../lib/block/area.ts';
+import { full } from '../../../lib/area.ts';
 
 export default {
   options: {

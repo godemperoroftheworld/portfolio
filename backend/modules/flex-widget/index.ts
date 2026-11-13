@@ -1,15 +1,15 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.ts';
-import { full } from '../../lib/block/area.ts';
-import backgroundStyles from '../../lib/block/background.ts';
+import { full } from '../../lib/area.ts';
 import {
+  animationStyles,
   appearanceStyles,
-  gapStyles,
+  backgroundStyles,
   layerStyles,
   marginStyles,
   paddingStyles,
-  sizeStyles
-} from '../../lib/styles.ts';
+  sizeStyles,
+  spacingStyles
+} from '../../lib/styles/index.ts';
 
 const layoutStyles: AposStyleField = {
   type: 'object',
@@ -104,7 +104,7 @@ export default {
       margin: marginStyles,
       padding: paddingStyles,
       size: sizeStyles,
-      spacing: gapStyles,
+      spacing: spacingStyles,
       appearance: appearanceStyles,
       layer: layerStyles,
       background: backgroundStyles,

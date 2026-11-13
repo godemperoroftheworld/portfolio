@@ -1,9 +1,12 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.ts';
-import { link } from '../../lib/link.ts';
-import { marginStyles, layerStyles } from '../../lib/styles.ts';
-import { colourStyle } from '../../lib/colour.ts';
-import { scaleChoices } from '../../lib/util/scale.ts';
+import { link } from '../../lib/fields/link.ts';
+import {
+  animationStyles,
+  colourStyle,
+  layerStyles,
+  marginStyles
+} from '../../lib/styles/index.ts';
+import { scaleChoices } from '../../lib/styles/scale.ts';
 
 const typographyStyles: AposStyleField = {
   type: 'object',

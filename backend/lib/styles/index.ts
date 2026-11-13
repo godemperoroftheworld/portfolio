@@ -1,4 +1,10 @@
 import type { AposStyleField } from 'apostrophe';
+import animationStyles from './animation.ts';
+import backgroundStyles, {
+  backgroundColour,
+  backgroundOpacity
+} from './block/background.ts';
+import { borderStyle } from './block/border.ts';
 import {
   marginBottomStyle,
   marginTopStyle,
@@ -6,12 +12,8 @@ import {
 } from './block/margin.ts';
 import { paddingXStyle, paddingYStyle } from './block/padding.ts';
 import { heightsStyle, widthsStyle } from './block/size.ts';
-import {
-  gapStyle,
-  gapXStyle,
-  gapYStyle,
-  spacingYStyle
-} from './layout/spacing.ts';
+import { colourStyle } from './colour.ts';
+import { gapStyle, gapXStyle, gapYStyle, spacingYStyle } from './spacing.ts';
 import { roundedStyle } from './block/round.ts';
 import { shadowColorStyle, shadowStyle } from './block/shadow.ts';
 import zIndexStyle from './block/layer.ts';
@@ -55,17 +57,15 @@ const sizeStyles = group('Size', {
 
 const appearanceStyles = group('Appearance', {
   round: roundedStyle,
+  border: borderStyle,
   shadow: shadowStyle,
   shadowColor: shadowColorStyle
 });
 
-const gapStyles = group('Spacing', {
+const spacingStyles = group('Spacing', {
   gap: gapStyle,
   row: gapYStyle,
-  column: gapXStyle
-});
-
-const stackStyles = group('Spacing', {
+  column: gapXStyle,
   between: spacingYStyle
 });
 
@@ -74,12 +74,32 @@ const layerStyles = group('Layer', {
 });
 
 export {
+  animationStyles,
+  backgroundColour,
+  backgroundOpacity,
+  backgroundStyles,
+  borderStyle,
+  colourStyle,
+  gapStyle,
+  gapXStyle,
+  gapYStyle,
+  heightsStyle,
+  layerStyles,
+  marginBottomStyle,
   marginStyles,
+  marginTopStyle,
+  marginXStyle,
   marginYStyles,
   paddingStyles,
+  paddingXStyle,
+  paddingYStyle,
+  roundedStyle,
+  shadowColorStyle,
+  shadowStyle,
   sizeStyles,
-  appearanceStyles,
-  gapStyles,
-  stackStyles,
-  layerStyles
+  spacingStyles,
+  spacingYStyle,
+  widthsStyle,
+  zIndexStyle,
+  appearanceStyles
 };

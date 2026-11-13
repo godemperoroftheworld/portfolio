@@ -1,5 +1,5 @@
 import type { AposField, ModuleDefinition } from 'apostrophe';
-import { link } from '../../../lib/link.ts';
+import { link } from '../../../lib/fields/link.ts';
 
 const googleFontField = {
   type: 'google-font',

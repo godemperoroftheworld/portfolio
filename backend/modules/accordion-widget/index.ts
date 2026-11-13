@@ -1,7 +1,10 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { column } from '../../lib/block/area.ts';
-import animationStyles from '../../lib/animation.ts';
-import { appearanceStyles, marginStyles } from '../../lib/styles.ts';
+import { column } from '../../lib/area.ts';
+import {
+  animationStyles,
+  appearanceStyles,
+  marginStyles
+} from '../../lib/styles/index.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',

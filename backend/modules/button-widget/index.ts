@@ -1,12 +1,12 @@
 import type { AposStyleField, ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.ts';
-import { link } from '../../lib/link.ts';
+import { link } from '../../lib/fields/link.ts';
 import {
+  animationStyles,
   appearanceStyles,
   layerStyles,
   marginStyles
-} from '../../lib/styles.ts';
-import { scaleChoices } from '../../lib/util/scale.ts';
+} from '../../lib/styles/index.ts';
+import { scaleChoices } from '../../lib/styles/scale.ts';
 
 const buttonStyles: AposStyleField = {
   type: 'object',

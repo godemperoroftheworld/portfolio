@@ -1,15 +1,15 @@
 import type { ModuleDefinition } from 'apostrophe';
-import animationStyles from '../../lib/animation.ts';
-import { full } from '../../lib/block/area.ts';
-import backgroundStyles from '../../lib/block/background.ts';
+import { full } from '../../lib/area.ts';
 import {
+  animationStyles,
   appearanceStyles,
+  backgroundStyles,
   layerStyles,
   marginYStyles,
   paddingStyles,
   sizeStyles,
-  stackStyles
-} from '../../lib/styles.ts';
+  spacingStyles
+} from '../../lib/styles/index.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',
@@ -37,7 +37,7 @@ export default {
       margin: marginYStyles,
       padding: paddingStyles,
       size: sizeStyles,
-      spacing: stackStyles,
+      spacing: spacingStyles,
       appearance: appearanceStyles,
       layer: layerStyles,
       background: backgroundStyles,
