@@ -12,7 +12,7 @@
         v-model="query"
         type="search"
         class="apos-input"
-        placeholder="Search Lucide icons"
+        placeholder="Search icons"
         autocomplete="off"
         :disabled="field.readOnly"
       />
@@ -20,35 +20,30 @@
         class="grid-icon-picker mt-2 grid max-h-64 gap-1 overflow-y-auto rounded border border-border p-1"
       >
         <p
-          v-if="loading || failed || !icons.length"
+          v-if="status"
           class="col-span-full my-2 text-center text-sm text-muted-foreground"
         >
           {{ status }}
         </p>
         <button
           v-for="icon of icons"
-          :key="icon.name"
+          :key="icon"
           type="button"
           class="flex cursor-pointer flex-col items-center gap-1 rounded border border-transparent p-2 text-foreground transition-colors hover:bg-muted"
           :class="{
-            'border-primary bg-primary/25': icon.name === value
+            'border-primary bg-primary/25': icon === selected
           }"
-          :title="icon.name"
-          :aria-pressed="icon.name === value"
+          :title="icon"
+          :aria-pressed="icon === selected"
           :disabled="field.readOnly"
-          @click="value = icon.name"
+          @click="value = icon"
         >
-          <!-- eslint-disable vue/no-v-html -->
-          <svg
-            :viewBox="`0 0 ${icon.width} ${icon.height}`"
-            class="h-7 w-7 fill-none stroke-current"
-            v-html="icon.body"
-          />
+          <Icon :icon="icon" class="size-8" />
           <!-- eslint-enable vue/no-v-html -->
           <span
             class="text-center text-xs leading-tight wrap-break-word text-muted-foreground"
           >
-            {{ icon.name }}
+            {{ icon }}
           </span>
         </button>
       </div>
@@ -58,15 +53,9 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { Icon } from '@iconify/vue';
 
 const SEARCH_DEBOUNCE_MS = 200;
-
-interface LucideIcon {
-  name: string;
-  body: string;
-  width: number;
-  height: number;
-}
 
 interface FieldValue {
   data?: string;
@@ -74,13 +63,16 @@ interface FieldValue {
 }
 
 interface Props {
-  field: { readOnly?: boolean } & Record<string, unknown>;
+  field: {
+    readOnly?: boolean;
+    options?: { sets?: unknown };
+  } & Record<string, unknown>;
   serverError?: Record<string, unknown>;
   modifiers?: string[];
   displayOptions?: Record<string, unknown>;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
 const model = defineModel<FieldValue>({ required: true });
 
 const value = computed({
@@ -90,12 +82,20 @@ const value = computed({
   }
 });
 
-const uid = Math.random();
+const sets = Array.isArray(props.field.options?.sets)
+  ? props.field.options.sets.filter(
+      (id): id is string => typeof id === 'string'
+    )
+  : [];
+
+const uid = crypto.randomUUID();
 const query = ref('');
-const icons = ref<LucideIcon[]>([]);
+const icons = ref<string[]>([]);
 const loading = ref(false);
 const failed = ref(false);
 let timer: ReturnType<typeof setTimeout>;
+
+const selected = computed(() => value.value.trim().toLowerCase());
 
 const status = computed(() => {
   if (loading.value) {
@@ -104,16 +104,23 @@ const status = computed(() => {
   if (failed.value) {
     return 'Could not load icons.';
   }
-  return 'No icons match your search.';
+  if (!icons.value.length) {
+    return 'No icons match your search.';
+  }
+  return '';
 });
 
 async function fetchIcons(): Promise<void> {
   loading.value = true;
   failed.value = false;
   try {
-    const { icons: results } = await apos.http.get('/api/v1/lucide-icons', {
-      qs: { q: query.value }
-    });
+    const qs: Record<string, string> = { q: query.value };
+    if (sets.length) {
+      qs.sets = sets.join(',');
+    }
+    const { icons: results } = (await apos.http.get('/api/v1/icons', {
+      qs
+    })) as { icons: string[] };
     icons.value = results ?? [];
   } catch {
     icons.value = [];

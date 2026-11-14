@@ -46,6 +46,7 @@
     "@apostrophecms/sitemap": "^1.5.1",
     "@apostrophecms/vite": "^1.1.0",
     "@iconify-json/lucide": "^1.2.152",
+    "@iconify-json/simple-icons": "^1.2.102",
     "@tailwindcss/vite": "^4.3.5",
     "apostrophe": "^4.34.0",
     "cross-env": "^10.1.0",
@@ -56,6 +57,7 @@
     "vite": "^6.4.6"
   },
   "devDependencies": {
+    "@iconify/vue": "^5.0.5",
     "@types/node": "^26.6.5",
     "@types/sanitize-html": "^2.16.2",
     "concurrently": "^10.0.6",

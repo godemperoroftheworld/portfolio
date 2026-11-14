@@ -4,20 +4,17 @@ import {
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
+import { getIconLabel, getIconName } from "../utils/icons";
 import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
 
 const { widget = {} } = Astro.props;
 
-const attrs = stylesAttributes(widget, { class: "inline-block leading-none" });
+const attrs = stylesAttributes(widget, { class: "flex leading-none" });
 const linked = hasLink(widget);
 const href = linked ? getLinkPath(widget) : undefined;
 const newTab = opensInNewTab(widget.linkTarget);
-const iconKey = (widget.icon || "heart")
-  .trim()
-  .replace(/^lucide:/, "")
-  .toLowerCase();
-const iconName = `lucide:${iconKey}`;
-const iconLabel = iconKey.replace(/[-_]/g, " ");
+const iconName = getIconName(widget.icon);
+const iconLabel = getIconLabel(widget.icon);
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />

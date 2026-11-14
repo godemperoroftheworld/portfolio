@@ -1254,10 +1254,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/types@npm:*":
+"@iconify-json/simple-icons@npm:^1.2.102":
+  version: 1.2.102
+  resolution: "@iconify-json/simple-icons@npm:1.2.102"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/8e4e9d739ab1a5362768ed1b3654ff68a7544e1e3b0f69dcdde7bb704036c91af3c8c12520a00470d0c5b1bc4a60d887af57f669a19bc20943c17ccc5ac3566d
+  languageName: node
+  linkType: hard
+
+"@iconify/types@npm:*, @iconify/types@npm:^2.0.0":
   version: 2.0.0
   resolution: "@iconify/types@npm:2.0.0"
   checksum: 10c0/65a3be43500c7ccacf360e136d00e1717f050b7b91da644e94370256ac66f582d59212bdb30d00788aab4fc078262e91c95b805d1808d654b72f6d2072a7e4b2
+  languageName: node
+  linkType: hard
+
+"@iconify/vue@npm:^5.0.5":
+  version: 5.0.5
+  resolution: "@iconify/vue@npm:5.0.5"
+  dependencies:
+    "@iconify/types": "npm:^2.0.0"
+  peerDependencies:
+    vue: ">=3.0.0"
+  checksum: 10c0/03422cc142208d2fc1cbfd792ed212f2598031fe4d58d113975954c303999159a4cf0d24a6e6f7290adcf943a8ccf92ae2f8608409671a18b4ac59ad56857567
   languageName: node
   linkType: hard
 
@@ -3831,6 +3851,8 @@ __metadata:
     "@apostrophecms/sitemap": "npm:^1.5.1"
     "@apostrophecms/vite": "npm:^1.1.0"
     "@iconify-json/lucide": "npm:^1.2.152"
+    "@iconify-json/simple-icons": "npm:^1.2.102"
+    "@iconify/vue": "npm:^5.0.5"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@types/node": "npm:^26.6.5"
     "@types/sanitize-html": "npm:^2.16.2"

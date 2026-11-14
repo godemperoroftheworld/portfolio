@@ -1,11 +1,10 @@
 import type { ModuleDefinition } from 'apostrophe';
 import {
-  hasLucideIcon,
-  normalizeLucideIconName,
-  searchLucideIcons
+  hasIconOption,
+  searchIcons
 } from '../../lib/util/icons.ts';
 
-interface LucideIconFieldType {
+interface IconFieldType {
   name: string;
   apos: any;
   addFieldType(): void;
@@ -14,31 +13,31 @@ interface LucideIconFieldType {
 type Convert = (
   req: any,
   field: Record<string, any>,
-  value: { icon?: string },
+  value: Record<string, unknown>,
   destination: Record<string, any>
 ) => void;
 
 export default {
   extend: '@apostrophecms/module',
   options: {
-    label: 'Lucide icon'
+    label: 'Icon'
   },
-  init(self: LucideIconFieldType) {
-    self.name = 'lucide-icon';
+  init(self: IconFieldType) {
+    self.name = 'icon';
     self.addFieldType();
   },
-  methods(self: LucideIconFieldType) {
+  methods(self: IconFieldType) {
     return {
       addFieldType() {
         self.apos.schema.addFieldType({
           name: self.name,
           extend: 'string',
-          vueComponent: 'AposInputLucideIcon',
+          vueComponent: 'AposInputIcon',
           convert: (async (_req, field, value, destination) => {
-            const name = normalizeLucideIconName(value?.icon);
-            if (!name || !hasLucideIcon(name)) {
+            const name = (value?.[field.name] as string)?.trim()?.toLowerCase();
+            if (!name || !hasIconOption(name)) {
               throw new Error(
-                `lucide-icon field "${field.name}": "${value?.icon}" is not a Lucide icon name`
+                `icon field "${field.name}": "${name}" is not a valid icon name`
               );
             }
             destination[field.name] = name;
@@ -49,13 +48,11 @@ export default {
   },
   apiRoutes: () => ({
     get: {
-      '/api/v1/lucide-icons': (req: any) => {
+      '/api/v1/icons': (req: any) => {
         const query = typeof req.query.q === 'string' ? req.query.q : '';
-        const limitRaw = Number.parseInt(req.query.limit, 10);
-        const limit = Number.isFinite(limitRaw)
-          ? Math.min(Math.max(limitRaw, 1), 500)
-          : 200;
-        return { icons: searchLucideIcons(query, limit) };
+        return {
+          icons: searchIcons(query)
+        };
       }
     }
   })

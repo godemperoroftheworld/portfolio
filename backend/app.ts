@@ -83,7 +83,7 @@ apostrophe({
     'merry-go-round-widget': {},
     'text-widget': {},
     'accordion-widget': {},
-    'lucide-icon-field': {},
+    'icon-field': {},
     'icon-widget': {},
     'embed-widget': {},
     'google-fonts': {},

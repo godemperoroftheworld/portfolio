@@ -1,14 +1,14 @@
 export const socialIcons: Record<string, string> = {
-  instagram: "ph:instagram-logo-bold",
-  facebook: "ph:facebook-logo-bold",
-  tiktok: "ph:tiktok-logo-bold",
-  x: "ph:x-logo",
-  youtube: "ph:youtube-logo",
-  threads: "ph:threads-logo",
-  pinterest: "ph:pinterest-logo",
-  spotify: "ph:spotify-logo",
-  email: "ph:envelope-bold",
-  other: "ph:link-bold",
+  instagram: "simple-icons:instagram",
+  facebook: "simple-icons:facebook",
+  tiktok: "simple-icons:tiktok",
+  x: "simple-icons:x",
+  youtube: "simple-icons:youtube",
+  threads: "simple-icons:threads",
+  pinterest: "simple-icons:pinterest",
+  spotify: "simple-icons:spotify",
+  email: "lucide:mail",
+  other: "lucide:link",
 };
 
 export function getSocialIcon(network?: string): string {

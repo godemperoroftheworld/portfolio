@@ -1,100 +1,62 @@
 import { createRequire } from 'node:module';
 
-interface IconifyIcon {
-  body: string;
-  width?: number;
-  height?: number;
-}
-
 interface IconifySet {
-  icons: Record<string, IconifyIcon>;
+  icons: Record<string, {
+    body: string;
+    width?: number;
+    height?: number;
+  }>;
   aliases?: Record<string, { parent: string }>;
   width?: number;
   height?: number;
 }
 
-export interface LucideIcon {
-  name: string;
-  body: string;
-  width: number;
-  height: number;
+interface IconifyIcon {
+  set: string
+  name: string
 }
+
+const ICON_SETS: Record<string, {
+  label: string;
+  pkg: string;
+}> = {
+  lucide: {
+    label: 'Lucide',
+    pkg: '@iconify-json/lucide'
+  },
+  'simple-icons': {
+    label: 'Simple Icons',
+    pkg: '@iconify-json/simple-icons'
+  }
+};
 
 const require = createRequire(import.meta.url);
 
-let cached: IconifySet | null = null;
+const iconOptions = Object.entries(ICON_SETS).flatMap(([key, value]) => {
+  const { pkg } = value;
+  const set: IconifySet = require(`${pkg}/icons.json`);
+  return Object.keys(set.icons).map((name) => ({
+    set: key,
+    name
+  }));
+}) as readonly IconifyIcon[];
 
-function set(): IconifySet {
-  if (!cached) {
-    cached = require('@iconify-json/lucide/icons.json') as IconifySet;
-  }
-  return cached;
+export function hasIconOption(query: string) {
+  const needle = query.trim().toLowerCase();
+  return iconOptions.some((o) => `${o.set}:${o.name}` === needle);
 }
 
-function resolve(name: string): IconifyIcon | null {
-  const { icons, aliases } = set();
-  const direct = icons[name];
-  if (direct) {
-    return direct;
-  }
-  const alias = aliases?.[name];
-  return alias ? resolve(alias.parent) : null;
-}
+export function searchIcons(query = '', limit = 250): string[] {
+  const needle = query.trim().toLowerCase();
+  const matches = iconOptions.filter((o) => {
+    if (needle.indexOf(':') > -1) {
+      const [prefix, ...rest] = needle.split(':');
+      return o.set === prefix && rest.join(':').startsWith(o.name);
+    }
+    return o.set.startsWith(needle) || o.name.startsWith(needle);
+  });
 
-export function normalizeLucideIconName(value: unknown): string | null {
-  if (!value) return null;
-
-  let unwrappedValue;
-  if (typeof value === 'object' && 'icon' in value) {
-    unwrappedValue = value.icon as string;
-  } else if (typeof value === 'string') {
-    unwrappedValue = value;
-  }
-
-  if (!unwrappedValue) return null;
-
-  return unwrappedValue
-    .trim()
-    .replace(/^lucide:/, '')
-    .toLowerCase();
-}
-
-export function hasLucideIcon(name: unknown): name is string {
-  return typeof name === 'string' && name.length > 0 && resolve(name) !== null;
-}
-
-function getLucideIcon(name: string): LucideIcon | null {
-  const icon = resolve(name);
-  if (!icon) {
-    return null;
-  }
-  const { width, height } = set();
-  return {
-    name,
-    body: icon.body,
-    width: icon.width ?? width ?? 24,
-    height: icon.height ?? height ?? 24
-  };
-}
-
-export function searchLucideIcons(query = '', limit = 200): LucideIcon[] {
-  const { icons, aliases } = set();
-  const names = [...Object.keys(icons), ...Object.keys(aliases ?? {})];
-  const needle = query
-    .trim()
-    .toLowerCase()
-    .replace(/^lucide:/, '');
-  const matches = needle
-    ? names
-        .filter((name) => name.includes(needle))
-        .sort((a, b) => {
-          const rank = (name: string) =>
-            name === needle ? 0 : name.startsWith(needle) ? 1 : 2;
-          return rank(a) - rank(b) || a.localeCompare(b);
-        })
-    : names;
   return matches
     .slice(0, limit)
-    .map(getLucideIcon)
-    .filter((icon): icon is LucideIcon => icon !== null);
+    .map(({ set, name }) => `${set}:${name}`);
 }

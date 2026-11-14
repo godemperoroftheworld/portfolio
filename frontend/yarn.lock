@@ -911,12 +911,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify-json/ph@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "@iconify-json/ph@npm:1.2.2"
+"@iconify-json/simple-icons@npm:^1.2.102":
+  version: 1.2.102
+  resolution: "@iconify-json/simple-icons@npm:1.2.102"
   dependencies:
     "@iconify/types": "npm:*"
-  checksum: 10c0/a8e3a276364a125bdaefab07ae78425113baa34c11b22b4c33ab8ac01fd13c5ee8afccbb26f1a1aaaabd1681ed68dc6eb791df2d41d18724cab1362c61d3cd37
+  checksum: 10c0/8e4e9d739ab1a5362768ed1b3654ff68a7544e1e3b0f69dcdde7bb704036c91af3c8c12520a00470d0c5b1bc4a60d887af57f669a19bc20943c17ccc5ac3566d
   languageName: node
   linkType: hard
 
@@ -2051,7 +2051,7 @@ __metadata:
     "@astrojs/node": "npm:^11.1.7"
     "@eslint/js": "npm:^10.0.1"
     "@iconify-json/lucide": "npm:^1.2.152"
-    "@iconify-json/ph": "npm:^1.2.2"
+    "@iconify-json/simple-icons": "npm:^1.2.102"
     "@tailwindcss/typography": "npm:^0.5.20"
     "@tailwindcss/vite": "npm:^4.3.3"
     "@types/node": "npm:^26.6.5"

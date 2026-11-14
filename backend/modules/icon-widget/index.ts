@@ -50,10 +50,10 @@ export default {
     add: {
       ...link,
       icon: {
-        type: 'lucide-icon',
+        type: 'icon',
         label: 'Icon',
         required: true,
-        def: 'heart'
+        def: 'lucide:heart',
       }
     },
     group: {

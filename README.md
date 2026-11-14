@@ -198,6 +198,12 @@ Only the selected families are requested through a Google Fonts `<link>` at rend
 
 Static builds bake the selected font links into the generated pages, so republish after changing them. If you add a Content Security Policy, allow `https://fonts.googleapis.com` in `style-src` and `https://fonts.gstatic.com` in `font-src`.
 
+## Icons
+
+The Icon widget uses a shared icon picker backed by [Iconify](https://icon-sets.iconify.design/) sets. Lucide and Simple Icons are installed out of the box.
+
+To add another Iconify set, install `@iconify-json/<set>` in both `backend` and `frontend`, then register it in `ICON_SETS` in `backend/lib/util/icons.ts`. Astro Icon detects installed sets automatically.
+
 ## Media
 
 - Local uploads work out of the box.
