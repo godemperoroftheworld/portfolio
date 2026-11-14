@@ -27,7 +27,7 @@ const attrs = stylesAttributes(widget, {
 <Fragment set:html={stylesElements(widget)} is:inline />
 {widget.code && (
   <div {...attrs}>
-    <div class="absolute inset-0 skeleton" />
+    <div class="absolute inset-0 skeleton" aria-hidden="true" />
     <div class="relative w-full" set:html={widget.code} />
   </div>
 )}

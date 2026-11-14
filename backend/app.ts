@@ -80,6 +80,7 @@ apostrophe({
     'container-widget': {},
     'flex-widget': {},
     'image-gallery-widget': {},
+    'merry-go-round-widget': {},
     'text-widget': {},
     'accordion-widget': {},
     'lucide-icon-field': {},

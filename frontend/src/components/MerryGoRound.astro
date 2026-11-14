@@ -1,0 +1,63 @@
+---
+interface Props {
+  speed?: number;
+  direction?: "forward" | "backward";
+  pauseOnHover?: boolean;
+  edit?: boolean;
+  label?: string;
+}
+
+const {
+  speed = 2,
+  direction = "forward",
+  pauseOnHover = true,
+  edit = false,
+  label = "Merry-go-round",
+} = Astro.props;
+---
+
+<div
+  class:list={["relative", edit && "pointer-events-none"]}
+  data-merry-go-round
+  data-speed={speed}
+  data-direction={direction}
+  data-pause-on-hover={String(pauseOnHover)}
+  data-autoplay={String(!edit)}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+>
+  <div class="overflow-hidden" data-embla-viewport>
+    <div class="flex touch-pan-y items-start gap-4">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+  import AutoScroll from "embla-carousel-auto-scroll";
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  document
+    .querySelectorAll<HTMLElement>("[data-merry-go-round]")
+    .forEach((root) => {
+      const viewport = root.querySelector<HTMLElement>("[data-embla-viewport]");
+      if (!viewport) return;
+
+      EmblaCarousel(viewport, { loop: true, align: "start" }, [
+        AutoScroll({
+          speed: Number(root.dataset.speed ?? 2),
+          direction:
+            root.dataset.direction === "backward" ? "backward" : "forward",
+          startDelay: 0,
+          playOnInit: root.dataset.autoplay !== "false" && !reduceMotion,
+          stopOnInteraction: true,
+          stopOnMouseEnter: root.dataset.pauseOnHover !== "false",
+        }),
+      ]);
+    });
+</script>

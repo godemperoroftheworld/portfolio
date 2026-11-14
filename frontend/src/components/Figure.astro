@@ -19,9 +19,21 @@ export interface Props {
     rel?: string | null;
   };
   style?: string | null;
+  class?: string | null;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
 }
 
-const { image, caption, link, style } = Astro.props;
+const {
+  image,
+  caption,
+  link,
+  class: className,
+  sizes,
+  loading = "lazy",
+  fetchpriority = "auto",
+} = Astro.props;
 
 const imageStyle = [
   `object-position: ${image.objectPosition};`,
@@ -35,7 +47,7 @@ const linkRel =
   link?.rel ?? (link?.target === "_blank" ? "noopener noreferrer" : undefined);
 ---
 
-<figure class={style}>
+<figure class={className}>
   {link ? (
     <a
       href={link.url}
@@ -48,9 +60,11 @@ const linkRel =
         class={image.style}
         src={image.src}
         alt={image.alt}
-        loading="lazy"
+        loading={loading}
         decoding="async"
+        fetchpriority={fetchpriority}
         srcset={image.srcset}
+        sizes={sizes}
         style={imageStyle}
         width={image.width}
         height={image.height}
@@ -61,9 +75,11 @@ const linkRel =
       class={image.style}
       src={image.src}
       alt={image.alt}
-      loading="lazy"
+      loading={loading}
       decoding="async"
+      fetchpriority={fetchpriority}
       srcset={image.srcset}
+      sizes={sizes}
       style={imageStyle}
       width={image.width}
       height={image.height}

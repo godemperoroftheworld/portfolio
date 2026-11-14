@@ -9,6 +9,7 @@ import ButtonWidget from "./ButtonWidget.astro";
 import ContainerWidget from "./ContainerWidget.astro";
 import FlexWidget from "./FlexWidget.astro";
 import ImageGalleryWidget from "./ImageGalleryWidget.astro";
+import MerryGoRoundWidget from "./MerryGoRoundWidget.astro";
 import TextWidget from "./TextWidget.astro";
 import AccordionWidget from "./AccordionWidget.astro";
 import IconWidget from "./IconWidget.astro";
@@ -26,6 +27,7 @@ const widgetComponents = {
   container: ContainerWidget,
   flex: FlexWidget,
   "image-gallery": ImageGalleryWidget,
+  "merry-go-round": MerryGoRoundWidget,
   text: TextWidget,
   accordion: AccordionWidget,
   icon: IconWidget,
