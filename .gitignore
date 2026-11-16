@@ -5,5 +5,5 @@ package-lock.json
 .env.*
 !.env.example
 .idea/
-.yarn/
+.yarn/**/*
 .agents/

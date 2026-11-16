@@ -1,11 +1,14 @@
 {
-  "name": "astro-cms-quickstart-backend",
+  "name": "backend",
   "version": "0.1.0",
   "private": true,
   "description": "ApostropheCMS backend for the Astro CMS Quickstart.",
   "main": "app.js",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "start": "node app",
     "typecheck": "tsc --noEmit",
@@ -78,6 +81,5 @@
     "sharp": true,
     "unrs-resolver": true,
     "vue-demi": true
-  },
-  "packageManager": "yarn@4.18.1"
+  }
 }

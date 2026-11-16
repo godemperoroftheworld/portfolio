@@ -94,7 +94,7 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 | `yarn serve`        | Serves the Node builds locally.                                                                        |
 | `yarn serve:static` | Previews the static frontend build.                                                                    |
 | `yarn migrate`      | Runs ApostropheCMS database migrations.                                                                |
-| `yarn upgrade`      | Upgrades dependencies in both apps.                                                                    |
+| `yarn upgrade`      | Upgrades dependencies in all workspaces.                                                               |
 
 ## Project structure
 

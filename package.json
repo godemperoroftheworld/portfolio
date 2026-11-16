@@ -5,24 +5,22 @@
   "description": "A content-first starter built with Astro and ApostropheCMS.",
   "type": "module",
   "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "webhook"
+  ],
   "scripts": {
-    "postinstall": "yarn install-frontend && yarn install-backend",
-    "install-frontend": "cd frontend && yarn install",
-    "install-backend": "cd backend && yarn install",
-    "dev": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"cd backend && yarn dev\" \"cd frontend && yarn dev\"",
+    "dev": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend dev\" \"yarn workspace frontend dev\"",
     "build": "yarn build-frontend && yarn build-backend",
-    "build:static": "yarn build-frontend:static",
-    "build:worker": "yarn build-frontend:worker",
-    "build-frontend": "cd frontend && yarn build",
-    "build-frontend:worker": "cd frontend && yarn build:worker",
-    "build-frontend:static": "cd frontend && yarn build:static",
-    "build-backend": "cd backend && yarn build",
-    "migrate": "cd backend && yarn migrate",
-    "serve": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"cd backend && yarn serve\" \"cd frontend && yarn serve\"",
-    "serve:static": "cd frontend && yarn preview:static",
-    "serve-frontend": "cd frontend && yarn serve",
-    "serve-backend": "cd backend && yarn serve",
-    "upgrade": "cd frontend && yarn upgrade && cd ../backend && yarn upgrade"
+    "build-frontend": "yarn workspace frontend build",
+    "build-frontend:worker": "yarn workspace frontend build:worker",
+    "build-frontend:static": "yarn workspace frontend build:static",
+    "build-backend": "yarn workspace backend build",
+    "migrate": "yarn workspace backend migrate",
+    "serve": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend serve\" \"yarn workspace frontend serve\"",
+    "serve-backend": "yarn workspace backend serve",
+    "upgrade": "yarn up -R"
   },
   "devDependencies": {
     "concurrently": "^10.0.5"

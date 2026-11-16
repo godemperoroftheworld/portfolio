@@ -6,8 +6,10 @@ Called on schedule OR hit as endpoint
 
 ## Deploy
 
+From the repository root, run `yarn install` once to install all workspaces. Then:
+
 ```bash
-yarn install
+cd webhook
 cp .dev.vars.example .dev.vars
 # Must set CLOUDFLARE_HOOK, can set WEBHOOK_SECRET if you want to require a bearer token
 yarn deploy

@@ -1,9 +1,7 @@
-# Replaces `undici` (and `zlib`) in the SSR proxy path with the platform
-# `fetch`, otherwise it busts the cloudflare worker
-diff --git a/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js b/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
-index 70078ad..a999a27 100644
---- a/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
-+++ b/node_modules/@apostrophecms/apostrophe-astro/lib/aposLiteralContentMiddleware.js
+diff --git a/lib/aposLiteralContentMiddleware.js b/lib/aposLiteralContentMiddleware.js
+index 70078ad64be0125d5cfe4bf9219ec2af51ddd0e4..a999a27572d43ef0819166fb738fc0ab95a78688 100644
+--- a/lib/aposLiteralContentMiddleware.js
++++ b/lib/aposLiteralContentMiddleware.js
 @@ -18,7 +18,6 @@
  // next request; this gracefully handles any boot racing conditions. A host the
  // backend does not serve (a non-JSON answer, e.g. a multisite orphan) is
@@ -57,10 +55,10 @@ index 70078ad..a999a27 100644
    return {
      matchers: (patterns || []).map(toRegExp),
      scope
-diff --git a/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js b/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
-index 3c5f288..192072d 100644
---- a/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
-+++ b/node_modules/@apostrophecms/apostrophe-astro/lib/aposResponse.js
+diff --git a/lib/aposResponse.js b/lib/aposResponse.js
+index 3c5f288423c626db7afc3edb781afa4942fef3de..192072dd08167b054ca351c0f19733f9f4b8c9e3 100644
+--- a/lib/aposResponse.js
++++ b/lib/aposResponse.js
 @@ -1,30 +1,12 @@
  import config from 'apostrophe-astro-config/config';
 -import { request } from 'undici';

@@ -1,16 +1,18 @@
 {
-  "name": "astro-cms-quickstart-webhook",
+  "name": "webhook",
   "version": "0.1.0",
   "private": true,
   "description": "Optional Cloudflare Worker that forwards publish webhooks to a deploy hook.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.jsonc",
     "dev": "wrangler dev --config wrangler.jsonc",
     "start": "wrangler dev --config wrangler.jsonc"
   },
   "devDependencies": {
-    "wrangler": "^4.151.3"
-  },
-  "packageManager": "yarn@4.18.1"
+    "wrangler": "^4.152.0"
+  }
 }
