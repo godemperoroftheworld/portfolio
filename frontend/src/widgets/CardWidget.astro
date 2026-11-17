@@ -1,0 +1,86 @@
+---
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+import {
+  getAttachmentSrcset,
+  getAttachmentUrl,
+  getFocalPoint,
+  getHeight,
+  getWidth,
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+import Figure from "../components/Figure.astro";
+
+interface ImageDoc {
+  alt?: string;
+  attachment?: { _alt?: string; [key: string]: unknown };
+  [key: string]: unknown;
+}
+
+interface Props {
+  widget: {
+    title?: string;
+    _image?: ImageDoc[];
+    content?: { items?: unknown[]; _edit?: boolean };
+    actions?: { items?: unknown[]; _edit?: boolean };
+  };
+}
+
+const { widget = {} } = Astro.props;
+
+const image = widget._image?.[0];
+const imageData = image
+  ? {
+      src: getAttachmentUrl(image),
+      srcset: getAttachmentSrcset(image),
+      alt: image.alt || image.attachment?._alt || "",
+      width: getWidth(image),
+      height: getHeight(image),
+      objectPosition: getFocalPoint(image),
+    }
+  : undefined;
+
+const attrs = stylesAttributes(widget, { class: "card" });
+
+const hasContent = Boolean(
+  widget.content?.items?.length || widget.content?._edit,
+);
+const hasActions = Boolean(
+  widget.actions?.items?.length || widget.actions?._edit,
+);
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<div {...attrs}>
+  {imageData && (
+    <Figure
+      image={imageData}
+      class="w-full [&_img]:w-full"
+      sizes={imageData.srcset ? "auto" : undefined}
+    />
+  )}
+  <div class="card-body">
+    {widget.title && <h2 class="card-title">{widget.title}</h2>}
+    {hasContent && (
+      <div class="card-content flex flex-col">
+        <AposArea area={widget.content} />
+      </div>
+    )}
+    {hasActions && (
+      <div class="card-actions">
+        <AposArea area={widget.actions} />
+      </div>
+    )}
+  </div>
+</div>
+
+<style is:global>
+  div[data-field-id="widget.card.content"],
+  div[data-field-id="widget.card.actions"] {
+    &,
+    & > div,
+    & > div > .apos-areas-widgets-list {
+      display: contents;
+    }
+  }
+</style>

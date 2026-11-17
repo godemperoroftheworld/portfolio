@@ -63,6 +63,7 @@ apostrophe({
     'google-fonts': {},
     'theme-editor': {},
     'apos-tailwind': {},
+    'card-widget': {},
     webhook: {}
   }
 } satisfies AposConfig);

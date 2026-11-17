@@ -6,6 +6,7 @@ import LayoutColumnWidget from "@apostrophecms/apostrophe-astro/widgets/LayoutCo
 import FileWidget from "./FileWidget.astro";
 import HeroWidget from "./HeroWidget.astro";
 import ButtonWidget from "./ButtonWidget.astro";
+import CardWidget from "./CardWidget.astro";
 import ContainerWidget from "./ContainerWidget.astro";
 import FlexWidget from "./FlexWidget.astro";
 import ImageGalleryWidget from "./ImageGalleryWidget.astro";
@@ -24,6 +25,7 @@ const widgetComponents = {
   "@apostrophecms/file": FileWidget,
   hero: HeroWidget,
   button: ButtonWidget,
+  card: CardWidget,
   container: ContainerWidget,
   flex: FlexWidget,
   "image-gallery": ImageGalleryWidget,

@@ -1,5 +1,6 @@
 import type { AposStyleField } from 'apostrophe';
 import animationStyles from './animation.ts';
+import flexBoxStyles from './flex.ts';
 import backgroundStyles, {
   backgroundColour,
   backgroundOpacity
@@ -101,5 +102,6 @@ export {
   spacingYStyle,
   widthsStyle,
   zIndexStyle,
-  appearanceStyles
+  appearanceStyles,
+  flexBoxStyles
 };

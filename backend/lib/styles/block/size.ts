@@ -1,13 +1,17 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
 import { scaleChoices } from '../../util/scale.ts';
 
-const widths: AposFieldChoice[] = scaleChoices({
-  xs: 'w-full sm:w-1/4',
-  sm: 'w-full sm:w-1/3',
-  md: 'w-full sm:w-1/2',
-  lg: 'w-full sm:w-2/3',
-  xl: 'w-full'
-});
+const widths: AposFieldChoice[] = [
+  ...scaleChoices({
+    xs: 'max-sm:w-full sm:w-2xs lg:w-xs',
+    sm: 'max-sm:w-full sm:w-xs lg:w-sm',
+    md: 'max-sm:w-full sm:w-sm lg:w-md',
+    lg: 'max-sm:w-full sm:w-md lg:w-lg',
+    xl: 'max-sm:w-full sm:w-lg lg:w-xl'
+  }),
+  { label: 'Full', value: 'w-full' },
+  { label: 'Fit', value: 'w-fit' }
+];
 
 const widthsStyle: AposStyleField = {
   type: 'select',
@@ -17,13 +21,17 @@ const widthsStyle: AposStyleField = {
   choices: widths
 };
 
-const heights: AposFieldChoice[] = scaleChoices({
-  xs: 'min-h-24 sm:min-h-32 lg:min-h-40',
-  sm: 'min-h-32 sm:min-h-48 lg:min-h-64',
-  md: 'min-h-48 sm:min-h-64 lg:min-h-96',
-  lg: 'min-h-64 sm:min-h-96 lg:min-h-128',
-  xl: 'min-h-96 sm:min-h-128 lg:min-h-svh'
-});
+const heights: AposFieldChoice[] = [
+  ...scaleChoices({
+    xs: 'min-h-24 sm:min-h-32 lg:min-h-40',
+    sm: 'min-h-32 sm:min-h-48 lg:min-h-64',
+    md: 'min-h-48 sm:min-h-64 lg:min-h-96',
+    lg: 'min-h-64 sm:min-h-96 lg:min-h-128',
+    xl: 'min-h-96 sm:min-h-128 lg:min-h-svh'
+  }),
+  { label: 'Full', value: 'h-full' },
+  { label: 'Fit', value: 'h-fit' }
+];
 
 const heightsStyle: AposStyleField = {
   type: 'select',

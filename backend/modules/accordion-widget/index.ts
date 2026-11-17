@@ -1,5 +1,5 @@
 import type { ModuleDefinition } from 'apostrophe';
-import { column } from '../../lib/area.ts';
+import { content } from '../../lib/area.ts';
 import {
   animationStyles,
   appearanceStyles,
@@ -24,7 +24,7 @@ export default {
         type: 'area',
         label: 'Body',
         options: {
-          widgets: column
+          widgets: content
         }
       },
       defaultOpen: {

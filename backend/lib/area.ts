@@ -10,17 +10,22 @@ export const media = {
   button: {}
 };
 
-export const column = {
+export const content = {
   ...media,
-  flex: {},
-  container: {},
   'image-gallery': {},
   'merry-go-round': {}
+};
+
+export const column = {
+  ...media,
+  flex: {}
 };
 
 export const full = {
   '@apostrophecms/layout': {},
   ...column,
+  card: {},
+  container: {},
   hero: {}
 };
 
