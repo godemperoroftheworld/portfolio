@@ -1,4 +1,4 @@
-import { AposStyleField } from 'apostrophe';
+import type { AposStyleField } from 'apostrophe';
 import { colourChoices } from '../../util/colour.ts';
 
 const backgroundType: AposStyleField = {

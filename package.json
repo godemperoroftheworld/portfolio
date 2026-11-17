@@ -20,7 +20,8 @@
     "migrate": "yarn workspace backend migrate",
     "serve": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend serve\" \"yarn workspace frontend serve\"",
     "serve-backend": "yarn workspace backend serve",
-    "check": "node scripts/check-contracts.mjs",
+    "check": "node scripts/check-contracts.mjs && node --experimental-strip-types scripts/generate-safelist.mjs --check",
+    "safelist": "node --experimental-strip-types scripts/generate-safelist.mjs",
     "typecheck": "concurrently -n backend,frontend \"yarn workspace backend typecheck\" \"yarn workspace frontend typecheck\"",
     "upgrade": "yarn up -R",
     "prepare": "husky"

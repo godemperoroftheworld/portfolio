@@ -1,8 +1,6 @@
 import 'dotenv/config';
 import apostrophe, { type AposConfig } from 'apostrophe';
 import { column } from './lib/area.ts';
-import { animationStyles, marginStyles } from './lib/styles/index.ts';
-import { scaleChoices } from './lib/util/scale.ts';
 
 apostrophe({
   root: import.meta,
@@ -16,30 +14,6 @@ apostrophe({
           en: {
             label: 'English'
           }
-        }
-      }
-    },
-    '@apostrophecms/rich-text-widget': {
-      options: {
-        stylesWrapper: false
-      },
-      styles: {
-        add: {
-          proseSize: {
-            type: 'select',
-            label: 'Prose size',
-            class: true,
-            def: 'max-md:prose md:prose-lg',
-            choices: scaleChoices({
-              xs: 'prose-sm',
-              sm: 'max-md:prose-sm md:prose',
-              md: 'max-md:prose md:prose-lg',
-              lg: 'max-md:prose-lg md:prose-xl',
-              xl: 'max-md:prose-xl md:prose-2xl'
-            })
-          },
-          margin: marginStyles,
-          animation: animationStyles
         }
       }
     },

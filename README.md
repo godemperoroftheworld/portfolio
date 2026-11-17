@@ -87,7 +87,8 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 
 | Command             | What it does                                                                                           |
 |---------------------|--------------------------------------------------------------------------------------------------------|
-| `yarn check`        | Checks widget, page-type, and theme-token contracts between the backend and frontend.                  |
+| `yarn check`        | Checks widget, page-type, and theme-token contracts, and that the generated safelist is current.       |
+| `yarn safelist`     | Regenerates `frontend/src/styles/safelist.generated.txt` from the backend style definitions.            |
 | `yarn typecheck`    | Type-checks the backend and Astro frontend.                                                            |
 | `yarn dev`          | Runs the backend and Astro dev server together.                                                        |
 | `yarn build`        | Builds the frontend for Node SSR and the backend assets.                                               |
@@ -100,9 +101,10 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 
 ## Git hooks
 
-`yarn install` configures Husky. Commits run:
+Commits run:
 
 - `lint-staged` in `frontend`, `backend`, and `webhook` (Prettier and ESLint)
+- `yarn safelist` regenerates and stages `frontend/src/styles/safelist.generated.txt`
 - `yarn check` for cross-project contracts
 - `yarn typecheck`
 
@@ -184,6 +186,7 @@ A saved widget stores the area key as `widget.type`. A registry key written with
 ## Styling
 
 - Global styles and the Tailwind entry point live in `frontend/src/styles/main.css`.
+- Backend-generated utility classes are written to `frontend/src/styles/safelist.generated.txt` and scanned from `main.css`. Do not edit the generated file; run `yarn safelist` after changing backend style choices.
 - Prefer daisyUI component classes, then Tailwind utilities, then a component-scoped `<style>` block.
 - Do not add component styles to `main.css`.
 - Tailwind scans source files for literal class names. Avoid constructing class names dynamically.

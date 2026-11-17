@@ -8,9 +8,9 @@ function read(file) {
 }
 function objectKeys(source) {
   return new Set(
-      [...source.matchAll(OBJECT_KEY)].map(
-          (match) => match[1] ?? match[2] ?? match[3],
-      ),
+    [...source.matchAll(OBJECT_KEY)].map(
+      (match) => match[1] ?? match[2] ?? match[3],
+    ),
   );
 }
 function compare(name, backend, frontend) {
@@ -23,8 +23,12 @@ function compare(name, backend, frontend) {
   }
 
   console.error(`✖ ${name}`);
-  if (missing.length) console.error(`  missing in frontend: ${missing.join(", ")}`);
-  if (extra.length) console.error(`  extra in frontend: ${extra.join(", ")}`);
+  if (missing.length) {
+    console.error(`  missing in frontend: ${missing.join(", ")}`);
+  }
+  if (extra.length) {
+    console.error(`  extra in frontend: ${extra.join(", ")}`);
+  }
   process.exitCode = 1;
 }
 
@@ -57,8 +61,9 @@ compare("Page types", backendPages, frontendPages);
 // #region Theme tokens
 const THEME_TOKEN = /["'](--[a-z0-9-]+)["']/g;
 
-const themeTokens = (source) =>
-    new Set([...source.matchAll(THEME_TOKEN)].map((match) => match[1]));
+function themeTokens(source) {
+  return new Set([...source.matchAll(THEME_TOKEN)].map((match) => match[1]));
+}
 
 const backendTheme = themeTokens(
   read("backend/modules/theme-editor/lib/theme.ts"),
