@@ -1,15 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-export interface GalleryItem {
+import type { ImageView } from "../utils/image";
+
+export interface GalleryItem extends ImageView {
   id: string;
-  src?: string;
-  srcset?: string;
-  alt?: string;
   href?: string;
   hidden?: boolean;
-  width?: number;
-  height?: number;
-  objectPosition?: string;
 }
 
 interface Props {

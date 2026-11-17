@@ -1,27 +1,22 @@
 ---
 import {
-  getAttachmentUrl,
-  getAttachmentSrcset,
-  getFocalPoint,
-  getWidth,
-  getHeight,
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
 import Figure from "../components/Figure.astro";
 import MerryGoRound from "../components/MerryGoRound.astro";
+import {
+  getFirstImage,
+  getImageView,
+  type AposImageField,
+} from "../utils/image";
 import IconWidget from "./IconWidget.astro";
-
-interface ImageAttachment {
-  alt?: string;
-  [key: string]: unknown;
-}
 
 interface AreaItem {
   type: string;
   _id: string;
   caption?: string;
-  _image?: ImageAttachment[];
+  _image?: AposImageField;
   icon?: string;
 }
 
@@ -56,17 +51,10 @@ const items = (widget.images?.items ?? []).filter(
 );
 
 function imageData(item: AreaItem) {
-  const image = item._image?.[0];
+  const image = getFirstImage(item._image);
   if (!image) return undefined;
 
-  return {
-    src: getAttachmentUrl(image),
-    srcset: getAttachmentSrcset(image),
-    alt: image.alt || item.caption || "",
-    width: getWidth(image),
-    height: getHeight(image),
-    objectPosition: getFocalPoint(image),
-  };
+  return getImageView(image, { alt: item.caption });
 }
 ---
 

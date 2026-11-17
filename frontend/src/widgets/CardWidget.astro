@@ -1,26 +1,20 @@
 ---
 import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
 import {
-  getAttachmentSrcset,
-  getAttachmentUrl,
-  getFocalPoint,
-  getHeight,
-  getWidth,
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
 import Figure from "../components/Figure.astro";
-
-interface ImageDoc {
-  alt?: string;
-  attachment?: { _alt?: string; [key: string]: unknown };
-  [key: string]: unknown;
-}
+import {
+  getFirstImage,
+  getImageView,
+  type AposImageField,
+} from "../utils/image";
 
 interface Props {
   widget: {
     title?: string;
-    _image?: ImageDoc[];
+    _image?: AposImageField;
     content?: { items?: unknown[]; _edit?: boolean };
     actions?: { items?: unknown[]; _edit?: boolean };
   };
@@ -28,17 +22,8 @@ interface Props {
 
 const { widget = {} } = Astro.props;
 
-const image = widget._image?.[0];
-const imageData = image
-  ? {
-      src: getAttachmentUrl(image),
-      srcset: getAttachmentSrcset(image),
-      alt: image.alt || image.attachment?._alt || "",
-      width: getWidth(image),
-      height: getHeight(image),
-      objectPosition: getFocalPoint(image),
-    }
-  : undefined;
+const image = getFirstImage(widget._image);
+const imageData = image ? getImageView(image) : undefined;
 
 const attrs = stylesAttributes(widget, { class: "card" });
 

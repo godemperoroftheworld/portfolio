@@ -1,14 +1,9 @@
 ---
+import type { ImageView } from "../utils/image";
+
 export interface Props {
-  image: {
-    src: string;
-    alt?: string | null;
-    style?: string | null;
-    srcset?: string;
-    objectPosition: string;
-    width?: number | string;
-    height?: number | string;
-    aspectRatio?: string;
+  image: ImageView & {
+    style?: string | null; // class on the img
     inlineStyle?: string | null;
   };
   caption?: string;

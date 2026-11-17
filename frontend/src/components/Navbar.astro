@@ -1,20 +1,15 @@
 ---
 import { Icon } from "astro-icon/components";
-import {
-  getAttachmentUrl,
-  getAttachmentSrcset,
-  getWidth,
-  getHeight,
-} from "@apostrophecms/apostrophe-astro/helpers/universal";
 import Icons from "./Icons.astro";
 import NavbarItem from "./NavbarItem.astro";
 import type { NavLink, SocialLink } from "../utils/link";
+import { getImageView, type AposImage } from "../utils/image";
 import LangPicker from "@src/components/LangPicker.astro";
 import type { AposLocale } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 
 interface Props {
   siteTitle?: string;
-  logo?: any;
+  logo?: AposImage | null;
   homeHref?: string;
   links: NavLink[];
   socials: SocialLink[];
@@ -32,8 +27,7 @@ const {
   localizations,
 } = Astro.props;
 
-const logoSrc = logo ? getAttachmentUrl(logo) : null;
-const logoAlt = logo?.alt || logo?.attachment?._alt || siteTitle;
+const logoView = logo ? getImageView(logo, { alt: siteTitle }) : undefined;
 const title = siteTitle || "Astro CMS Quickstart";
 ---
 
@@ -43,14 +37,14 @@ const title = siteTitle || "Astro CMS Quickstart";
 >
   <div class="navbar-start min-w-fit">
     <a class="btn btn-ghost font-heading text-3xl" href={homeHref}>
-      {logoSrc ? (
+      {logoView ? (
         <img
-          src={logoSrc}
-          alt={logoAlt}
+          src={logoView.src}
+          alt={logoView.alt}
           class="h-12 w-auto"
-          srcset={getAttachmentSrcset(logo)}
-          width={getWidth(logo)}
-          height={getHeight(logo)}
+          srcset={logoView.srcset}
+          width={logoView.width}
+          height={logoView.height}
           decoding="async"
         />
       ) : (
@@ -61,7 +55,9 @@ const title = siteTitle || "Astro CMS Quickstart";
 
   <div class="navbar-center max-md:hidden">
     <ul class="menu menu-horizontal gap-2 menu-lg">
-      {links.map((link) => <NavbarItem link={link} />)}
+      {links.map((link) => (
+        <NavbarItem link={link} />
+      ))}
     </ul>
   </div>
 
@@ -77,20 +73,20 @@ const title = siteTitle || "Astro CMS Quickstart";
       >
         <Icon
           name="lucide:menu"
-          class="size-8 swap-off"
+          class="swap-off size-8"
           aria-hidden="true"
           focusable="false"
         />
         <Icon
           name="lucide:x"
-          class="size-8 swap-on"
+          class="swap-on size-8"
           aria-hidden="true"
           focusable="false"
         />
       </button>
       <div
         id="mobile-menu-panel"
-        class="fixed top-24 left-0 hidden h-[calc(100svh-6rem)] w-dvw origin-top scale-95 flex-col items-center gap-8 rounded-box bg-base-100 p-8 opacity-0 transition transition-discrete duration-200 starting:group-data-[open]:scale-95 starting:group-data-[open]:opacity-0 motion-reduce:transition-none group-data-[open]:flex group-data-[open]:scale-100 group-data-[open]:opacity-100"
+        class="fixed top-24 left-0 hidden h-[calc(100svh-6rem)] w-dvw origin-top scale-95 flex-col items-center gap-8 rounded-box bg-base-100 p-8 opacity-0 transition transition-discrete duration-200 group-data-open:flex group-data-open:scale-100 group-data-open:opacity-100 motion-reduce:transition-none starting:group-data-open:scale-95 starting:group-data-open:opacity-0"
       >
         {localizations.length > 1 && (
           <LangPicker
@@ -110,12 +106,18 @@ const title = siteTitle || "Astro CMS Quickstart";
         )}
 
         <ul class="menu w-72 gap-4 menu-xl p-0">
-          {links.map((link) => <NavbarItem link={link} wide />)}
+          {links.map((link) => (
+            <NavbarItem link={link} wide />
+          ))}
         </ul>
       </div>
     </div>
     {socials.length > 0 && (
-      <Icons socials={socials} class="gap-2 max-xl:hidden" label="Social media" />
+      <Icons
+        socials={socials}
+        class="gap-2 max-xl:hidden"
+        label="Social media"
+      />
     )}
     {localizations.length > 1 && (
       <LangPicker

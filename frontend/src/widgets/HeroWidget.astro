@@ -3,15 +3,15 @@ import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro"
 import {
   stylesAttributes,
   stylesElements,
-  getAttachmentUrl,
-  getFocalPoint,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
+import { getBackgroundImage, getImageView } from "../utils/image";
 
 const { widget = {} } = Astro.props;
 
-const image = widget.background?._image?.[0];
-const backgroundStyle = image
-  ? `background-image: url('${getAttachmentUrl(image)}'); background-position: ${getFocalPoint(image)};`
+const background = getBackgroundImage(widget.background);
+const backgroundView = background ? getImageView(background) : undefined;
+const backgroundStyle = backgroundView
+  ? `background-image: url('${backgroundView.src}'); background-position: ${backgroundView.objectPosition};`
   : "";
 const attrs = stylesAttributes(widget, {
   class: "hero mx-auto hero-height",

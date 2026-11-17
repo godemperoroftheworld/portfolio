@@ -1,20 +1,20 @@
 ---
 import {
-  getAttachmentUrl,
-  getAttachmentSrcset,
-  getFocalPoint,
-  getWidth,
-  getHeight,
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
 import ImageGallery from "../components/ImageGallery.astro";
+import {
+  getFirstImage,
+  getImageView,
+  type AposImageField,
+} from "../utils/image";
 
 interface GalleryItem {
   type: string;
   _id: string;
   caption?: string;
-  _image?: Array<Record<string, unknown>>;
+  _image?: AposImageField;
 }
 
 interface Props {
@@ -31,19 +31,14 @@ const attrs = stylesAttributes(widget);
 const items = (widget.images?.items ?? [])
   .filter((item) => item.type === "@apostrophecms/image")
   .map((item) => {
-    const image = item._image?.[0] as Record<string, never> | undefined;
+    const image = getFirstImage(item._image);
     if (!image) {
       return undefined;
     }
 
     return {
       id: item._id,
-      src: getAttachmentUrl(image),
-      srcset: getAttachmentSrcset(image),
-      alt: image.alt || item.caption || "",
-      width: getWidth(image),
-      height: getHeight(image),
-      objectPosition: getFocalPoint(image),
+      ...getImageView(image, { alt: item.caption }),
     };
   })
   .filter((item) => item !== undefined);
