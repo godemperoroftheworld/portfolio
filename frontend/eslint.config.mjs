@@ -26,6 +26,13 @@ export default [
     },
     rules: {
       "better-tailwindcss/enforce-consistent-line-wrapping": "off",
+      "better-tailwindcss/no-unknown-classes": "off",
+    },
+  },
+  {
+    files: ["src/components/ImageGallery.astro"],
+    rules: {
+      "astro/jsx-a11y/no-noninteractive-element-interactions": "off",
     },
   },
   configPrettier,

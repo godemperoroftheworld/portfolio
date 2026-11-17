@@ -1,0 +1,5 @@
+yarn exec lint-staged --cwd frontend
+yarn exec lint-staged --cwd backend
+yarn exec lint-staged --cwd webhook
+yarn check
+yarn typecheck

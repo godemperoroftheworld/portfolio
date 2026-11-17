@@ -46,7 +46,7 @@ const items = (widget.images?.items ?? [])
       objectPosition: getFocalPoint(image),
     };
   })
-  .filter((item) => Boolean(item));
+  .filter((item) => item !== undefined);
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />

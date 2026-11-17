@@ -18,7 +18,10 @@ export async function getStaticPaths() {
 const aposData = await aposPageFetch(Astro.request);
 
 if (aposData.redirect) {
-  return Astro.redirect(aposData.url, aposData.status);
+  return Astro.redirect(
+    aposData.url ?? "/",
+    aposData.status as 301 | 302 | 303 | 307 | 308 | undefined,
+  );
 }
 if (aposData.notFound) {
   Astro.response.status = 404;

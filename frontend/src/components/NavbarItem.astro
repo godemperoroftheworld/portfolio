@@ -46,7 +46,7 @@ const linkAttrs = (item: NavLink, extra = "") => {
     class: [linkClasses(item).filter(Boolean).join(" "), extra]
       .filter(Boolean)
       .join(" "),
-    "aria-current": active ? "page" : undefined,
+    "aria-current": active ? ("page" as const) : undefined,
   };
 };
 
@@ -55,7 +55,7 @@ const submenuId = `nav-submenu-${crypto.randomUUID()}`;
 
 {hasChildren ? (
   <li
-    class="group dropdown dropdown-end dropdown-bottom dropdown-hover flex! flex-row! items-center"
+    class="group dropdown-hover dropdown dropdown-end dropdown-bottom flex! flex-row! items-center"
     data-nav-dropdown
   >
     <a {...linkAttrs(link, "max-md:flex-1 md:pr-0")}>{link.label}</a>
@@ -74,7 +74,7 @@ const submenuId = `nav-submenu-${crypto.randomUUID()}`;
       <Icon
         name="lucide:chevron-down"
         class:list={[
-          "size-4 transition-all md:group-hover:rotate-180 max-md:size-6",
+          "size-4 transition-all max-md:size-6 md:group-hover:rotate-180",
           isCurrent(link) ? "text-primary" : "text-base-content",
         ]}
         aria-hidden="true"
@@ -83,7 +83,7 @@ const submenuId = `nav-submenu-${crypto.randomUUID()}`;
     </button>
     <ul
       id={submenuId}
-      class="menu dropdown-content left-0 ms-0! mt-0! w-full min-w-fit rounded-box p-2 max-md:static! max-md:basis-full max-md:bg-base-200/50 md:bg-base-200"
+      class="dropdown-content menu left-0 ms-0! mt-0! w-full min-w-fit rounded-box p-2 max-md:static! max-md:basis-full max-md:bg-base-200/50 md:bg-base-200"
     >
       {children.map((child) => (
         <li>

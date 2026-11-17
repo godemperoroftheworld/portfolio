@@ -7,7 +7,7 @@
       "@src/*": ["./src/*"],
       "@root/*": ["../*"],
       "@apostrophecms/apostrophe-astro/helpers/*": [
-        "./node_modules/@apostrophecms/apostrophe-astro/types/helpers/*"
+        "../node_modules/@apostrophecms/apostrophe-astro/types/helpers/*"
       ]
     }
   }

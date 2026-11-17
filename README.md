@@ -88,6 +88,7 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 | Command             | What it does                                                                                           |
 |---------------------|--------------------------------------------------------------------------------------------------------|
 | `yarn check`        | Checks widget, page-type, and theme-token contracts between the backend and frontend.                  |
+| `yarn typecheck`    | Type-checks the backend and Astro frontend.                                                            |
 | `yarn dev`          | Runs the backend and Astro dev server together.                                                        |
 | `yarn build`        | Builds the frontend for Node SSR and the backend assets.                                               |
 | `yarn build:static` | Builds the static frontend. Requires a backend running at `APOS_HOST`.                                 |
@@ -96,6 +97,16 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 | `yarn serve:static` | Previews the static frontend build.                                                                    |
 | `yarn migrate`      | Runs ApostropheCMS database migrations.                                                                |
 | `yarn upgrade`      | Upgrades dependencies in all workspaces.                                                               |
+
+## Git hooks
+
+`yarn install` configures Husky. Commits run:
+
+- `lint-staged` in `frontend`, `backend`, and `webhook` (Prettier and ESLint)
+- `yarn check` for cross-project contracts
+- `yarn typecheck`
+
+Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat: add hero widget` or `fix(backend): correct webhook throttle`.
 
 ## Project structure
 
@@ -124,7 +135,7 @@ astro-cms-quickstart/
 └── webhook/                    # Optional Cloudflare Worker for deploy hooks
 ```
 
-## How content flows
+## Content flow
 
 ApostropheCMS defines every schema, widget, page type, and piece. The Astro frontend never defines data shapes; it receives content over REST and maps it to components.
 
@@ -159,8 +170,6 @@ export default {
 3. Create `frontend/src/widgets/MyWidget.astro`. Widget data arrives as `Astro.props.widget`.
 4. Add it to `frontend/src/widgets/index.ts`.
 5. Enable it in an area by adding the module name **without** `-widget` to the area's `widgets` config.
-
-### The `-widget` suffix
 
 The same widget has different names depending on where you use it.
 
@@ -238,6 +247,8 @@ The backend listens on port `3000`; the frontend on `4321`. Put a reverse proxy 
 
 ### Static frontend
 
+The static frontend should be your user facing & indexed site. It has the best core web vitals, since it's just static HTML
+
 A static build fetches every page and asset from Apostrophe at build time, so the backend must be running and reachable at `APOS_HOST` first. Build and start it in one terminal:
 
 ```bash
@@ -255,6 +266,8 @@ If your content lives on a deployed backend, set `APOS_HOST` in `frontend/.env` 
 
 ### Cloudflare Workers
 
+The worker frontend should be your admin editor.
+
 `yarn build:worker` builds only the frontend, since Workers is a frontend deployment target. Deploy the Apostrophe backend separately and point `APOS_HOST` at its public URL.
 
 ```bash
@@ -266,6 +279,8 @@ yarn deploy
 The `frontend/wrangler-static.jsonc` file is used for the static deploy path. Update its `name` before deploying.
 
 ### Publish webhook
+
+The webhook workspace is also deployed as a worker. It's used as a manual or cron-based trigger to update the static frontend.
 
 Set `APOS_WEBHOOK_URL` to a URL that should be notified after each publish. This is commonly a deploy hook that rebuilds the static frontend.
 

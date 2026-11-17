@@ -10,9 +10,14 @@
   "scripts": {
     "deploy": "wrangler deploy --config wrangler.jsonc",
     "dev": "wrangler dev --config wrangler.jsonc",
-    "start": "wrangler dev --config wrangler.jsonc"
+    "start": "wrangler dev --config wrangler.jsonc",
+    "lint": "eslint --fix .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "prettier": "^3.9.10",
     "wrangler": "^4.152.0"
   }
 }

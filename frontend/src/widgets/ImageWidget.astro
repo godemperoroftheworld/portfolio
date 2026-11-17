@@ -32,7 +32,9 @@ const width = imageObj ? getWidth(imageObj) : undefined;
 const height = imageObj ? getHeight(imageObj) : undefined;
 const aspectRatio = width && height ? `${width}/${height}` : undefined;
 
-const imageAttrs = stylesAttributes(widget, { class: "img-widget__image" });
+const imageAttrs = stylesAttributes(widget, {
+  class: "img-widget__image",
+}) as { class?: string; style?: string };
 
 let link: Link | undefined = {
   url: widget.linkHref,

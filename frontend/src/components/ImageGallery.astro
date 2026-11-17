@@ -65,8 +65,12 @@ const tiles = items.map((item, index) => ({
 <div class={galleryClass} {...carouselAttrs}>
   {tiles.map(({ Tag, item, linkAttrs }) => (
     <Tag
-      class:list={[tileClass, isCarousel && slideClass, item.href && "group"]}
-      style={{ opacity: item.hidden ? 0.5 : 1 }}
+      class:list={[
+        tileClass,
+        isCarousel && slideClass,
+        item.href && "group",
+        item.hidden && "opacity-50",
+      ]}
       {...linkAttrs}
     >
       <div class="absolute size-full skeleton" aria-hidden="true" />
