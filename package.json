@@ -11,6 +11,7 @@
     "webhook"
   ],
   "scripts": {
+    "check": "node scripts/check-contracts.mjs",
     "dev": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend dev\" \"yarn workspace frontend dev\"",
     "build": "yarn build-frontend && yarn build-backend",
     "build-frontend": "yarn workspace frontend build",

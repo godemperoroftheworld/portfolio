@@ -87,6 +87,7 @@ Uploads use the local filesystem by default. Set all four required S3 variables 
 
 | Command             | What it does                                                                                           |
 |---------------------|--------------------------------------------------------------------------------------------------------|
+| `yarn check`        | Checks widget, page-type, and theme-token contracts between the backend and frontend.                  |
 | `yarn dev`          | Runs the backend and Astro dev server together.                                                        |
 | `yarn build`        | Builds the frontend for Node SSR and the backend assets.                                               |
 | `yarn build:static` | Builds the static frontend. Requires a backend running at `APOS_HOST`.                                 |
