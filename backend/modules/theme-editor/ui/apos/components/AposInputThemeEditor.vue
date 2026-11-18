@@ -1,5 +1,6 @@
 <template>
   <AposInputWrapper
+    class="min-w-full"
     :modifiers="modifiers"
     :field="field"
     :error="serverError"
@@ -95,8 +96,8 @@
             create a custom theme.
           </p>
 
-          <div class="grid items-start gap-5 lg:grid-cols-3">
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
+          <div class="grid items-start gap-5 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <section
                 v-for="group in COLOR_GROUPS"
                 :key="group.label"
