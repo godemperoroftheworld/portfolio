@@ -4,6 +4,7 @@ import type {
   ModuleDefinition
 } from 'apostrophe';
 import { content } from '../../lib/area.ts';
+import { link } from '../../lib/fields/link.ts';
 import { scaleChoices } from '../../lib/util/scale.ts';
 import {
   backgroundColour,
@@ -11,6 +12,7 @@ import {
   flexBoxStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
+import { borderColours } from '../../lib/styles/block/border.ts';
 
 const boxGaps: AposFieldChoice[] = scaleChoices({
   xs: '0.25rem',
@@ -56,33 +58,39 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: 'card-md max-sm:w-full sm:w-sm lg:w-md min-h-48 sm:min-h-64 lg:min-h-96',
+        def: 'card-md max-sm:w-full sm:w-xs lg:w-sm',
         choices: [
           {
             label: 'XSmall',
-            value:
-              'card-xs max-sm:w-full sm:w-2xs lg:w-xs min-h-24 sm:min-h-32 lg:min-h-40'
+            value: 'card-sm max-sm:w-full sm:w-3xs lg:w-2xs'
           },
           {
             label: 'Small',
-            value:
-              'card-sm max-sm:w-full sm:w-xs lg:w-sm min-h-32 sm:min-h-48 lg:min-h-64'
+            value: 'card-md max-sm:w-full sm:w-2xs lg:w-xs'
           },
           {
             label: 'Medium',
-            value:
-              'card-md max-sm:w-full sm:w-sm lg:w-md min-h-48 sm:min-h-64 lg:min-h-96'
+            value: 'card-lg max-sm:w-full sm:w-xs lg:w-sm'
           },
           {
             label: 'Large',
-            value:
-              'card-lg max-sm:w-full sm:w-md lg:w-lg min-h-64 sm:min-h-96 lg:min-h-128'
+            value: 'card-xl max-sm:w-full sm:w-sm lg:w-md'
           },
           {
             label: 'XLarge',
-            value:
-              'card-xl max-sm:w-full sm:w-lg lg:w-xl min-h-96 sm:min-h-128 lg:min-h-svh'
+            value: 'card-xl max-sm:w-full sm:w-md lg:w-lg'
           }
+        ]
+      },
+      aspect: {
+        type: 'select',
+        label: 'Aspect ratio',
+        class: true,
+        def: 'aspect-[4/5]',
+        choices: [
+          { label: 'Card', value: 'aspect-[4/5]' },
+          { label: 'Square', value: 'aspect-square' },
+          { label: 'Fit', value: '' }
         ]
       },
       imageType: {
@@ -100,15 +108,23 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Border',
         class: true,
-        def: '',
+        def: 'card-border',
         choices: [
-          { label: 'Default', value: '' },
+          { label: 'None', value: '' },
           { label: 'Solid', value: 'card-border' },
           { label: 'Dashed', value: 'card-dash' }
         ]
       },
+      borderColour: {
+        type: 'select',
+        label: 'Border colour',
+        class: true,
+        def: 'border-base-200',
+        choices: borderColours
+      },
       background: {
         ...backgroundColour(),
+        def: 'base-200',
         if: undefined
       },
       backgroundOpacity: {
@@ -133,8 +149,7 @@ export default {
     add: {
       title: {
         type: 'string',
-        label: 'Title',
-        required: true
+        label: 'Title'
       },
       _image: {
         type: 'relationship',
@@ -157,6 +172,49 @@ export default {
             button: {}
           }
         }
+      },
+      hover3d: {
+        type: 'boolean',
+        label: '3D hover effect',
+        def: false
+      },
+      ...link,
+      cutout: {
+        type: 'boolean',
+        label: 'Cutout',
+        def: false
+      },
+      cutoutSize: {
+        type: 'select',
+        label: 'Cutout size',
+        class: true,
+        def: 'cutout-md',
+        choices: [
+          { label: 'Small', value: 'cutout-sm' },
+          { label: 'Medium', value: 'cutout-md' },
+          { label: 'Large', value: 'cutout-lg' }
+        ]
+      }
+    },
+    group: {
+      content: {
+        label: 'Content',
+        fields: [
+          'title',
+          '_image',
+          'content',
+          'actions',
+          'cutout',
+          'cutoutSize'
+        ]
+      },
+      link: {
+        label: 'Link',
+        fields: ['linkType', '_linkPage', '_linkFile', 'linkUrl', 'linkTarget']
+      },
+      behaviour: {
+        label: 'Behaviour',
+        fields: ['hover3d']
       }
     }
   },

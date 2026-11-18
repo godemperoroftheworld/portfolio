@@ -38,4 +38,4 @@ const borderStyle: AposStyleField = {
   }
 };
 
-export { borderStyle };
+export { borderStyle, borderColours };

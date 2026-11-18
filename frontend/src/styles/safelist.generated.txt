@@ -69,6 +69,9 @@ animate-tilt
 animate-vertical-bounce
 animate-wobble
 animate-zoom-in
+aspect-[4/5]
+aspect-square
+base-200
 bg-accent/(--bg-alpha)
 bg-accent/(--overlay-alpha)
 bg-base-100/(--bg-alpha)
@@ -148,7 +151,6 @@ card-md
 card-side
 card-sm
 card-xl
-card-xs
 enable-trig
 font-accent
 font-body
@@ -236,6 +238,7 @@ lg:stack-y-4
 lg:stack-y-8
 lg:text-5xl
 lg:text-6xl
+lg:w-2xs
 lg:w-lg
 lg:w-md
 lg:w-sm
@@ -369,6 +372,7 @@ sm:text-base
 sm:text-lg
 sm:text-xl
 sm:w-2xs
+sm:w-3xs
 sm:w-lg
 sm:w-md
 sm:w-sm

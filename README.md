@@ -187,8 +187,8 @@ A saved widget stores the area key as `widget.type`. A registry key written with
 
 - Global styles and the Tailwind entry point live in `frontend/src/styles/main.css`.
 - Backend-generated utility classes are written to `frontend/src/styles/safelist.generated.txt` and scanned from `main.css`. Do not edit the generated file; run `yarn safelist` after changing backend style choices.
-- Prefer daisyUI component classes, then Tailwind utilities, then a component-scoped `<style>` block.
-- Do not add component styles to `main.css`.
+- Prefer daisyUI component classes, then Tailwind utilities, then a component-scoped `<style>` block. 
+- Do not add component-level styles to `main.css`.
 - Tailwind scans source files for literal class names. Avoid constructing class names dynamically.
 
 The default theme uses daisyUI's built-in `light` and `dark` themes. Use Global → Appearance → Theme to customise them, or add a `@plugin "daisyui/theme"` block in `main.css` for a build-time theme.

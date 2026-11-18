@@ -1,19 +1,61 @@
 @utility stack-y-* {
-    --stack-y-space: calc(var(--spacing) * --value(integer));
+  --stack-y-space: calc(var(--spacing) * --value(integer));
 
-    & > :not(:last-child) {
-        margin-block-end: var(--stack-y-space);
-    }
+  & > :not(:last-child) {
+    margin-block-end: var(--stack-y-space);
+  }
 
-    & > div > .apos-area > .apos-areas-widgets-list > :not(:last-child) {
-        margin-block-end: var(--stack-y-space);
-    }
+  & > div > .apos-area > .apos-areas-widgets-list > :not(:last-child) {
+    margin-block-end: var(--stack-y-space);
+  }
 }
 
 @utility hero-height {
-    min-height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+  min-height: calc(100svh - 6rem - var(--apos-chrome, 0px));
 
-    @media (width >= 48rem) {
-        height: calc(100svh - 6rem - var(--apos-chrome, 0px));
-    }
+  @media (width >= 48rem) {
+    height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+  }
+}
+
+/* Cutout */
+@utility cutout {
+  --cutout-size: 12px;
+  --cutout-shape: polygon(
+    var(--cutout-size) 0,
+    calc(100% - var(--cutout-size)) 0,
+    100% var(--cutout-size),
+    100% calc(100% - var(--cutout-size)),
+    calc(100% - var(--cutout-size)) 100%,
+    var(--cutout-size) 100%,
+    0 calc(100% - var(--cutout-size)),
+    0 var(--cutout-size)
+  );
+
+  clip-path: var(--cutout-shape);
+
+  & > :first-child {
+    clip-path: var(--cutout-shape);
+    border-radius: 0;
+  }
+}
+@utility cutout-border {
+  --cutout-border-width: 1px;
+  --cutout-border-colour: var(--color-base-200);
+
+  padding: var(--cutout-border-width);
+  background-color: var(--cutout-border-colour);
+
+  & > :first-child {
+    border-width: 0;
+  }
+}
+@utility cutout-sm {
+  --cutout-size: 6px;
+}
+@utility cutout-md {
+  --cutout-size: 12px;
+}
+@utility cutout-lg {
+  --cutout-size: 20px;
 }
