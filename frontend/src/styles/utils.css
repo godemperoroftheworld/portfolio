@@ -43,7 +43,7 @@
   --cutout-border-width: 1px;
   --cutout-border-colour: var(--color-base-200);
 
-  padding: var(--cutout-border-width);
+  padding: var(--border);
   background-color: var(--cutout-border-colour);
 
   & > :first-child {

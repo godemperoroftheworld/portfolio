@@ -33,8 +33,11 @@ const { widget = {} } = Astro.props;
 const image = getFirstImage(widget._image);
 const imageData = image ? getImageView(image) : undefined;
 
-const attrs = stylesAttributes(widget, { class: "card" });
-const classes = (attrs as { class: string }).class.split(/\s+/).filter(Boolean);
+const attrs = stylesAttributes(widget);
+const { class: attrsClass = "" } = attrs as {
+  class?: string;
+};
+const classes = attrsClass.split(/\s+/).filter(Boolean);
 
 const hasContent = Boolean(
   widget.content?.items?.length || widget.content?._edit,
@@ -57,17 +60,11 @@ const linkAttrs = linked
   : {};
 const Wrapper = linked ? "a" : "div";
 
-// Kinda hacky, pulling out margin classes to apply to outer div.
-const MARGIN_CLASS = /(^|:)-?m[trblxy]?(-|$)/;
-const marginClasses = classes.filter((c) => MARGIN_CLASS.test(c)).join(" ");
-
-// Also kinda hacky, to apply cutout border colour correctly
-const hasBorder = classes.some(
-  (className) => className === "card-border" || className === "card-dash",
-);
+// Hack to apply cutout border colour correctly
+const hasBorder = classes.some((className) => className.includes("border-"));
 const borderColour = classes
-  .find((className) => /^border-(?!\d)/.test(className))
-  ?.slice("border-".length);
+  .find((className) => className.includes("border-"))
+  ?.slice("[&_.class]:border".length);
 const cutoutStyle =
   cutout && hasBorder && borderColour
     ? `--cutout-border-colour: var(--color-${borderColour})`
@@ -77,34 +74,37 @@ const cutoutStyle =
 <Fragment set:html={stylesElements(widget)} is:inline />
 <Wrapper
   {...linkAttrs}
-  class:list={[
-    hover3d ? "hover-3d grid" : cutout && hasBorder ? "grid" : "contents",
-    cutout && "cutout",
-    cutout && hasBorder && "w-fit max-w-full cutout-border cutout-lg",
-    marginClasses,
-  ]}
-  style={cutoutStyle}
+  {...attrs}
+  class:list={["w-fit max-w-full", hover3d && "hover-3d grid", classes]}
 >
-  <div {...attrs}>
-    {imageData && (
-      <Figure
-        image={imageData}
-        class="w-full [&_img]:w-full"
-        sizes={imageData.srcset ? "auto" : undefined}
-      />
-    )}
-    <div class="card-body">
-      {widget.title && <h2 class="card-title">{widget.title}</h2>}
-      {hasContent && (
-        <div class="card-content mb-auto flex flex-col">
-          <AposArea area={widget.content} />
-        </div>
+  <div
+    class:list={[
+      cutout && "cutout cutout-lg",
+      cutout && hasBorder && "cutout-border",
+    ]}
+    style={cutoutStyle}
+  >
+    <div class="card">
+      {imageData && (
+        <Figure
+          image={imageData}
+          class="w-full [&_img]:w-full"
+          sizes={imageData.srcset ? "auto" : undefined}
+        />
       )}
-      {hasActions && (
-        <div class="card-actions">
-          <AposArea area={widget.actions} />
-        </div>
-      )}
+      <div class="card-body">
+        {widget.title && <h2 class="card-title">{widget.title}</h2>}
+        {hasContent && (
+          <div class="card-content mb-auto flex flex-col">
+            <AposArea area={widget.content} />
+          </div>
+        )}
+        {hasActions && (
+          <div class="card-actions">
+            <AposArea area={widget.actions} />
+          </div>
+        )}
+      </div>
     </div>
   </div>
   {/* DaisyUI 3D Hover needs 8 empty divs */}

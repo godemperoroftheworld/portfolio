@@ -7,12 +7,11 @@ import { content } from '../../lib/area.ts';
 import { link } from '../../lib/fields/link.ts';
 import { scaleChoices } from '../../lib/util/scale.ts';
 import {
-  backgroundColour,
-  backgroundOpacity,
+  animationStyles,
   flexBoxStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
-import { borderColours } from '../../lib/styles/block/border.ts';
+import { colourChoices } from '../../lib/util/colour.ts';
 
 const boxGaps: AposFieldChoice[] = scaleChoices({
   xs: '0.25rem',
@@ -58,27 +57,32 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: 'card-md max-sm:w-full sm:w-xs lg:w-sm',
+        def: '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-xs [&_.card]:lg:w-sm',
         choices: [
           {
             label: 'XSmall',
-            value: 'card-sm max-sm:w-full sm:w-3xs lg:w-2xs'
+            value:
+              '[&_.card]:card-sm [&_.card]:max-sm:w-full [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs'
           },
           {
             label: 'Small',
-            value: 'card-md max-sm:w-full sm:w-2xs lg:w-xs'
+            value:
+              '[&_.card]:card-md [&_.card]:max-sm:w-full [&_.card]:sm:w-2xs [&_.card]:lg:w-xs'
           },
           {
             label: 'Medium',
-            value: 'card-lg max-sm:w-full sm:w-xs lg:w-sm'
+            value:
+              '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-xs [&_.card]:lg:w-sm'
           },
           {
             label: 'Large',
-            value: 'card-xl max-sm:w-full sm:w-sm lg:w-md'
+            value:
+              '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-sm [&_.card]:lg:w-md'
           },
           {
             label: 'XLarge',
-            value: 'card-xl max-sm:w-full sm:w-md lg:w-lg'
+            value:
+              '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-md [&_.card]:lg:w-lg'
           }
         ]
       },
@@ -86,10 +90,10 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Aspect ratio',
         class: true,
-        def: 'aspect-[4/5]',
+        def: '[&_.card]:aspect-[4/5]',
         choices: [
-          { label: 'Card', value: 'aspect-[4/5]' },
-          { label: 'Square', value: 'aspect-square' },
+          { label: 'Card', value: '[&_.card]:aspect-[4/5]' },
+          { label: 'Square', value: '[&_.card]:aspect-square' },
           { label: 'Fit', value: '' }
         ]
       },
@@ -100,36 +104,34 @@ const cardStyles: AposStyleField = {
         def: '',
         choices: [
           { label: 'Default', value: '' },
-          { label: 'Full', value: 'image-full' },
-          { label: 'Side', value: 'card-side' }
+          { label: 'Full', value: '[&_.card]:image-full' },
+          { label: 'Side', value: '[&_.card]:card-side' }
         ]
       },
       border: {
         type: 'select',
         label: 'Border',
         class: true,
-        def: 'card-border',
+        def: '[&_.card]:card-border',
         choices: [
           { label: 'None', value: '' },
-          { label: 'Solid', value: 'card-border' },
-          { label: 'Dashed', value: 'card-dash' }
+          { label: 'Solid', value: '[&_.card]:card-border' },
+          { label: 'Dashed', value: '[&_.card]:card-dash' }
         ]
       },
       borderColour: {
         type: 'select',
         label: 'Border colour',
         class: true,
-        def: 'border-base-200',
-        choices: borderColours
+        def: '[&_.card]:border-base-200',
+        choices: colourChoices('[&_.card]:border')
       },
       background: {
-        ...backgroundColour(),
-        def: 'base-200',
-        if: undefined
-      },
-      backgroundOpacity: {
-        ...backgroundOpacity,
-        if: undefined
+        type: 'select',
+        label: 'Background',
+        def: '[&_.card]:bg-base-200',
+        class: true,
+        choices: colourChoices('[&_.card]:bg')
       }
     }
   }
@@ -221,6 +223,7 @@ export default {
   styles: {
     add: {
       card: cardStyles,
+      animation: animationStyles,
       contentBox: boxStyles('Content box', '.card-content'),
       actionsBox: boxStyles('Actions box', '.card-actions'),
       margin: marginStyles

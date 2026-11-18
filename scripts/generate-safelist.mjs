@@ -40,20 +40,32 @@ function collectClassNames(field, classNames) {
 }
 
 // Widget-specific styles
-async function collectModuleStyles(classNames) {
+async function collectModuleStyles(classNames, prefixedClassNames) {
   for (const file of await readdir(path.join(ROOT, MODULES_PATH), {
     recursive: true,
   })) {
     if (!file.endsWith("index.ts")) continue;
 
     const module = await importTs(path.join(MODULES_PATH, file));
+    const moduleClassNames = new Set();
     for (const field of Object.values(module.default?.styles?.add ?? {})) {
-      collectClassNames(field, classNames);
+      collectClassNames(field, moduleClassNames);
+    }
+    for (const className of moduleClassNames) {
+      classNames.add(className);
+    }
+
+    // Card styles are forwarded from the wrapper to the inner `.card`.
+    if (file.startsWith(`card-widget${path.sep}`)) {
+      for (const className of moduleClassNames) {
+        prefixedClassNames.add(`[&_>_.card]:${className}`);
+      }
     }
   }
 }
 
 const classNames = new Set();
+const prefixedClassNames = new Set();
 
 // Shared styles
 const stylesModule = await importTs(STYLES_PATH);
@@ -61,10 +73,10 @@ for (const value of Object.values(stylesModule)) {
   collectClassNames(value, classNames);
 }
 
-await collectModuleStyles(classNames);
+await collectModuleStyles(classNames, prefixedClassNames);
 
 // Tailwind scans this file through `@source` in main.css.
-const output = `${[...classNames].sort().join("\n")}\n`;
+const output = `${[...classNames, ...prefixedClassNames].sort().join("\n")}\n`;
 
 // Fail when generated file is out of date
 if (process.argv.includes("--check")) {
