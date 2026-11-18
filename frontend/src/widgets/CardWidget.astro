@@ -75,12 +75,13 @@ const cutoutStyle =
 <Wrapper
   {...linkAttrs}
   {...attrs}
-  class:list={["w-fit max-w-full", hover3d && "hover-3d grid", classes]}
+  class:list={["flex w-fit max-w-full", hover3d && "hover-3d grid", classes]}
 >
   <div
     class:list={[
       cutout && "cutout cutout-lg",
       cutout && hasBorder && "cutout-border",
+      "w-fit max-w-full",
     ]}
     style={cutoutStyle}
   >
