@@ -1,4 +1,5 @@
 import type { AposField, ModuleDefinition } from 'apostrophe';
+import { layout, media } from '../../../lib/area.ts';
 import { link } from '../../../lib/fields/link.ts';
 
 const googleFontField = {
@@ -58,7 +59,7 @@ export default {
       socialLinks: {
         type: 'array',
         label: 'Social Links',
-        help: 'Icons shown beside the navigation links. The icon is chosen by network.',
+        help: 'Icons shown in the navbar and footer. The icon is chosen by network.',
         min: 0,
         max: 10,
         fields: {
@@ -88,6 +89,11 @@ export default {
           }
         }
       },
+      showSocialsInNavbar: {
+        type: 'boolean',
+        label: 'Show social links in the navbar',
+        def: true
+      },
       theme: {
         type: 'siteTheme',
         label: 'Theme',
@@ -112,6 +118,21 @@ export default {
         ...googleFontField,
         label: 'Monospace font (optional)',
         help: 'Used by the "font-mono" utility. Leave blank to use the system monospace stack.'
+      },
+      footer: {
+        type: 'area',
+        label: 'Footer Widgets',
+        options: {
+          widgets: {
+            ...media,
+            ...layout
+          }
+        }
+      },
+      showSocialsInFooter: {
+        type: 'boolean',
+        label: 'Show social links in the footer',
+        def: true
       }
     },
     group: {
@@ -121,7 +142,15 @@ export default {
       },
       navigation: {
         label: 'Navigation',
-        fields: ['_logo', 'navLinks', 'socialLinks']
+        fields: ['_logo', 'navLinks']
+      },
+      social: {
+        label: 'Social',
+        fields: ['socialLinks', 'showSocialsInNavbar']
+      },
+      footer: {
+        label: 'Footer',
+        fields: ['footer', 'showSocialsInFooter']
       },
       appearance: {
         label: 'Appearance',

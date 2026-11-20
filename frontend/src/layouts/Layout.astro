@@ -2,8 +2,8 @@
 import AposLayout from "@apostrophecms/apostrophe-astro/components/layouts/AposLayout.astro";
 import type { AposData } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
-import Icons from "@src/components/Icons.astro";
 import Fonts from "@src/components/Fonts.astro";
 import ThemeStyles from "@src/components/ThemeStyles.astro";
 import "@src/styles/main.css";
@@ -23,8 +23,9 @@ const site = aposData.global;
 const siteTitle = site?.siteTitle ?? "Astro CMS Quickstart";
 const links = site?.navLinks?.filter((link) => link.label) ?? [];
 const socials = site?.socialLinks?.filter((social) => social.linkUrl) ?? [];
+const showNavbarSocials = site?.showSocialsInNavbar !== false;
+const showFooterSocials = site?.showSocialsInFooter !== false;
 const localizations = aposData.localizations ?? [];
-const year = new Date().getFullYear();
 ---
 
 <AposLayout
@@ -53,7 +54,7 @@ const year = new Date().getFullYear();
       logo={site?._logo?.[0]}
       homeHref={homeHref}
       links={links}
-      socials={socials}
+      socials={showNavbarSocials ? socials : []}
       i18n={aposData.i18n}
       localizations={localizations}
     />
@@ -70,19 +71,11 @@ const year = new Date().getFullYear();
     </div>
   </main>
 
-  <footer
+  <Footer
     slot="afterMain"
-    class="mt-6 footer footer-center footer-horizontal border-t border-base-200 py-6 text-base-content/70 max-sm:gap-6 sm:mt-8"
-  >
-    <Icons
-      class="flex gap-2"
-      socials={socials}
-      buttonClass="text-base-content/70"
-      label="Social media"
-    />
-    <span>
-      © {year} {siteTitle}
-    </span>
-    <span>Built with ApostropheCMS and Astro</span>
-  </footer>
+    siteTitle={siteTitle}
+    socials={socials}
+    showSocials={showFooterSocials}
+    area={site?.footer}
+  />
 </AposLayout>

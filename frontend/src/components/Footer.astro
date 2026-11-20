@@ -1,0 +1,45 @@
+---
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+import type { AposAreaData } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import Icons from "./Icons.astro";
+import type { SocialLink } from "../utils/link";
+
+interface Props {
+  siteTitle?: string;
+  socials?: SocialLink[];
+  showSocials?: boolean;
+  area?: AposAreaData;
+}
+
+const {
+  siteTitle = "Astro CMS Quickstart",
+  socials = [],
+  showSocials = true,
+  area,
+} = Astro.props;
+
+const hasAreaContent = Boolean(area?._edit || area?.items?.length);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-6 border-t border-base-200 text-base-content/70 sm:mt-8">
+  {area && hasAreaContent && (
+    <div class="mx-auto w-full px-4 py-8 sm:px-6 lg:px-8">
+      <AposArea area={area} />
+    </div>
+  )}
+
+  <div class="footer footer-center footer-horizontal py-6 max-sm:gap-6">
+    {showSocials && socials.length > 0 && (
+      <Icons
+        class="flex gap-2"
+        socials={socials}
+        buttonClass="text-base-content/70"
+        label="Social media"
+      />
+    )}
+    <span>
+      © {year} {siteTitle}
+    </span>
+  </div>
+</footer>

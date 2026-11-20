@@ -7,7 +7,8 @@ export const media = {
   embed: {},
   accordion: {},
   icon: {},
-  button: {}
+  button: {},
+  card: {}
 };
 
 export const content = {
@@ -21,11 +22,15 @@ export const column = {
   flex: {}
 };
 
-export const full = {
+export const layout = {
   '@apostrophecms/layout': {},
+  flex: {},
+  container: {}
+};
+
+export const full = {
   ...column,
-  card: {},
-  container: {},
+  ...layout,
   hero: {}
 };
 

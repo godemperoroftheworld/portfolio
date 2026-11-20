@@ -8,11 +8,20 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     [key: string]: unknown;
   }
 
+  export interface AposAreaData {
+    _edit?: boolean;
+    items?: Array<Record<string, unknown>>;
+    [key: string]: unknown;
+  }
+
   export interface AposGlobal {
     siteTitle?: string;
     _logo?: Record<string, unknown>[];
     navLinks?: { label?: string; [key: string]: unknown }[];
     socialLinks?: { network?: string; linkUrl?: string }[];
+    showSocialsInNavbar?: boolean;
+    showSocialsInFooter?: boolean;
+    footer?: AposAreaData;
     // Appearance
     theme?: string;
     headingFont?: string;
