@@ -3,6 +3,7 @@ import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
   colourStyle,
+  hoverStyles,
   layerStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
@@ -103,7 +104,8 @@ export default {
       typography: typographyStyles,
       margin: marginStyles,
       layer: layerStyles,
-      animation: animationStyles
+      animation: animationStyles,
+      hover: hoverStyles
     }
   }
 } satisfies ModuleDefinition;

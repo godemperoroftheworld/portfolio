@@ -3,6 +3,7 @@ import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
   colourStyle,
+  hoverStyles,
   layerStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
@@ -53,7 +54,7 @@ export default {
         type: 'icon',
         label: 'Icon',
         required: true,
-        def: 'lucide:heart',
+        def: 'lucide:heart'
       }
     },
     group: {
@@ -72,7 +73,8 @@ export default {
       iconStyle: iconStyles,
       margin: marginStyles,
       layer: layerStyles,
-      animation: animationStyles
+      animation: animationStyles,
+      hover: hoverStyles
     }
   }
 } satisfies ModuleDefinition;

@@ -9,6 +9,7 @@ import { scaleChoices } from '../../lib/util/scale.ts';
 import {
   animationStyles,
   flexBoxStyles,
+  hoverStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
 import { colourChoices } from '../../lib/util/colour.ts';
@@ -224,6 +225,7 @@ export default {
     add: {
       card: cardStyles,
       animation: animationStyles,
+      hover: hoverStyles,
       contentBox: boxStyles('Content box', '.card-content'),
       actionsBox: boxStyles('Actions box', '.card-actions'),
       margin: marginStyles

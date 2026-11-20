@@ -3,6 +3,7 @@ import sanitizeHtml from 'sanitize-html';
 import {
   animationStyles,
   borderStyle,
+  hoverStyles,
   marginStyles,
   roundedStyle,
   widthsStyle
@@ -63,7 +64,8 @@ export default {
       border: borderStyle,
       width: widthsStyle,
       margin: marginStyles,
-      animation: animationStyles
+      animation: animationStyles,
+      hover: hoverStyles
     }
   },
   extendMethods() {

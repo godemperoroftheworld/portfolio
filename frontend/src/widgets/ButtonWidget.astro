@@ -3,20 +3,18 @@ import {
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
-import { getLinkPath, opensInNewTab } from "../utils/link";
+import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
 
 const { widget = {} } = Astro.props;
 
 const isDisabled = widget.isDisabled === true;
 const attrs = stylesAttributes(widget, {
-  class: [
-    "btn flex uppercase tracking-wider",
-    isDisabled && "btn-disabled",
-  ]
+  class: ["btn flex uppercase tracking-wider", isDisabled && "btn-disabled"]
     .filter(Boolean)
     .join(" "),
 });
-const href = getLinkPath(widget);
+const linked = hasLink(widget);
+const href = linked ? getLinkPath(widget) : undefined;
 const newTab = opensInNewTab(widget.linkTarget);
 ---
 

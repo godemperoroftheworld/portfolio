@@ -1,6 +1,7 @@
 import type { ModuleDefinition } from 'apostrophe';
 import {
   appearanceStyles,
+  hoverStyles,
   layerStyles,
   marginStyles
 } from '../../../lib/styles/index.ts';
@@ -13,7 +14,8 @@ export default {
     add: {
       margin: marginStyles,
       appearance: appearanceStyles,
-      layer: layerStyles
+      layer: layerStyles,
+      hover: hoverStyles
     }
   }
 } satisfies ModuleDefinition;

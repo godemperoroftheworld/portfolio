@@ -14,6 +14,7 @@ import {
 import { paddingXStyle, paddingYStyle } from './block/padding.ts';
 import { heightsStyle, widthsStyle } from './block/size.ts';
 import { colourStyle } from './colour.ts';
+import hoverStyles from './hover.ts';
 import { gapStyle, gapXStyle, gapYStyle, spacingYStyle } from './spacing.ts';
 import { roundedStyle } from './block/round.ts';
 import { shadowColorStyle, shadowStyle } from './block/shadow.ts';
@@ -85,6 +86,7 @@ export {
   gapXStyle,
   gapYStyle,
   heightsStyle,
+  hoverStyles,
   layerStyles,
   marginBottomStyle,
   marginStyles,

@@ -7,6 +7,7 @@ import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
   appearanceStyles,
+  hoverStyles,
   layerStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
@@ -97,7 +98,23 @@ export default {
         type: 'boolean',
         label: 'Disabled'
       },
-      ...link
+      ...link,
+      linkType: {
+        ...link.linkType,
+        required: true
+      },
+      _linkPage: {
+        ...link._linkPage,
+        requiredIf: { linkType: 'page' }
+      },
+      _linkFile: {
+        ...link._linkFile,
+        requiredIf: { linkType: 'file' }
+      },
+      linkUrl: {
+        ...link.linkUrl,
+        requiredIf: { linkType: 'url' }
+      }
     },
     group: {
       content: {
@@ -116,7 +133,8 @@ export default {
       margin: marginStyles,
       appearance: appearanceStyles,
       layer: layerStyles,
-      animation: animationStyles
+      animation: animationStyles,
+      hover: hoverStyles
     }
   }
 } satisfies ModuleDefinition;

@@ -18,6 +18,27 @@
   }
 }
 
+/* Hover */
+@custom-variant hover-trigger {
+  &.hover-linked:is(a[href]):hover,
+  a[href]:hover > &.hover-linked,
+  &.hover-always:hover {
+    @slot;
+  }
+}
+
+@utility hover-lift {
+  @apply transition hover-trigger:-translate-y-1;
+}
+
+@utility hover-scale {
+  @apply transition hover-trigger:scale-105;
+}
+
+@utility hover-brighten {
+  @apply transition hover-trigger:brightness-110;
+}
+
 /* Cutout */
 @utility cutout {
   --cutout-size: 12px;
