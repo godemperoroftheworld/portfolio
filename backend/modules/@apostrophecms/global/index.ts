@@ -142,11 +142,11 @@ export default {
       },
       navigation: {
         label: 'Navigation',
-        fields: ['_logo', 'navLinks']
+        fields: ['_logo', 'navLinks', 'showSocialsInNavbar']
       },
       social: {
         label: 'Social',
-        fields: ['socialLinks', 'showSocialsInNavbar']
+        fields: ['socialLinks']
       },
       footer: {
         label: 'Footer',
