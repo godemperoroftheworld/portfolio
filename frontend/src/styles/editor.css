@@ -1,8 +1,8 @@
 body[data-apos-generated] {
-  --apos-chrome: 111px;
+  --apos-height: 111px;
 }
 body[data-apos-generated] > div[data-apos-refreshable] {
-  @apply flex flex-col;
+  @apply flex flex-col apos-height;
 }
 body[data-apos-generated] .enable-trig {
   animation: none;

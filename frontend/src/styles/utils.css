@@ -10,11 +10,19 @@
   }
 }
 
-@utility hero-height {
-  min-height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+@utility apos-height {
+  min-height: calc(100svh - var(--apos-height, 0px));
 
   @media (width >= 48rem) {
-    height: calc(100svh - 6rem - var(--apos-chrome, 0px));
+    height: calc(100svh - var(--apos-height, 0px));
+  }
+}
+
+@utility hero-height {
+  min-height: calc(100svh - 6rem - var(--apos-height, 0px));
+
+  @media (width >= 48rem) {
+    height: calc(100svh - 6rem - var(--apos-height, 0px));
   }
 }
 
