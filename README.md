@@ -40,7 +40,7 @@ yarn dev
 ```
 
 - Frontend: <http://localhost:4321>
-- CMS admin: <http://localhost:3000/login>
+- CMS admin: <http://localhost:4321/login>
 
 ## Environment variables
 
@@ -137,16 +137,6 @@ astro-cms-quickstart/
 └── webhook/                    # Optional Cloudflare Worker for deploy hooks
 ```
 
-## Content flow
-
-ApostropheCMS defines every schema, widget, page type, and piece. The Astro frontend never defines data shapes; it receives content over REST and maps it to components.
-
-The integration provides:
-
-- `aposPageFetch` for loading a page
-- `AposLayout`, `AposArea`, and `AposTemplate` components
-- In-context editing when the frontend is visited by a logged-in editor
-
 ## Adding a page type
 
 1. Create `backend/modules/my-page/index.ts` with `extend: '@apostrophecms/page-type'` and the fields you need.
@@ -187,9 +177,6 @@ A saved widget stores the area key as `widget.type`. A registry key written with
 
 - Global styles and the Tailwind entry point live in `frontend/src/styles/main.css`.
 - Backend-generated utility classes are written to `frontend/src/styles/safelist.generated.txt` and scanned from `main.css`. Do not edit the generated file; run `yarn safelist` after changing backend style choices.
-- Prefer daisyUI component classes, then Tailwind utilities, then a component-scoped `<style>` block. 
-- Do not add component-level styles to `main.css`.
-- Tailwind scans source files for literal class names. Avoid constructing class names dynamically.
 
 The default theme uses daisyUI's built-in `light` and `dark` themes. Use Global → Appearance → Theme to customise them, or add a `@plugin "daisyui/theme"` block in `main.css` for a build-time theme.
 
@@ -221,9 +208,7 @@ To add another Iconify set, install `@iconify-json/<set>` in both `backend` and 
 
 - Local uploads work out of the box.
 - Set the `APOS_S3_*` variables to use S3-compatible storage.
-- Image widgets use the attachment helpers from `@apostrophecms/apostrophe-astro`.
-- The Embed widget accepts iframe-based embed code from providers such as YouTube, Vimeo, Google Maps, Spotify, and Calendly. Scripts, event handlers, inline styles, and non-HTTPS URLs are stripped before the widget is saved. Script-based embeds such as X and Instagram are not supported.
-- If you add a Content Security Policy, allow the iframe hosts you use in `frame-src`.
+- If you add a Content Security Policy, allow the embed/iframe hosts you use in `frame-src`.
 
 ## Internationalisation
 
