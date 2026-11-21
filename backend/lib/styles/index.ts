@@ -19,8 +19,16 @@ import { gapStyle, gapXStyle, gapYStyle, spacingYStyle } from './spacing.ts';
 import { roundedStyle } from './block/round.ts';
 import { shadowColorStyle, shadowStyle } from './block/shadow.ts';
 import zIndexStyle from './block/layer.ts';
+import {
+  fontStyle,
+  fonts,
+  fontWeightStyle,
+  fontWeights,
+  textSizes,
+  textSizeStyle
+} from './typography.ts';
 
-function group(
+function groupStyles(
   label: string,
   add: Record<string, AposStyleField>
 ): AposStyleField {
@@ -36,52 +44,57 @@ function group(
   };
 }
 
-const marginStyles = group('Margin', {
+const marginStyles = groupStyles('Margin', {
   top: marginTopStyle,
   bottom: marginBottomStyle,
   x: marginXStyle
 });
 
-const marginYStyles = group('Margin', {
+const marginYStyles = groupStyles('Margin', {
   top: marginTopStyle,
   bottom: marginBottomStyle
 });
 
-const paddingStyles = group('Padding', {
+const paddingStyles = groupStyles('Padding', {
   x: paddingXStyle,
   y: paddingYStyle
 });
 
-const sizeStyles = group('Size', {
+const sizeStyles = groupStyles('Size', {
   width: widthsStyle,
   height: heightsStyle
 });
 
-const appearanceStyles = group('Appearance', {
+const appearanceStyles = groupStyles('Appearance', {
   round: roundedStyle,
   border: borderStyle,
   shadow: shadowStyle,
   shadowColor: shadowColorStyle
 });
 
-const spacingStyles = group('Spacing', {
+const spacingStyles = groupStyles('Spacing', {
   gap: gapStyle,
   row: gapYStyle,
   column: gapXStyle,
   between: spacingYStyle
 });
 
-const layerStyles = group('Layer', {
+const layerStyles = groupStyles('Layer', {
   zIndex: zIndexStyle
 });
 
 export {
+  groupStyles,
   animationStyles,
   backgroundColour,
   backgroundOpacity,
   backgroundStyles,
   borderStyle,
   colourStyle,
+  fontStyle,
+  fonts,
+  fontWeightStyle,
+  fontWeights,
   gapStyle,
   gapXStyle,
   gapYStyle,
@@ -102,6 +115,8 @@ export {
   sizeStyles,
   spacingStyles,
   spacingYStyle,
+  textSizes,
+  textSizeStyle,
   widthsStyle,
   zIndexStyle,
   appearanceStyles,

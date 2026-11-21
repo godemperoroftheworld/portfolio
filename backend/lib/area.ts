@@ -4,6 +4,7 @@ export const media = {
   '@apostrophecms/rich-text': {},
   '@apostrophecms/file': {},
   text: {},
+  'labeled-text': {},
   embed: {},
   accordion: {},
   icon: {},

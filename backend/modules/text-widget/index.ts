@@ -3,11 +3,13 @@ import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
   colourStyle,
+  fontStyle,
+  fontWeightStyle,
   hoverStyles,
   layerStyles,
-  marginStyles
+  marginStyles,
+  textSizeStyle
 } from '../../lib/styles/index.ts';
-import { scaleChoices } from '../../lib/util/scale.ts';
 
 const typographyStyles: AposStyleField = {
   type: 'object',
@@ -17,32 +19,9 @@ const typographyStyles: AposStyleField = {
   },
   fields: {
     add: {
-      font: {
-        type: 'select',
-        label: 'Font',
-        class: true,
-        def: '',
-        choices: [
-          { label: 'Default', value: '' },
-          { label: 'Heading', value: 'font-heading' },
-          { label: 'Body', value: 'font-body' },
-          { label: 'Accent', value: 'font-accent' },
-          { label: 'Monospace', value: 'font-mono' }
-        ]
-      },
-      size: {
-        type: 'select',
-        label: 'Size',
-        class: true,
-        def: '',
-        choices: scaleChoices({
-          xs: 'text-sm sm:text-base',
-          sm: 'text-base sm:text-lg',
-          md: 'text-lg sm:text-xl',
-          lg: 'text-3xl sm:text-4xl lg:text-5xl',
-          xl: 'text-4xl sm:text-5xl lg:text-6xl'
-        })
-      },
+      font: fontStyle,
+      weight: fontWeightStyle,
+      size: textSizeStyle,
       align: {
         type: 'select',
         label: 'Text align',

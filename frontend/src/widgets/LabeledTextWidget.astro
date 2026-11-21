@@ -1,0 +1,16 @@
+---
+import LabeledText from "../components/LabeledText.astro";
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+
+const { widget = {} } = Astro.props;
+
+const attrs = stylesAttributes(widget, {
+  class: "not-prose"
+});
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<LabeledText {...widget} {...attrs} />
