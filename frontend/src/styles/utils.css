@@ -5,8 +5,12 @@
     margin-block-end: var(--stack-y-space);
   }
 
-  & > div > .apos-area > .apos-areas-widgets-list > :not(:last-child) {
+  & .apos-areas-widgets-list > :not(:last-child) {
     margin-block-end: var(--stack-y-space);
+  }
+
+  & .apos-areas-widgets-list .apos-areas-widgets-list {
+    --stack-y-space: 0;
   }
 }
 
