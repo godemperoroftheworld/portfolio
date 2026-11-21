@@ -20,7 +20,7 @@ const {
   area,
 } = Astro.props;
 
-const hasAreaContent = Boolean(area?._edit || area?.items?.length);
+const hasAreaContent = Boolean(area?.items?.length);
 const year = new Date().getFullYear();
 ---
 
