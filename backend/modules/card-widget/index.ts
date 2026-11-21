@@ -125,7 +125,7 @@ const cardStyles: AposStyleField = {
         label: 'Border colour',
         class: true,
         def: '[&_.card]:border-base-200',
-        choices: colourChoices('[&_.card]:border')
+        choices: colourChoices('[&_.card]:border', { includeContent: true })
       },
       background: {
         type: 'select',

@@ -36,10 +36,10 @@ const { class: attrsClass = "" } = attrs as {
 const classes = attrsClass.split(/\s+/).filter(Boolean);
 
 const hasContent = Boolean(
-  widget.content?.items?.length || widget.content?._edit,
+  widget.content?.items?.length,
 );
 const hasActions = Boolean(
-  widget.actions?.items?.length || widget.actions?._edit,
+  widget.actions?.items?.length,
 );
 
 const hover3d = Boolean(widget.hover3d);
@@ -71,13 +71,13 @@ const cutoutStyle =
 <Wrapper
   {...linkAttrs}
   {...attrs}
-  class:list={["flex w-fit max-w-full", hover3d && "hover-3d grid", classes]}
+  class:list={["flex w-fit max-w-full", hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]", classes]}
 >
   <div
     class:list={[
       cutout && "cutout cutout-lg",
       cutout && hasBorder && "cutout-border",
-      "w-fit max-w-full",
+      "w-fit max-w-full flex",
     ]}
     style={cutoutStyle}
   >
@@ -88,20 +88,23 @@ const cutoutStyle =
           class="w-full [&_img]:w-full"
           sizes={imageData.srcset ? "auto" : undefined}
         />
-      )}
-      <div class="card-body">
-        {widget.title && <h2 class="card-title">{widget.title}</h2>}
-        {hasContent && (
-          <div class="card-content mb-auto flex flex-col">
-            <AposArea area={widget.content} />
-          </div>
-        )}
-        {hasActions && (
-          <div class="card-actions">
-            <AposArea area={widget.actions} />
-          </div>
-        )}
-      </div>
+      )}{
+        (widget.title || hasContent || hasActions) && (
+          <div class="card-body">
+          {widget.title && <h2 class="card-title">{widget.title}</h2>}
+          {hasContent && (
+            <div class="card-content mb-auto flex flex-col">
+              <AposArea area={widget.content} />
+            </div>
+          )}
+          {hasActions && (
+            <div class="card-actions">
+              <AposArea area={widget.actions} />
+            </div>
+          )}
+        </div>
+      )
+    }
     </div>
   </div>
   {/* DaisyUI 3D Hover needs 8 empty divs */}
