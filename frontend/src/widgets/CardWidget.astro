@@ -35,12 +35,8 @@ const { class: attrsClass = "" } = attrs as {
 };
 const classes = attrsClass.split(/\s+/).filter(Boolean);
 
-const hasContent = Boolean(
-  widget.content?.items?.length,
-);
-const hasActions = Boolean(
-  widget.actions?.items?.length,
-);
+const hasContent = Boolean(widget.content?.items?.length);
+const hasActions = Boolean(widget.actions?.items?.length);
 
 const hover3d = Boolean(widget.hover3d);
 const cutout = Boolean(widget.cutout);
@@ -71,40 +67,50 @@ const cutoutStyle =
 <Wrapper
   {...linkAttrs}
   {...attrs}
-  class:list={["flex w-fit max-w-full", hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]", classes]}
+  class:list={[
+    "flex w-fit max-w-full",
+    hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]",
+    classes,
+  ]}
 >
-  <div
-    class:list={[
-      cutout && "cutout cutout-lg",
-      cutout && hasBorder && "cutout-border",
-      "w-fit max-w-full flex",
-    ]}
-    style={cutoutStyle}
-  >
-    <div class="card">
-      {imageData && (
-        <Figure
-          image={imageData}
-          class="w-full [&_img]:w-full"
-          sizes={imageData.srcset ? "auto" : undefined}
-        />
-      )}{
-        (widget.title || hasContent || hasActions) && (
+  <div class:list={["flex min-w-0 max-w-full relative", widget.title && "mt-2"]}>
+    {widget.title && (
+      <h2 class="card-title absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4 text-primary-content ribbon">
+        {widget.title}
+      </h2>
+    )}
+    <div
+      class:list={[
+        cutout && "cutout cutout-lg",
+        cutout && hasBorder && "cutout-border",
+        "w-fit max-w-full flex",
+      ]}
+      style={cutoutStyle}
+    >
+      <div class="card">
+        {imageData && (
+          <Figure
+            image={imageData}
+            class="w-full [&_img]:w-full"
+            sizes={imageData.srcset ? "auto" : undefined}
+          />
+        )}{
+        (hasContent || hasActions) && (
           <div class="card-body">
-          {widget.title && <h2 class="card-title">{widget.title}</h2>}
-          {hasContent && (
-            <div class="card-content mb-auto flex flex-col">
-              <AposArea area={widget.content} />
-            </div>
-          )}
-          {hasActions && (
-            <div class="card-actions">
-              <AposArea area={widget.actions} />
-            </div>
-          )}
-        </div>
-      )
-    }
+            {hasContent && (
+              <div class="card-content mb-auto flex flex-col">
+                <AposArea area={widget.content} />
+              </div>
+            )}
+            {hasActions && (
+              <div class="card-actions">
+                <AposArea area={widget.actions} />
+              </div>
+            )}
+          </div>
+        )
+      }
+      </div>
     </div>
   </div>
   {/* DaisyUI 3D Hover needs 8 empty divs */}

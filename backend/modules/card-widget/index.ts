@@ -58,32 +58,32 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-xs [&_.card]:lg:w-sm',
+        def: '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-sm [&_.card]:lg:w-md text-base [&_.card-title]:text-base',
         choices: [
           {
             label: 'XSmall',
             value:
-              '[&_.card]:card-sm [&_.card]:max-sm:w-full [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs'
+              '[&_.card]:card-sm [&_.card]:max-sm:w-full [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs text-xs [&_.card-title]:text-sm'
           },
           {
             label: 'Small',
             value:
-              '[&_.card]:card-md [&_.card]:max-sm:w-full [&_.card]:sm:w-2xs [&_.card]:lg:w-xs'
+              '[&_.card]:card-sm [&_.card]:max-sm:w-full [&_.card]:sm:w-2xs [&_.card]:lg:w-xs text-sm [&_.card-title]:text-sm'
           },
           {
             label: 'Medium',
             value:
-              '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-xs [&_.card]:lg:w-sm'
+              '[&_.card]:card-md [&_.card]:max-sm:w-full [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-sm [&_.card-title]:text-sm'
           },
           {
             label: 'Large',
             value:
-              '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-sm [&_.card]:lg:w-md'
+              '[&_.card]:card-lg [&_.card]:max-sm:w-full [&_.card]:sm:w-sm [&_.card]:lg:w-md text-base [&_.card-title]:text-base'
           },
           {
             label: 'XLarge',
             value:
-              '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-md [&_.card]:lg:w-lg'
+              '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-md [&_.card]:lg:w-lg text-lg [&_.card-title]:text-lg'
           }
         ]
       },

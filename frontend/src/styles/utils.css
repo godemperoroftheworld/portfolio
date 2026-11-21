@@ -88,3 +88,7 @@
 @utility cutout-lg {
   --cutout-size: 20px;
 }
+
+@utility ribbon {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+}

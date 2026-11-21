@@ -1,3 +1,6 @@
+[&_.card-title]:text-base
+[&_.card-title]:text-lg
+[&_.card-title]:text-sm
 [&_.card]:aspect-[4/5]
 [&_.card]:aspect-square
 [&_.card]:bg-accent
@@ -50,6 +53,9 @@
 [&_.card]:sm:w-md
 [&_.card]:sm:w-sm
 [&_.card]:sm:w-xs
+[&_>_.card]:[&_.card-title]:text-base
+[&_>_.card]:[&_.card-title]:text-lg
+[&_>_.card]:[&_.card-title]:text-sm
 [&_>_.card]:[&_.card]:aspect-[4/5]
 [&_>_.card]:[&_.card]:aspect-square
 [&_>_.card]:[&_.card]:bg-accent
@@ -232,6 +238,10 @@
 [&_>_.card]:sm:mx-3!
 [&_>_.card]:sm:mx-6!
 [&_>_.card]:sm:mx-8!
+[&_>_.card]:text-base
+[&_>_.card]:text-lg
+[&_>_.card]:text-sm
+[&_>_.card]:text-xs
 animate-blurred-fade-in
 animate-bounce
 animate-bounce-fade-in
@@ -673,6 +683,7 @@ text-warning
 text-warning-content
 text-warning-content/70
 text-warning/70
+text-xs
 to-accent
 to-base-100
 to-base-200
