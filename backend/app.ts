@@ -1,7 +1,5 @@
 import 'dotenv/config';
 import apostrophe, { type AposConfig } from 'apostrophe';
-import { column } from './lib/area.ts';
-import { groupStyles, spacingYStyle } from './lib/styles/index.ts';
 
 apostrophe({
   root: import.meta,
@@ -35,25 +33,6 @@ apostrophe({
     '@apostrophecms/global': {
       options: {
         seoGoogleAnalytics: true
-      }
-    },
-    '@apostrophecms/layout-column-widget': {
-      styles: {
-        add: {
-          spacing: groupStyles('Spacing', {
-            between: spacingYStyle
-          })
-        }
-      },
-      fields: {
-        add: {
-          content: {
-            type: 'area',
-            options: {
-              widgets: { ...column }
-            }
-          }
-        }
       }
     },
     'default-page': {},

@@ -576,6 +576,8 @@ lg:mx-16!
 lg:mx-3!
 lg:mx-4!
 lg:mx-8!
+lg:order-first!
+lg:order-last!
 lg:px-12
 lg:px-16
 lg:px-3
@@ -602,6 +604,8 @@ max-md:prose
 max-md:prose-lg
 max-md:prose-sm
 max-md:prose-xl
+max-sm:order-first!
+max-sm:order-last!
 max-sm:w-full
 mb-1!
 mb-2!
@@ -685,6 +689,8 @@ sm:gap-y-2
 sm:gap-y-3
 sm:gap-y-6
 sm:gap-y-8
+sm:max-lg:order-first!
+sm:max-lg:order-last!
 sm:mb-12!
 sm:mb-2!
 sm:mb-3!
