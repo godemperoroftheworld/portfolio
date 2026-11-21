@@ -61,7 +61,6 @@
   }
 }
 @utility cutout-border {
-  --cutout-border-width: 1px;
   --cutout-border-colour: var(--color-base-200);
 
   padding: var(--border);

@@ -3,18 +3,6 @@ import { groupStyles } from '../../lib/styles/index.ts';
 import { colourChoices } from '../../lib/util/colour.ts';
 
 const separatorStyles: AposStyleField = groupStyles('Separator', {
-  size: {
-    type: 'select',
-    label: 'Size',
-    class: true,
-    def: 'border-b',
-    choices: [
-      { label: '1px', value: 'border-b' },
-      { label: '2px', value: 'border-b-2' },
-      { label: '4px', value: 'border-b-4' },
-      { label: '8px', value: 'border-b-8' }
-    ]
-  },
   colour: {
     type: 'select',
     label: 'Colour',

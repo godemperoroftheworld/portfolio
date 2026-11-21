@@ -1,13 +1,6 @@
 import type { AposFieldChoice, AposStyleField } from 'apostrophe';
 import { colourChoices } from '../../util/colour.ts';
 
-const borderWidths: AposFieldChoice[] = [
-  { label: 'Default', value: '' },
-  { label: '1px', value: 'border' },
-  { label: '2px', value: 'border-2' },
-  { label: '4px', value: 'border-4' }
-];
-
 const borderColours: AposFieldChoice[] = colourChoices('border', {
   includeContent: true
 });
@@ -21,11 +14,10 @@ const borderStyle: AposStyleField = {
   fields: {
     add: {
       width: {
-        type: 'select',
-        label: 'Width',
-        class: true,
-        def: '',
-        choices: borderWidths
+        type: 'boolean',
+        label: 'Enabled',
+        class: 'border',
+        def: false
       },
       colour: {
         type: 'select',

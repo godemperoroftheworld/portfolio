@@ -14,8 +14,15 @@ const Wrapper = linked ? "a" : "div";
 ---
 
 <div class:list={["flex flex-col", props.class]}>
-  <Wrapper href={linked ? getLinkPath(props) : undefined} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener noreferrer" : undefined} class="border-b-primary border-b-2 overflow-hidden text-wrap">
+  <Wrapper
+    href={linked ? getLinkPath(props) : undefined}
+    target={newTab ? "_blank" : undefined}
+    rel={newTab ? "noopener noreferrer" : undefined}
+    class="border-b-primary border-b overflow-hidden text-wrap"
+  >
     {props.text}
   </Wrapper>
-  <div class="text-right text-primary font-heading text-base not-italic">{props.label}</div>
+  <div class="text-right text-primary font-heading text-base not-italic">
+    {props.label}
+  </div>
 </div>

@@ -21,6 +21,7 @@
   --font-accent: var(--site-font-accent);
   --font-mono: var(--site-font-mono);
   --max-width-prose: initial;
+  --default-border-width: var(--border);
 }
 
 @layer base {

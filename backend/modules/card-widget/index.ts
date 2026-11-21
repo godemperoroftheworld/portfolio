@@ -118,11 +118,17 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Border',
         class: true,
-        def: '[&_.card]:card-border',
+        def: '[&_.card]:border [&_.card]:border-solid',
         choices: [
           { label: 'None', value: '' },
-          { label: 'Solid', value: '[&_.card]:card-border' },
-          { label: 'Dashed', value: '[&_.card]:card-dash' }
+          {
+            label: 'Solid',
+            value: '[&_.card]:border [&_.card]:border-solid'
+          },
+          {
+            label: 'Dashed',
+            value: '[&_.card]:border [&_.card]:border-dashed'
+          }
         ]
       },
       borderColour: {
