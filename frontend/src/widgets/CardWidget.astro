@@ -52,16 +52,6 @@ const linkAttrs = linked
     }
   : {};
 const Wrapper = linked ? "a" : "div";
-
-// Hack to apply cutout border colour correctly
-const hasBorder = classes.some((className) => className.includes("border-"));
-const borderColour = classes
-  .find((className) => className.includes("border-"))
-  ?.slice("[&_.class]:border".length);
-const cutoutStyle =
-  cutout && hasBorder && borderColour
-    ? `--cutout-border-colour: var(--color-${borderColour})`
-    : undefined;
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
@@ -74,7 +64,9 @@ const cutoutStyle =
     classes,
   ]}
 >
-  <div class:list={["flex min-w-0 max-w-full relative", widget.title && "mt-2"]}>
+  <div
+    class:list={["flex min-w-0 max-w-full relative", widget.title && "mt-2"]}
+  >
     {widget.title && (
       <h2 class="card-title absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4 text-primary-content ribbon">
         {widget.title}
@@ -82,12 +74,11 @@ const cutoutStyle =
     )}
     <div
       class:list={[
-        cutout && "cutout",
+        cutout && "cutout group/cutout",
         cutout && (widget.cutoutSize || "cutout-md"),
-        cutout && hasBorder && "cutout-border",
+        cutout && "cutout-border",
         "w-fit max-w-full flex",
       ]}
-      style={cutoutStyle}
     >
       <div class="card">
         {imageData && (

@@ -29,6 +29,7 @@ interface ColourChoiceOptions {
   includeBase?: boolean;
   includeContent?: boolean;
   faded?: boolean;
+  extraClasses?: (name: string, value: string) => string | string[] | undefined;
 }
 
 export function colourChoices(
@@ -39,7 +40,8 @@ export function colourChoices(
     includeDefault = true,
     includeBase = true,
     includeContent = false,
-    faded = false
+    faded = false,
+    extraClasses
   }: ColourChoiceOptions = {}
 ): AposFieldChoice[] {
   const colours: Array<{ label: string; name: string }> = [];
@@ -58,21 +60,23 @@ export function colourChoices(
     }
   }
 
-  const choices = colours.flatMap(({ label, name }) => {
-    const choice = {
+  const choice = (label: string, name: string, value: string) => {
+    const extra = extraClasses?.(name, value);
+    const extraList = Array.isArray(extra) ? extra : [extra];
+
+    return {
       label: `${label}${labelSuffix}`,
-      value: `${prefix}-${name}${suffix}`
+      value: [value, ...extraList.filter(Boolean)].join(' ')
     };
+  };
+
+  const choices = colours.flatMap(({ label, name }) => {
+    const value = `${prefix}-${name}${suffix}`;
+    const base = choice(label, name, value);
 
     return faded
-      ? [
-          choice,
-          {
-            label: `${label}${labelSuffix} (faded)`,
-            value: `${prefix}-${name}${suffix}/70`
-          }
-        ]
-      : [choice];
+      ? [base, choice(`${label} (faded)`, name, `${value}/70`)]
+      : [base];
   });
 
   return includeDefault

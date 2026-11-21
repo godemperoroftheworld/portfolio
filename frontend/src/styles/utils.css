@@ -61,12 +61,10 @@
   }
 }
 @utility cutout-border {
-  --cutout-border-colour: var(--color-base-200);
-
   padding: var(--border);
-  background-color: var(--cutout-border-colour);
+  background-color: var(--cutout-border-colour, var(--color-base-200));
 
-  & > :first-child {
+  & > :first-child.card {
     border-width: 0;
   }
 }
@@ -81,5 +79,12 @@
 }
 
 @utility ribbon {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 12px) 50%,
+    100% 100%,
+    0 100%,
+    12px 50%
+  );
 }
