@@ -1,6 +1,7 @@
 import type { AposField, ModuleDefinition } from 'apostrophe';
 import { layout, media } from '../../../lib/area.ts';
 import { link } from '../../../lib/fields/link.ts';
+import { getSocialNetwork, socialNetworks } from '../../../lib/socials.ts';
 
 const googleFontField = {
   type: 'google-font',
@@ -67,24 +68,24 @@ export default {
             network: {
               type: 'select',
               label: 'Network',
-              choices: [
-                { label: 'Instagram', value: 'instagram' },
-                { label: 'Facebook', value: 'facebook' },
-                { label: 'TikTok', value: 'tiktok' },
-                { label: 'X', value: 'x' },
-                { label: 'YouTube', value: 'youtube' },
-                { label: 'Threads', value: 'threads' },
-                { label: 'Pinterest', value: 'pinterest' },
-                { label: 'Spotify', value: 'spotify' },
-                { label: 'Email', value: 'email' },
-                { label: 'Other', value: 'other' }
-              ],
+              choices: socialNetworks.map(({ label, value }) => ({
+                label,
+                value
+              })),
               def: 'instagram'
             },
-            linkUrl: {
-              type: 'url',
-              label: 'URL',
-              required: true
+            ...link,
+            linkType: {
+              ...link.linkType,
+              choices: [
+                { label: 'URL', value: 'url' },
+                { label: 'File', value: 'file' }
+              ],
+              def: 'url'
+            },
+            linkTarget: {
+              ...link.linkTarget,
+              def: ['_blank']
             }
           }
         }
@@ -157,5 +158,18 @@ export default {
         fields: ['theme', 'headingFont', 'bodyFont', 'accentFont', 'monoFont']
       }
     }
+  },
+  handlers() {
+    return {
+      '@apostrophecms/page:beforeSend': {
+        addSocialIcons(req: any) {
+          for (const social of req.data.global?.socialLinks ?? []) {
+            const network = getSocialNetwork(social.network);
+            social.label = network?.label ?? social.network ?? 'Social link';
+            social.icon = network?.icon ?? 'lucide:link';
+          }
+        }
+      }
+    };
   }
 } satisfies ModuleDefinition;

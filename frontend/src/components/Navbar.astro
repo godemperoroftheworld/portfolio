@@ -1,18 +1,21 @@
 ---
 import { Icon } from "astro-icon/components";
-import Icons from "./Icons.astro";
+import SocialIcons from "./SocialIcons.astro";
 import NavbarItem from "./NavbarItem.astro";
-import type { NavLink, SocialLink } from "../utils/link";
 import { getImageView, type AposImage } from "../utils/image";
 import LangPicker from "@src/components/LangPicker.astro";
-import type { AposLocale } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import type {
+  AposLocale,
+  AposSocialLink,
+  NavLink,
+} from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 
 interface Props {
   siteTitle?: string;
   logo?: AposImage | null;
   homeHref?: string;
   links: NavLink[];
-  socials: SocialLink[];
+  socials: AposSocialLink[];
   i18n: AposLocale;
   localizations: AposLocale[];
 }
@@ -97,10 +100,9 @@ const title = siteTitle || "Astro CMS Quickstart";
         )}
 
         {socials.length > 0 && (
-          <Icons
+          <SocialIcons
             socials={socials}
-            class="flex justify-center gap-4"
-            iconClass="size-10"
+            class="flex justify-center gap-4 [&_svg]:size-10"
             label="Social media"
           />
         )}
@@ -113,7 +115,7 @@ const title = siteTitle || "Astro CMS Quickstart";
       </div>
     </div>
     {socials.length > 0 && (
-      <Icons
+      <SocialIcons
         socials={socials}
         class="gap-2 max-xl:hidden"
         label="Social media"

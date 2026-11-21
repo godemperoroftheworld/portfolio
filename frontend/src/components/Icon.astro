@@ -1,0 +1,43 @@
+---
+import { Icon as AstroIcon } from "astro-icon/components";
+import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
+import type { AposLink } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+
+interface Props {
+  name: string;
+  link?: AposLink | null;
+  label?: string;
+  title?: string;
+  class?: string;
+  linkClass?: string;
+  [key: string]: unknown;
+}
+
+const {
+  name,
+  link,
+  label,
+  title,
+  class: className,
+  linkClass,
+  ...rest
+} = Astro.props;
+
+const linked = hasLink(link);
+const newTab = opensInNewTab(link?.linkTarget);
+---
+
+{linked ? (
+  <a
+    href={getLinkPath(link)}
+    target={newTab ? "_blank" : undefined}
+    rel={newTab ? "noopener noreferrer" : undefined}
+    class={linkClass}
+    aria-label={label ?? link?.label}
+    title={title ?? link?.label}
+  >
+    <AstroIcon name={name} class={className} {...rest} />
+  </a>
+) : (
+  <AstroIcon name={name} class={className} {...rest} />
+)}

@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import type { AposSocialLink } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+
+interface Props {
+  socials: AposSocialLink[];
+  class?: string;
+  buttonClass?: string;
+  iconClass?: string;
+  label?: string;
+}
+
+const {
+  socials,
+  class: className,
+  buttonClass,
+  iconClass = "size-5",
+  label,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class={className}
+  role={label ? "group" : undefined}
+  aria-label={label}
+  {...rest}
+>
+  {socials.map((social) => (
+    <Icon
+      name={social.icon}
+      link={social}
+      label={social.label}
+      title={social.label}
+      class={iconClass}
+      linkClass={["btn btn-square btn-ghost", buttonClass]
+        .filter(Boolean)
+        .join(" ")}
+      aria-hidden="true"
+      focusable="false"
+    />
+  ))}
+</div>

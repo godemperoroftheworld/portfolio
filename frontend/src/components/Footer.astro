@@ -1,12 +1,14 @@
 ---
 import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
-import type { AposAreaData } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
-import Icons from "./Icons.astro";
-import type { SocialLink } from "../utils/link";
+import type {
+  AposAreaData,
+  AposSocialLink,
+} from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import SocialIcons from "./SocialIcons.astro";
 
 interface Props {
   siteTitle?: string;
-  socials?: SocialLink[];
+  socials?: AposSocialLink[];
   showSocials?: boolean;
   area?: AposAreaData;
 }
@@ -31,7 +33,7 @@ const year = new Date().getFullYear();
 
   <div class="footer footer-center footer-horizontal py-6 max-sm:gap-6">
     {showSocials && socials.length > 0 && (
-      <Icons
+      <SocialIcons
         class="flex gap-2"
         socials={socials}
         buttonClass="text-base-content/70"

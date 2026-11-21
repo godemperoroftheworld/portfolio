@@ -14,11 +14,29 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     [key: string]: unknown;
   }
 
+  export interface AposLink {
+    label?: string;
+    linkType?: string;
+    _linkPage?: Array<{ _url?: string }> | { _url?: string };
+    linkFile?: Array<{ _url?: string }> | { _url?: string };
+    linkUrl?: string;
+    linkTarget?: string[];
+    [key: string]: unknown;
+  }
+
+  export interface NavLink extends AposLink {
+    children?: NavLink[];
+  }
+
+  export interface AposSocialLink extends AposLink {
+    icon: string;
+  }
+
   export interface AposGlobal {
     siteTitle?: string;
     _logo?: Record<string, unknown>[];
-    navLinks?: { label?: string; [key: string]: unknown }[];
-    socialLinks?: { network?: string; linkUrl?: string }[];
+    navLinks?: NavLink[];
+    socialLinks?: AposSocialLink[];
     showSocialsInNavbar?: boolean;
     showSocialsInFooter?: boolean;
     footer?: AposAreaData;

@@ -213,7 +213,7 @@ export default {
       },
       link: {
         label: 'Link',
-        fields: ['linkType', '_linkPage', '_linkFile', 'linkUrl', 'linkTarget']
+        fields: ['linkType', '_linkPage', 'linkFile', 'linkUrl', 'linkTarget']
       },
       behaviour: {
         label: 'Behaviour',

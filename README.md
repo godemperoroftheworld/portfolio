@@ -131,7 +131,7 @@ astro-cms-quickstart/
 │   │   ├── pages/              # Catch-all CMS route
 │   │   ├── styles/             # Tailwind entry point and global styles
 │   │   ├── templates/          # Page type registry
-│   │   ├── utils/              # Link and social helpers
+│   │   ├── utils/              # Helpers
 │   │   └── widgets/            # Widget registry and components
 │   └── public/                 # Static assets
 └── webhook/                    # Optional Cloudflare Worker for deploy hooks

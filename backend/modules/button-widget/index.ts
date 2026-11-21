@@ -107,8 +107,8 @@ export default {
         ...link._linkPage,
         requiredIf: { linkType: 'page' }
       },
-      _linkFile: {
-        ...link._linkFile,
+      linkFile: {
+        ...link.linkFile,
         requiredIf: { linkType: 'file' }
       },
       linkUrl: {
@@ -123,7 +123,7 @@ export default {
       },
       link: {
         label: 'Link',
-        fields: ['linkType', '_linkPage', '_linkFile', 'linkUrl', 'linkTarget']
+        fields: ['linkType', '_linkPage', 'linkFile', 'linkUrl', 'linkTarget']
       }
     }
   },

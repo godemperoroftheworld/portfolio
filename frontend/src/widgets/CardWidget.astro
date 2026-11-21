@@ -10,12 +10,8 @@ import {
   getImageView,
   type AposImageField,
 } from "../utils/image";
-import {
-  getLinkPath,
-  hasLink,
-  opensInNewTab,
-  type AposLink,
-} from "../utils/link";
+import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
+import type { AposLink } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 
 interface Props {
   widget: AposLink & {

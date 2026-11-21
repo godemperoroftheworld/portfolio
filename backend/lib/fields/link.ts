@@ -20,7 +20,7 @@ export const link = {
       linkType: 'page'
     }
   },
-  _linkFile: {
+  linkFile: {
     type: 'attachment',
     label: 'File',
     group: 'office',

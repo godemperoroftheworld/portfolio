@@ -6,6 +6,7 @@ import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
 import Fonts from "@src/components/Fonts.astro";
 import ThemeStyles from "@src/components/ThemeStyles.astro";
+import { hasLink } from "../utils/link";
 import "@src/styles/main.css";
 
 interface Props {
@@ -21,8 +22,8 @@ const homeHref = aposData.home?._url
 
 const site = aposData.global;
 const siteTitle = site?.siteTitle ?? "Astro CMS Quickstart";
-const links = site?.navLinks?.filter((link) => link.label) ?? [];
-const socials = site?.socialLinks?.filter((social) => social.linkUrl) ?? [];
+const links = site?.navLinks ?? [];
+const socials = (site?.socialLinks ?? []).filter(hasLink);
 const showNavbarSocials = site?.showSocialsInNavbar !== false;
 const showFooterSocials = site?.showSocialsInFooter !== false;
 const localizations = aposData.localizations ?? [];
@@ -74,8 +75,7 @@ const localizations = aposData.localizations ?? [];
   <Footer
     slot="afterMain"
     siteTitle={siteTitle}
-    socials={socials}
-    showSocials={showFooterSocials}
+    socials={showFooterSocials ? socials : []}
     area={site?.footer}
   />
 </AposLayout>
