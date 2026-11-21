@@ -9,7 +9,8 @@ export const media = {
   accordion: {},
   icon: {},
   button: {},
-  card: {}
+  card: {},
+  separator: {}
 };
 
 export const content = {

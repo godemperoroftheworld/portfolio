@@ -66,6 +66,7 @@ apostrophe({
     'icon-field': {},
     'icon-widget': {},
     'labeled-text-widget': {},
+    'separator-widget': {},
     'embed-widget': {},
     'google-fonts': {},
     'theme-editor': {},
