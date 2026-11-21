@@ -39,6 +39,24 @@
   }
 }
 
+@layer utilities {
+  .border {
+    border-width: var(--border) !important;
+  }
+  .border-t {
+    border-top-width: var(--border) !important;
+  }
+  .border-b {
+    border-bottom-width: var(--border) !important;
+  }
+  .border-l {
+    border-left-width: var(--border) !important;
+  }
+  .border-r {
+    border-right-width: var(--border) !important;
+  }
+}
+
 html {
   font-family: var(--font-body);
 }
