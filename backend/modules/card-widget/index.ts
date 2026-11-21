@@ -84,6 +84,11 @@ const cardStyles: AposStyleField = {
             label: 'XLarge',
             value:
               '[&_.card]:card-xl [&_.card]:max-sm:w-full [&_.card]:sm:w-md [&_.card]:lg:w-lg text-lg [&_.card-title]:text-lg'
+          },
+          {
+            label: 'Max',
+            value:
+              '[&_.card]:card-xl [&_.card]:w-svw text-lg [&_.card-title]:text-lg'
           }
         ]
       },

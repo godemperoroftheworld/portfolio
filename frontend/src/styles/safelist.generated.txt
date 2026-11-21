@@ -53,6 +53,7 @@
 [&_.card]:sm:w-md
 [&_.card]:sm:w-sm
 [&_.card]:sm:w-xs
+[&_.card]:w-svw
 [&_>_.card]:[&_.card-title]:text-base
 [&_>_.card]:[&_.card-title]:text-lg
 [&_>_.card]:[&_.card-title]:text-sm
@@ -108,6 +109,7 @@
 [&_>_.card]:[&_.card]:sm:w-md
 [&_>_.card]:[&_.card]:sm:w-sm
 [&_>_.card]:[&_.card]:sm:w-xs
+[&_>_.card]:[&_.card]:w-svw
 [&_>_.card]:animate-blurred-fade-in
 [&_>_.card]:animate-bounce
 [&_>_.card]:animate-bounce-fade-in
