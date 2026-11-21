@@ -385,6 +385,9 @@ btn-warning
 btn-wide
 btn-xl
 btn-xs
+cutout-lg
+cutout-md
+cutout-sm
 duration-150
 duration-300
 duration-500

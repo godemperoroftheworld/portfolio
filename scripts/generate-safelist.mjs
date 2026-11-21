@@ -55,6 +55,14 @@ async function collectModuleStyles(classNames, prefixedClassNames) {
       classNames.add(className);
     }
 
+    const schemaClassNames = new Set();
+    for (const field of Object.values(module.default?.fields?.add ?? {})) {
+      collectClassNames(field, schemaClassNames);
+    }
+    for (const className of schemaClassNames) {
+      classNames.add(className);
+    }
+
     // Card styles are forwarded from the wrapper to the inner `.card`.
     if (file.startsWith(`card-widget${path.sep}`)) {
       for (const className of moduleClassNames) {
