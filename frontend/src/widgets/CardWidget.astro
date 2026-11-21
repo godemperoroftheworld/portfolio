@@ -59,13 +59,16 @@ const Wrapper = linked ? "a" : "div";
   {...linkAttrs}
   {...attrs}
   class:list={[
-    "flex w-fit max-w-full",
+    "flex max-sm:w-full max-w-full",
     hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]",
     classes,
   ]}
 >
   <div
-    class:list={["flex min-w-0 max-w-full relative", widget.title && "mt-2"]}
+    class:list={[
+      "flex min-w-0 max-sm:w-full max-w-full relative",
+      widget.title && "mt-2",
+    ]}
   >
     {widget.title && (
       <h2 class="card-title absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4 text-primary-content ribbon">
@@ -77,10 +80,10 @@ const Wrapper = linked ? "a" : "div";
         cutout && "cutout group/cutout",
         cutout && (widget.cutoutSize || "cutout-md"),
         cutout && "cutout-border",
-        "w-fit max-w-full flex",
+        "max-sm:w-full sm:w-fit max-w-full flex",
       ]}
     >
-      <div class="card">
+      <div class="card max-sm:w-full">
         {imageData && (
           <Figure
             image={imageData}
@@ -89,7 +92,7 @@ const Wrapper = linked ? "a" : "div";
           />
         )}
         {(hasContent || hasActions) && (
-          <div class="card-body">
+          <div class="card-body max-sm:text-sm">
             {hasContent && (
               <div class="card-content mb-auto flex flex-col">
                 <AposArea area={widget.content} />
