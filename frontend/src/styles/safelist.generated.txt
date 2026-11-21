@@ -190,10 +190,10 @@
 [&_>_.card]:ease-out
 [&_>_.card]:enable-trig
 [&_>_.card]:hover-always
-[&_>_.card]:hover-brighten
-[&_>_.card]:hover-lift
 [&_>_.card]:hover-linked
-[&_>_.card]:hover-scale
+[&_>_.card]:hover-trigger:-translate-y-1
+[&_>_.card]:hover-trigger:brightness-110
+[&_>_.card]:hover-trigger:scale-105
 [&_>_.card]:lg:mb-12!
 [&_>_.card]:lg:mb-16!
 [&_>_.card]:lg:mb-3!
@@ -244,6 +244,7 @@
 [&_>_.card]:text-lg
 [&_>_.card]:text-sm
 [&_>_.card]:text-xs
+[&_>_.card]:transition
 animate-blurred-fade-in
 animate-bounce
 animate-bounce-fade-in
@@ -465,10 +466,10 @@ gap-y-8
 h-fit
 h-full
 hover-always
-hover-brighten
-hover-lift
 hover-linked
-hover-scale
+hover-trigger:-translate-y-1
+hover-trigger:brightness-110
+hover-trigger:scale-105
 italic
 lg:gap-12
 lg:gap-16
@@ -725,6 +726,7 @@ to-secondary
 to-success
 to-transparent
 to-warning
+transition
 w-fit
 w-full
 z-1

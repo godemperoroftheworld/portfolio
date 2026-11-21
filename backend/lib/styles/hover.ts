@@ -16,9 +16,13 @@ const whenChoices: AposFieldChoice[] = [
 ];
 
 const effectChoices: AposFieldChoice[] = [
-  { label: 'Lift', value: 'hover-lift' },
-  { label: 'Scale', value: 'hover-scale' },
-  { label: 'Brighten', value: 'hover-brighten' }
+  { label: 'Lift', value: 'transition hover-trigger:-translate-y-1' },
+  { label: 'Scale', value: 'transition hover-trigger:scale-105' },
+  {
+    label: 'Scale and Lift',
+    value: 'transition hover-trigger:-translate-y-1 hover-trigger:scale-105'
+  },
+  { label: 'Brighten', value: 'transition hover-trigger:brightness-110' }
 ];
 
 const easingChoices: AposFieldChoice[] = [
@@ -54,7 +58,7 @@ const hoverStyles: AposStyleField = {
         type: 'select',
         label: 'Effect',
         class: true,
-        def: 'hover-lift',
+        def: 'transition hover-trigger:-translate-y-1',
         choices: effectChoices,
         if: { when: { $exists: true, $ne: '' } }
       },
