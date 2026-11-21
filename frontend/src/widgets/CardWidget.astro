@@ -21,6 +21,7 @@ interface Props {
     actions?: { items?: unknown[]; _edit?: boolean };
     hover3d?: boolean;
     cutout?: boolean;
+    cutoutSize?: string;
   };
 }
 
@@ -81,7 +82,8 @@ const cutoutStyle =
     )}
     <div
       class:list={[
-        cutout && "cutout cutout-lg",
+        cutout && "cutout",
+        cutout && (widget.cutoutSize || "cutout-md"),
         cutout && hasBorder && "cutout-border",
         "w-fit max-w-full flex",
       ]}
@@ -94,8 +96,8 @@ const cutoutStyle =
             class="w-full [&_img]:w-full"
             sizes={imageData.srcset ? "auto" : undefined}
           />
-        )}{
-        (hasContent || hasActions) && (
+        )}
+        {(hasContent || hasActions) && (
           <div class="card-body">
             {hasContent && (
               <div class="card-content mb-auto flex flex-col">
@@ -108,8 +110,7 @@ const cutoutStyle =
               </div>
             )}
           </div>
-        )
-      }
+        )}
       </div>
     </div>
   </div>
