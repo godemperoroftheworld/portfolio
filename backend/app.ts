@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import apostrophe, { type AposConfig } from 'apostrophe';
 import { column } from './lib/area.ts';
+import { spacingStyles } from './lib/styles/index.ts';
 
 apostrophe({
   root: import.meta,
@@ -37,6 +38,11 @@ apostrophe({
       }
     },
     '@apostrophecms/layout-column-widget': {
+      styles: {
+        add: {
+          spacing: spacingStyles
+        }
+      },
       fields: {
         add: {
           content: {
@@ -59,6 +65,7 @@ apostrophe({
     'accordion-widget': {},
     'icon-field': {},
     'icon-widget': {},
+    'labeled-text-widget': {},
     'embed-widget': {},
     'google-fonts': {},
     'theme-editor': {},
