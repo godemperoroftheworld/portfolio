@@ -144,6 +144,26 @@ const cardStyles: AposStyleField = {
         def: '[&_.card]:bg-base-200',
         class: true,
         choices: colourChoices('[&_.card]:bg')
+      },
+      shadow: {
+        type: 'select',
+        label: 'Shadow',
+        class: true,
+        def: '',
+        choices: scaleChoices({
+          xs: '[&_.card]:shadow-xs',
+          sm: '[&_.card]:shadow-sm',
+          md: '[&_.card]:shadow-md',
+          lg: '[&_.card]:shadow-lg',
+          xl: '[&_.card]:shadow-xl'
+        })
+      },
+      shadowColour: {
+        type: 'select',
+        label: 'Shadow colour',
+        class: true,
+        def: '',
+        choices: colourChoices('[&_.card]:shadow', { suffix: '/30' })
       }
     }
   }
