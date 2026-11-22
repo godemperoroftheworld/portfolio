@@ -24,6 +24,7 @@ const boxGaps: AposFieldChoice[] = scaleChoices({
 
 const cardBorderColours: AposFieldChoice[] = colourChoices('[&_.card]:border', {
   includeContent: true,
+  includeDefault: false,
   extraClasses: (name) => `[--cutout-border-colour:var(--color-${name})]`
 });
 
@@ -63,12 +64,17 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: '[&_.card]:card-lg [&_.card]:sm:w-sm [&_.card]:lg:w-md text-base [&_.card-title]:text-base',
+        def: '[&_.card]:card-md [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-base [&_.card-title]:text-base',
         choices: [
+          {
+            label: 'Min',
+            value:
+              '[&_.card]:card-sm text-sm [&_.card-title]:text-sm [&_.cutout]:grid [&_.card]:min-w-24 [&_.card]:min-h-24'
+          },
           {
             label: 'XSmall',
             value:
-              '[&_.card]:card-sm [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs text-xs [&_.card-title]:text-sm'
+              '[&_.card]:card-sm [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs text-sm [&_.card-title]:text-sm'
           },
           {
             label: 'Small',
@@ -78,7 +84,7 @@ const cardStyles: AposStyleField = {
           {
             label: 'Medium',
             value:
-              '[&_.card]:card-md [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-sm [&_.card-title]:text-sm'
+              '[&_.card]:card-md [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-base [&_.card-title]:text-base'
           },
           {
             label: 'Large',
@@ -142,7 +148,7 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Border colour',
         class: true,
-        def: '[&_.card]:border-base-200',
+        def: '[&_.card]:border-base-200 [--cutout-border-colour:var(--color-base-200)]',
         choices: cardBorderColours
       },
       background: {
@@ -225,6 +231,17 @@ export default {
         label: 'Cutout',
         def: false
       },
+      cutoutType: {
+        type: 'select',
+        label: 'Cutout Type',
+        class: true,
+        def: '',
+        choices: [
+          { label: 'Corners', value: '' },
+          { label: 'Ribbon', value: 'cutout-ribbon' },
+          { label: 'Shield', value: 'cutout-shield' }
+        ]
+      },
       cutoutSize: {
         type: 'select',
         label: 'Cutout size',
@@ -235,27 +252,29 @@ export default {
           { label: 'Medium', value: 'cutout-md' },
           { label: 'Large', value: 'cutout-lg' }
         ]
+      },
+      titleType: {
+        type: 'select',
+        label: 'Title type',
+        def: 'ribbon',
+        choices: [
+          { label: 'Ribbon', value: 'ribbon' },
+          { label: 'Plain', value: 'plain' }
+        ]
       }
     },
     group: {
       content: {
         label: 'Content',
-        fields: [
-          'title',
-          '_image',
-          'content',
-          'actions',
-          'cutout',
-          'cutoutSize'
-        ]
+        fields: ['title', '_image', 'content', 'actions']
+      },
+      variant: {
+        label: 'Variant',
+        fields: ['titleType', 'cutout', 'cutoutType', 'cutoutSize', 'hover3d']
       },
       link: {
         label: 'Link',
         fields: ['linkType', '_linkPage', 'linkFile', 'linkUrl', 'linkTarget']
-      },
-      behaviour: {
-        label: 'Behaviour',
-        fields: ['hover3d']
       }
     }
   },

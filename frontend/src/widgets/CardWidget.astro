@@ -22,6 +22,8 @@ interface Props {
     hover3d?: boolean;
     cutout?: boolean;
     cutoutSize?: string;
+    cutoutType?: string;
+    titleType?: "ribbon" | "plain";
   };
 }
 
@@ -67,23 +69,28 @@ const Wrapper = linked ? "a" : "div";
   <div
     class:list={[
       "flex min-w-0 max-sm:w-full max-w-full relative",
-      widget.title && "mt-2",
+      widget.title && widget.titleType === "ribbon" && "mt-2",
     ]}
   >
-    {widget.title && (
-      <h2 class="card-title absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4 text-primary-content ribbon">
+    {widget.title && widget.titleType === "ribbon" && (
+      <h2 class="card-title cutout cutout-ribbon absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
         {widget.title}
       </h2>
     )}
     <div
       class:list={[
         cutout && "cutout group/cutout",
-        cutout && (widget.cutoutSize || "cutout-md"),
-        cutout && "cutout-border",
+        cutout && widget.cutoutSize,
+        cutout && widget.cutoutType,
         "max-sm:w-full sm:w-fit max-w-full flex",
       ]}
     >
       <div class="card max-sm:w-full">
+        {widget.title && widget.titleType === "plain" && (
+          <h2 class="card-title font-normal mx-auto text-center mt-2">
+            {widget.title}
+          </h2>
+        )}
         {imageData && (
           <Figure
             image={imageData}
@@ -92,9 +99,14 @@ const Wrapper = linked ? "a" : "div";
           />
         )}
         {(hasContent || hasActions) && (
-          <div class="card-body max-sm:text-sm">
+          <div class="card-body max-sm:text-sm flex">
             {hasContent && (
-              <div class="card-content mb-auto flex flex-col">
+              <div
+                class:list={[
+                  "card-content flex flex-col grow",
+                  hasActions && "mb-auto",
+                ]}
+              >
                 <AposArea area={widget.content} />
               </div>
             )}
@@ -119,6 +131,12 @@ const Wrapper = linked ? "a" : "div";
     & > div,
     & > div > .apos-areas-widgets-list {
       display: contents;
+    }
+  }
+
+  @media (width < 40rem) {
+    .apos-area-widget-wrapper[data-apos-test="widget:card"] {
+      width: 100%;
     }
   }
 </style>

@@ -60,11 +60,24 @@
     border-radius: 0;
   }
 }
+@utility cutout-shield {
+  --cutout-shape: polygon(50% 0%, 100% 9%, 88% 74%, 52% 100%, 12% 74%, 0% 9%);
+}
+@utility cutout-ribbon {
+  --cutout-shape: polygon(
+          0 0,
+          100% 0,
+          calc(100% - 12px) 50%,
+          100% 100%,
+          0 100%,
+          12px 50%
+  );
+}
 @utility cutout-border {
   padding: var(--border);
   background-color: var(--cutout-border-colour, var(--color-base-200));
 
-  & > :first-child.card {
+  & > :first-child {
     border-width: 0;
   }
 }
@@ -76,15 +89,4 @@
 }
 @utility cutout-lg {
   --cutout-size: 20px;
-}
-
-@utility ribbon {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    calc(100% - 12px) 50%,
-    100% 100%,
-    0 100%,
-    12px 50%
-  );
 }
