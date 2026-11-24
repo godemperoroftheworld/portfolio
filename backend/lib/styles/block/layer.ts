@@ -7,10 +7,10 @@ const zIndexStyle: AposStyleField = {
   def: '',
   choices: [
     { label: 'Default', value: '' },
-    { label: '1', value: 'relative z-1' },
-    { label: '2', value: 'relative z-2' },
-    { label: '5', value: 'relative z-5' },
-    { label: '10', value: 'relative z-10' }
+    { label: '1', value: 'z-1' },
+    { label: '2', value: 'z-2' },
+    { label: '5', value: 'z-5' },
+    { label: '10', value: 'z-10' }
   ]
 };
 

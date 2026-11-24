@@ -17,6 +17,7 @@ import SeparatorWidget from "./SeparatorWidget.astro";
 import AccordionWidget from "./AccordionWidget.astro";
 import IconWidget from "./IconWidget.astro";
 import EmbedWidget from "./EmbedWidget.astro";
+import AbsoluteWidget from "./AbsoluteWidget.astro";
 
 const widgetComponents = {
   "@apostrophecms/rich-text": RichTextWidget,
@@ -38,6 +39,7 @@ const widgetComponents = {
   accordion: AccordionWidget,
   icon: IconWidget,
   embed: EmbedWidget,
+  absolute: AbsoluteWidget,
 };
 
 export default widgetComponents;

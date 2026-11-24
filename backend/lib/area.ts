@@ -27,7 +27,8 @@ export const column = {
 export const layout = {
   '@apostrophecms/layout': {},
   flex: {},
-  container: {}
+  container: {},
+  absolute: {}
 };
 
 export const full = {
