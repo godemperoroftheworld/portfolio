@@ -10,7 +10,8 @@ const attrs = stylesAttributes(widget, {
   class: "text-sm max-w-full relative grid size-26",
 });
 
-const rollerValue = (widget.value - 10) / 2;
+const rollerValue = Math.floor((widget.value - 10) / 2);
+const rollerLabel = rollerValue >= 0 ? `+${rollerValue}` : `${rollerValue}`;
 const showRoller = widget.showRoller !== false;
 ---
 
@@ -40,21 +41,22 @@ const showRoller = widget.showRoller !== false;
       data-roller
       data-modifier={rollerValue}
     >
-      +{rollerValue}
+      {rollerLabel}
     </button>
   )}
 </div>
-
 <script>
   document
     .querySelectorAll<HTMLButtonElement>("[data-roller]")
     .forEach((btn) => {
       btn.addEventListener("click", () => {
+        const modifier = Number(btn.dataset.modifier ?? 0);
+
         window.dispatchEvent(
           new CustomEvent("dice:roll", {
             detail: {
               notation: {
-                modifier: Number(btn.dataset["data-modifier"]),
+                modifier,
                 qty: 1,
                 sides: 20,
               },
