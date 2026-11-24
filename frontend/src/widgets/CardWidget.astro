@@ -61,14 +61,14 @@ const Wrapper = linked ? "a" : "div";
   {...linkAttrs}
   {...attrs}
   class:list={[
-    "flex max-sm:w-full max-w-full",
-    hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]",
+    "max-sm:w-full max-w-full relative grid",
+    hover3d && "hover-3d grid-cols-[repeat(3,minmax(0,1fr))]",
     classes,
   ]}
 >
   <div
     class:list={[
-      "flex min-w-0 max-sm:w-full max-w-full relative",
+      "flex size-full",
       widget.title && widget.titleType === "ribbon" && "mt-2",
     ]}
   >
@@ -82,10 +82,10 @@ const Wrapper = linked ? "a" : "div";
         cutout && "cutout group/cutout",
         cutout && widget.cutoutSize,
         cutout && widget.cutoutType,
-        "max-sm:w-full sm:w-fit max-w-full flex",
+        "grid size-full",
       ]}
     >
-      <div class="card max-sm:w-full">
+      <div class="card size-full">
         {widget.title && widget.titleType === "plain" && (
           <h2 class="card-title font-normal mx-auto text-center mt-2">
             {widget.title}
@@ -123,6 +123,19 @@ const Wrapper = linked ? "a" : "div";
   {/* DaisyUI 3D Hover needs 8 empty divs */}
   {hover3d && Array.from({ length: 8 }, () => <div aria-hidden="true" />)}
 </Wrapper>
+
+<style>
+  .aspect-square {
+    &::before {
+      content: "";
+      grid-area: 1 / 1;
+      padding-bottom: 100%;
+    }
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+</style>
 
 <style is:global>
   div[data-field-id="widget.card.content"],

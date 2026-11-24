@@ -64,42 +64,40 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: '[&_.card]:card-md [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-base [&_.card-title]:text-base',
+        def: '[&_.card]:card-md sm:w-xs lg:w-sm text-base [&_.card-title]:text-base',
         choices: [
           {
             label: 'Min',
-            value:
-              '[&_.card]:card-sm text-sm [&_.card-title]:text-sm [&_.cutout]:grid [&_.card]:min-w-24 [&_.card]:min-h-24'
+            value: '[&_.card]:card-sm text-sm size-fit [&_.card-title]:text-sm'
           },
           {
             label: 'XSmall',
             value:
-              '[&_.card]:card-sm [&_.card]:sm:w-3xs [&_.card]:lg:w-2xs text-sm [&_.card-title]:text-sm'
+              '[&_.card]:card-sm sm:w-3xs lg:w-2xs text-sm [&_.card-title]:text-sm'
           },
           {
             label: 'Small',
             value:
-              '[&_.card]:card-sm [&_.card]:sm:w-2xs [&_.card]:lg:w-xs text-sm [&_.card-title]:text-sm'
+              '[&_.card]:card-sm sm:w-2xs lg:w-xs text-sm [&_.card-title]:text-sm'
           },
           {
             label: 'Medium',
             value:
-              '[&_.card]:card-md [&_.card]:sm:w-xs [&_.card]:lg:w-sm text-base [&_.card-title]:text-base'
+              '[&_.card]:card-md sm:w-xs lg:w-sm text-base [&_.card-title]:text-base'
           },
           {
             label: 'Large',
             value:
-              '[&_.card]:card-lg [&_.card]:sm:w-sm [&_.card]:lg:w-md text-base [&_.card-title]:text-base'
+              '[&_.card]:card-lg sm:w-sm lg:w-md text-base [&_.card-title]:text-base'
           },
           {
             label: 'XLarge',
             value:
-              '[&_.card]:card-xl [&_.card]:sm:w-md [&_.card]:lg:w-lg text-lg [&_.card-title]:text-lg'
+              '[&_.card]:card-xl sm:w-md lg:w-lg text-lg [&_.card-title]:text-lg'
           },
           {
             label: 'Max',
-            value:
-              '[&_.card]:card-xl [&_.card]:w-svw text-lg [&_.card-title]:text-lg'
+            value: '[&_.card]:card-xl w-svw text-lg [&_.card-title]:text-lg'
           }
         ]
       },
@@ -107,10 +105,10 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Aspect ratio',
         class: true,
-        def: '[&_.card]:aspect-[4/5]',
+        def: 'aspect-[4/5]',
         choices: [
-          { label: 'Card', value: '[&_.card]:aspect-[4/5]' },
-          { label: 'Square', value: '[&_.card]:aspect-square' },
+          { label: 'Card', value: 'aspect-[4/5] [&_.card]:aspect-[4/5]' },
+          { label: 'Square', value: 'aspect-square [&_.card]:aspect-square' },
           { label: 'Fit', value: '' }
         ]
       },
