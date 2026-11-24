@@ -105,7 +105,7 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Aspect ratio',
         class: true,
-        def: 'aspect-[4/5]',
+        def: 'aspect-[4/5] [&_.card]:aspect-[4/5]',
         choices: [
           { label: 'Card', value: 'aspect-[4/5] [&_.card]:aspect-[4/5]' },
           { label: 'Square', value: 'aspect-square [&_.card]:aspect-square' },

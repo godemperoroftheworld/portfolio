@@ -2,15 +2,74 @@ import type { AposField, ModuleDefinition } from 'apostrophe';
 import { layout, media } from '../../../lib/area.ts';
 import { link } from '../../../lib/fields/link.ts';
 import { getSocialNetwork, socialNetworks } from '../../../lib/socials.ts';
+import { abilities } from '../../../lib/stats.ts';
 
 const googleFontField = {
   type: 'google-font',
   max: 100
 } satisfies AposField;
 
+const abilityFields = Object.fromEntries(
+  abilities.map(({ value, label, abbreviation }) => [
+    value,
+    {
+      type: 'object',
+      label: `${label} (${abbreviation})`,
+      fields: {
+        add: {
+          label: {
+            type: 'string',
+            label: 'Label',
+            def: label,
+            required: true
+          },
+          abbreviation: {
+            type: 'string',
+            label: 'Abbreviation',
+            def: abbreviation,
+            required: true
+          },
+          score: {
+            type: 'integer',
+            label: 'Score',
+            def: 10,
+            min: 1,
+            max: 30,
+            required: true
+          }
+        }
+      }
+    } satisfies AposField
+  ])
+);
+
 export default {
   fields: {
     add: {
+      character: {
+        type: 'object',
+        label: 'Character',
+        help: 'Ability labels and scores used by the KPI and skill widgets.',
+        fields: {
+          add: {
+            level: {
+              type: 'integer',
+              label: 'Level',
+              help: 'Used to derive the proficiency bonus for proficient skills.',
+              min: 1,
+              max: 20,
+              def: 1
+            },
+            abilities: {
+              type: 'object',
+              label: 'Abilities',
+              fields: {
+                add: abilityFields
+              }
+            }
+          }
+        }
+      },
       siteTitle: {
         type: 'string',
         label: 'Site Title',
@@ -141,6 +200,10 @@ export default {
         label: 'Site',
         fields: ['siteTitle']
       },
+      character: {
+        label: 'Character',
+        fields: ['character']
+      },
       navigation: {
         label: 'Navigation',
         fields: ['_logo', 'navLinks', 'showSocialsInNavbar']
@@ -158,6 +221,26 @@ export default {
         fields: ['theme', 'headingFont', 'bodyFont', 'accentFont', 'monoFont']
       }
     }
+  },
+  methods(self: any) {
+    return {
+      // Read live labels/abbreviations from Global for the widget select fields.
+      async abilityChoices(req: any) {
+        const global = await self.findGlobal(req);
+        const configured = global?.character?.abilities ?? {};
+
+        return abilities.map(({ value, label, abbreviation }) => {
+          const ability = configured[value];
+          const configuredLabel = ability?.label || label;
+          const configuredAbbreviation = ability?.abbreviation || abbreviation;
+
+          return {
+            value,
+            label: `${configuredLabel} (${configuredAbbreviation})`
+          };
+        });
+      }
+    };
   },
   handlers() {
     return {

@@ -32,7 +32,19 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     icon: string;
   }
 
+  export interface AposAbilityScore {
+    label?: string;
+    abbreviation?: string;
+    score?: number;
+  }
+
+  export interface AposCharacter {
+    level?: number;
+    abilities?: Record<string, AposAbilityScore>;
+  }
+
   export interface AposGlobal {
+    character?: AposCharacter;
     siteTitle?: string;
     _logo?: Record<string, unknown>[];
     navLinks?: NavLink[];

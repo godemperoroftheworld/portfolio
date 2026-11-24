@@ -1,4 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
+import { loadCharacter } from '../../lib/character.ts';
+import { abilities } from '../../lib/stats.ts';
 import { hoverStyles } from '../../lib/styles/index.ts';
 
 export default {
@@ -11,27 +13,31 @@ export default {
     icon: 'kpi-icon',
     stylesWrapper: false
   },
+  extendMethods() {
+    return {
+      load: loadCharacter
+    };
+  },
   fields: {
     add: {
-      label: {
-        type: 'string',
-        label: 'Label'
-      },
-      value: {
-        type: 'integer',
-        label: 'Value',
-        required: true
+      ability: {
+        type: 'select',
+        label: 'Ability',
+        help: 'The score and modifier are read from Global → Character.',
+        required: true,
+        def: abilities[0].value,
+        choices: '@apostrophecms/global:abilityChoices()'
       },
       showRoller: {
         type: 'boolean',
         label: 'Dice Roller',
-        default: true
+        def: true
       }
     },
     group: {
       content: {
         label: 'Content',
-        fields: ['value', 'label', 'showRoller']
+        fields: ['ability', 'showRoller']
       }
     }
   },

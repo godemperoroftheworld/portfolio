@@ -8,6 +8,7 @@ import HeroWidget from "./HeroWidget.astro";
 import ButtonWidget from "./ButtonWidget.astro";
 import CardWidget from "./CardWidget.astro";
 import KpiWidget from "./KpiWidget.astro";
+import SkillWidget from "./SkillWidget.astro";
 import ContainerWidget from "./ContainerWidget.astro";
 import FlexWidget from "./FlexWidget.astro";
 import ImageGalleryWidget from "./ImageGalleryWidget.astro";
@@ -31,6 +32,7 @@ const widgetComponents = {
   button: ButtonWidget,
   card: CardWidget,
   kpi: KpiWidget,
+  skill: SkillWidget,
   container: ContainerWidget,
   flex: FlexWidget,
   "image-gallery": ImageGalleryWidget,

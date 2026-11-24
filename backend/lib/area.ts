@@ -11,6 +11,7 @@ export const media = {
   button: {},
   card: {},
   kpi: {},
+  skill: {},
   separator: {}
 };
 

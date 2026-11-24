@@ -54,6 +54,7 @@ apostrophe({
     'apos-tailwind': {},
     'card-widget': {},
     'kpi-widget': {},
+    'skill-widget': {},
     'absolute-widget': {},
     webhook: {}
   }
