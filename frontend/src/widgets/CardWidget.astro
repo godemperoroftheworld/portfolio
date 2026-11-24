@@ -63,61 +63,55 @@ const Wrapper = linked ? "a" : "div";
   class:list={[
     "max-sm:w-full max-w-full relative grid",
     hover3d && "hover-3d grid-cols-[repeat(3,minmax(0,1fr))]",
+    widget.title && widget.titleType === "ribbon" && "mt-3",
     classes,
   ]}
 >
+  {widget.title && widget.titleType === "ribbon" && (
+    <h2 class="card-title cutout cutout-ribbon absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
+      {widget.title}
+    </h2>
+  )}
   <div
     class:list={[
-      "flex size-full",
-      widget.title && widget.titleType === "ribbon" && "mt-2",
+      "grid w-full",
+      cutout && "cutout group/cutout",
+      cutout && widget.cutoutSize,
+      cutout && widget.cutoutType,
     ]}
   >
-    {widget.title && widget.titleType === "ribbon" && (
-      <h2 class="card-title cutout cutout-ribbon absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
-        {widget.title}
-      </h2>
-    )}
-    <div
-      class:list={[
-        cutout && "cutout group/cutout",
-        cutout && widget.cutoutSize,
-        cutout && widget.cutoutType,
-        "grid size-full",
-      ]}
-    >
-      <div class="card size-full">
-        {widget.title && widget.titleType === "plain" && (
-          <h2 class="card-title font-normal mx-auto text-center mt-2">
-            {widget.title}
-          </h2>
-        )}
-        {imageData && (
-          <Figure
-            image={imageData}
-            class="w-full [&_img]:w-full"
-            sizes={imageData.srcset ? "auto" : undefined}
-          />
-        )}
-        {(hasContent || hasActions) && (
-          <div class="card-body max-sm:text-sm flex">
-            {hasContent && (
-              <div
-                class:list={[
-                  "card-content flex flex-col grow",
-                  hasActions && "mb-auto",
-                ]}
-              >
-                <AposArea area={widget.content} />
-              </div>
-            )}
-            {hasActions && (
-              <div class="card-actions">
-                <AposArea area={widget.actions} />
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+    <div class="card w-full">
+      {widget.title && widget.titleType === "plain" && (
+        <h2 class="card-title font-normal mx-auto text-center mt-2">
+          {widget.title}
+        </h2>
+      )}
+      {imageData && (
+        <Figure
+          image={imageData}
+          class="w-full [&_img]:w-full"
+          sizes={imageData.srcset ? "auto" : undefined}
+        />
+      )}
+      {(hasContent || hasActions) && (
+        <div class="card-body max-sm:text-sm flex">
+          {hasContent && (
+            <div
+              class:list={[
+                "card-content flex flex-col grow",
+                hasActions && "mb-auto",
+              ]}
+            >
+              <AposArea area={widget.content} />
+            </div>
+          )}
+          {hasActions && (
+            <div class="card-actions">
+              <AposArea area={widget.actions} />
+            </div>
+          )}
+        </div>
+      )}
     </div>
   </div>
   {/* DaisyUI 3D Hover needs 8 empty divs */}

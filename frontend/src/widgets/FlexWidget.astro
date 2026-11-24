@@ -7,7 +7,7 @@ import {
 
 const { widget = {} } = Astro.props;
 
-const attrs = stylesAttributes(widget, { class: "flex flex-widget relative" });
+const attrs = stylesAttributes(widget, { class: "flex relative" });
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
