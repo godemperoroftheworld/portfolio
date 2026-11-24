@@ -1,17 +1,30 @@
 ---
 ---
 
-<div id="dice-box" class="pointer-events-none absolute inset-0 z-2"></div>
+<div
+  id="dice-box"
+  class="pointer-events-none absolute inset-0 z-2 transition-opacity duration-400 data-fading:opacity-0"
+/>
 
 <script>
   import { resolveColorToHex } from "@src/utils/theme";
 
+  const FADE_DELAY = 500;
+  const FADE_DURATION = 400;
+
   const el = document.getElementById("dice-box")!;
+  let clearTimer: NodeJS.Timeout | number | string;
+  let fadeTimer: NodeJS.Timeout | number | string;
+
   let boxPromise: ReturnType<typeof createBox> | null = null;
 
   async function createBox() {
     const { default: DiceBox } = await import("@3d-dice/dice-box");
-    const box = new DiceBox({ container: "#dice-box", assetPath: "/assets/" });
+    const box = new DiceBox({
+      container: "#dice-box",
+      assetPath: "/assets/",
+      theme: "sharp",
+    });
     await box.init();
     return box;
   }
@@ -28,8 +41,21 @@
       ),
     );
 
+    el.removeAttribute("data-fading");
+    clearTimeout(clearTimer);
+    clearTimeout(fadeTimer);
+
     el.style.setProperty("--dice-top", `${window.scrollY}px`);
-    await box.roll(notation, themeColor ? { themeColor } : {});
+    await box.roll(notation, { themeColor });
+
+    fadeTimer = setTimeout(
+      () => el.setAttribute("data-fading", ""),
+      FADE_DELAY,
+    );
+    clearTimer = setTimeout(() => {
+      box.clear();
+      el.removeAttribute("data-fading");
+    }, FADE_DURATION + FADE_DELAY);
   });
 </script>
 
@@ -38,7 +64,9 @@
     position: absolute;
     top: var(--dice-top, 0);
     left: 0;
-    width: 100%;
-    height: calc(100svh - 6rem);
+    width: 200%;
+    height: calc((100svh - var(--header-height)) * 2);
+    transform: scale(0.5);
+    transform-origin: 0 0;
   }
 </style>

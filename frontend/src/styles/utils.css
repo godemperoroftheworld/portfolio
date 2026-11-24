@@ -23,10 +23,10 @@
 }
 
 @utility hero-height {
-  min-height: calc(100svh - 6rem - var(--apos-height, 0px));
+  min-height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
 
   @media (width >= 48rem) {
-    height: calc(100svh - 6rem - var(--apos-height, 0px));
+    height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
   }
 }
 
@@ -65,12 +65,12 @@
 }
 @utility cutout-ribbon {
   --cutout-shape: polygon(
-          0 0,
-          100% 0,
-          calc(100% - 12px) 50%,
-          100% 100%,
-          0 100%,
-          12px 50%
+    0 0,
+    100% 0,
+    calc(100% - 12px) 50%,
+    100% 100%,
+    0 100%,
+    12px 50%
   );
 }
 @utility cutout-border {

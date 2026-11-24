@@ -36,8 +36,9 @@ const showRoller = widget.showRoller !== false;
   {showRoller && (
     <button
       type="button"
-      class="btn absolute border-primary btn-sm btn-square bottom-0 left-1/2 -translate-x-1/2"
+      class="btn absolute border-primary btn-sm btn-square bottom-0 left-1/2 -translate-x-1/2 hover:scale-105 transition duration-300 cursor-pointer"
       data-roller
+      data-modifier={rollerValue}
     >
       +{rollerValue}
     </button>
@@ -50,7 +51,15 @@ const showRoller = widget.showRoller !== false;
     .forEach((btn) => {
       btn.addEventListener("click", () => {
         window.dispatchEvent(
-          new CustomEvent("dice:roll", { detail: { notation: "1d20" } }),
+          new CustomEvent("dice:roll", {
+            detail: {
+              notation: {
+                modifier: Number(btn.dataset["data-modifier"]),
+                qty: 1,
+                sides: 20,
+              },
+            },
+          }),
         );
       });
     });
