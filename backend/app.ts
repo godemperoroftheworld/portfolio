@@ -53,6 +53,7 @@ apostrophe({
     'theme-editor': {},
     'apos-tailwind': {},
     'card-widget': {},
+    'kpi-widget': {},
     'absolute-widget': {},
     webhook: {}
   }

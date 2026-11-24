@@ -1,3 +1,14 @@
+import {
+  formatHex,
+  modeHsl,
+  modeOklch,
+  modeRgb,
+  parse,
+  useMode,
+} from "culori/fn";
+
+for (const mode of [modeRgb, modeHsl, modeOklch]) useMode(mode);
+
 const THEME_KEYS = new Set<string>([
   "--color-base-100",
   "--color-base-200",
@@ -33,39 +44,25 @@ const THEME_KEYS = new Set<string>([
 const SAFE_VALUE = /^(?!.*(?:\/\*|\*\/))[^;{}<>`\\\r\n]+$/;
 
 type ThemeMode = Record<string, string>;
-
-interface SiteTheme {
-  light: ThemeMode;
-  dark: ThemeMode;
-}
+type SiteTheme = { light: ThemeMode; dark: ThemeMode };
 
 function sanitizeMode(value: unknown): ThemeMode {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return {};
-  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
 
   const result: ThemeMode = {};
-
   for (const [key, raw] of Object.entries(value)) {
-    if (!THEME_KEYS.has(key) || typeof raw !== "string") {
-      continue;
-    }
+    if (!THEME_KEYS.has(key) || typeof raw !== "string") continue;
 
     const trimmed = raw.trim();
-    if (!trimmed || trimmed.length > 120 || !SAFE_VALUE.test(trimmed)) {
-      continue;
+    if (trimmed && trimmed.length <= 120 && SAFE_VALUE.test(trimmed)) {
+      result[key] = trimmed;
     }
-
-    result[key] = trimmed;
   }
-
   return result;
 }
 
 function parseSiteTheme(raw?: string): SiteTheme | null {
-  if (!raw) {
-    return null;
-  }
+  if (!raw) return null;
 
   try {
     const parsed = JSON.parse(raw);
@@ -73,53 +70,40 @@ function parseSiteTheme(raw?: string): SiteTheme | null {
       return null;
     }
 
-    const input = parsed as Record<string, unknown>;
     return {
-      light: sanitizeMode(input.light),
-      dark: sanitizeMode(input.dark),
+      light: sanitizeMode(parsed.light),
+      dark: sanitizeMode(parsed.dark),
     };
   } catch {
     return null;
   }
 }
 
-function declarations(mode: ThemeMode, scheme: "light" | "dark"): string {
-  return [
-    `color-scheme:${scheme}`,
-    ...Object.entries(mode).map(([key, value]) => `${key}:${value}`),
-  ].join(";");
-}
-
 /** Emit CSS overrides for daisyUI's light and dark themes. */
 export function getThemeCss(raw?: string): string | undefined {
   const theme = parseSiteTheme(raw);
-  if (!theme) {
-    return undefined;
-  }
+  if (!theme) return undefined;
 
-  const hasLight = Object.keys(theme.light).length > 0;
-  const hasDark = Object.keys(theme.dark).length > 0;
-  if (!hasLight && !hasDark) {
-    return undefined;
-  }
+  const rules = (["light", "dark"] as const).flatMap((scheme) => {
+    const mode = theme[scheme];
+    if (!Object.keys(mode).length) return [];
 
-  const rules: string[] = [];
+    const declarations = [
+      `color-scheme:${scheme}`,
+      ...Object.entries(mode).map(([key, value]) => `${key}:${value}`),
+    ].join(";");
 
-  if (hasLight) {
-    const light = declarations(theme.light, "light");
-    rules.push(`:root:root[data-theme="light"]{${light}}`);
-    rules.push(
-      `@media (prefers-color-scheme:light){:root:root:not([data-theme]){${light}}}`,
-    );
-  }
+    return [
+      `:root:root[data-theme="${scheme}"]{${declarations}}`,
+      `@media (prefers-color-scheme:${scheme}){:root:root:not([data-theme]){${declarations}}}`,
+    ];
+  });
 
-  if (hasDark) {
-    const dark = declarations(theme.dark, "dark");
-    rules.push(`:root:root[data-theme="dark"]{${dark}}`);
-    rules.push(
-      `@media (prefers-color-scheme:dark){:root:root:not([data-theme]){${dark}}}`,
-    );
-  }
+  return rules.join("") || undefined;
+}
 
-  return rules.join("");
+// Convert CSS colour to hex string
+export function resolveColorToHex(color: string): string | undefined {
+  const parsed = parse(color.trim());
+  return parsed ? formatHex(parsed).slice(0, 7) : undefined;
 }

@@ -10,6 +10,7 @@ export const media = {
   icon: {},
   button: {},
   card: {},
+  kpi: {},
   separator: {}
 };
 

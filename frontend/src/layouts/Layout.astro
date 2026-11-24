@@ -8,6 +8,7 @@ import Fonts from "@src/components/Fonts.astro";
 import ThemeStyles from "@src/components/ThemeStyles.astro";
 import { hasLink } from "../utils/link";
 import "@src/styles/main.css";
+import DiceBox from "@src/components/DiceBox.astro";
 
 interface Props {
   aposData: AposData;
@@ -49,7 +50,7 @@ const localizations = aposData.localizations ?? [];
     <script src="/scripts/trig.min.js" is:inline defer />
   </Fragment>
 
-  <header class="sticky top-0 z-2" slot="beforeMain">
+  <header class="sticky top-0 z-3" slot="beforeMain">
     <Navbar
       siteTitle={siteTitle}
       logo={site?._logo?.[0]}
@@ -61,7 +62,8 @@ const localizations = aposData.localizations ?? [];
     />
   </header>
 
-  <main slot="main" class="flex flex-1 bg-base-100">
+  <main slot="main" class="flex flex-1 bg-base-100 pb-6 sm:pb-8 relative">
+    <DiceBox />
     <div
       class:list={[
         "mx-auto w-full flex-1 space-y-6 sm:space-y-8",

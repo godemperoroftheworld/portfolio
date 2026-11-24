@@ -1,0 +1,57 @@
+---
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+
+const { widget = {} } = Astro.props;
+
+const attrs = stylesAttributes(widget, {
+  class: "text-sm max-w-full relative grid size-26",
+});
+
+const rollerValue = (widget.value - 10) / 2;
+const showRoller = widget.showRoller !== false;
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<div {...attrs}>
+  <div class="grid cutout group/cutout cutout-md cutout-shield cutout-border cutout-border-primary">
+    <div class="card aspect-square card-sm bg-base-200 py-2">
+      {widget.label && (
+        <h2 class="card-title font-normal text-center text-sm mx-auto">
+          {widget.label}
+        </h2>
+      )}
+      <div
+        class:list={[
+          "card-body items-center justify-center text-center text-sm",
+          showRoller && "pt-0 -mt-2",
+        ]}
+      >
+        <span class="text-lg font-mono w-14">{widget.value}</span>
+      </div>
+    </div>
+  </div>
+  {showRoller && (
+    <button
+      type="button"
+      class="btn absolute border-primary btn-sm btn-square bottom-0 left-1/2 -translate-x-1/2"
+      data-roller
+    >
+      +{rollerValue}
+    </button>
+  )}
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-roller]")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.dispatchEvent(
+          new CustomEvent("dice:roll", { detail: { notation: "1d20" } }),
+        );
+      });
+    });
+</script>

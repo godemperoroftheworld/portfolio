@@ -61,7 +61,7 @@
   }
 }
 @utility cutout-shield {
-  --cutout-shape: polygon(50% 0%, 100% 9%, 88% 74%, 52% 100%, 12% 74%, 0% 9%);
+  --cutout-shape: polygon(50% 0%, 100% 10%, 88% 74%, 50% 100%, 12% 74%, 0% 10%);
 }
 @utility cutout-ribbon {
   --cutout-shape: polygon(
@@ -81,6 +81,11 @@
     border-width: 0;
   }
 }
+
+@utility cutout-border-* {
+  --cutout-border-colour: --value(--color-*, [color]);
+}
+
 @utility cutout-sm {
   --cutout-size: 6px;
 }

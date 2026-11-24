@@ -25,6 +25,7 @@
     "generate-types": "wrangler types"
   },
   "dependencies": {
+    "@3d-dice/dice-box": "^1.1.4",
     "@apostrophecms/apostrophe-astro": "patch:@apostrophecms/apostrophe-astro@npm%3A1.18.1#~/.yarn/patches/@apostrophecms-apostrophe-astro-npm-1.18.1-2af03c79f5.patch",
     "@astrojs/cloudflare": "^14.4.2",
     "@astrojs/node": "^11.1.7",
@@ -33,6 +34,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.0",
     "astro-icon": "^1.2.0",
+    "culori": "^4.0.2",
     "embla-carousel": "^8.6.0",
     "embla-carousel-auto-scroll": "^8.6.0",
     "tailwindcss": "^4.3.5"
@@ -41,6 +43,7 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/culori": "^4",
     "@types/node": "^26.6.5",
     "daisyui": "^5.7.50",
     "eslint": "^10.12.0",

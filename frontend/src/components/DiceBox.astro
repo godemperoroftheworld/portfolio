@@ -1,0 +1,44 @@
+---
+---
+
+<div id="dice-box" class="pointer-events-none absolute inset-0 z-2"></div>
+
+<script>
+  import { resolveColorToHex } from "@src/utils/theme";
+
+  const el = document.getElementById("dice-box")!;
+  let boxPromise: ReturnType<typeof createBox> | null = null;
+
+  async function createBox() {
+    const { default: DiceBox } = await import("@3d-dice/dice-box");
+    const box = new DiceBox({ container: "#dice-box", assetPath: "/assets/" });
+    await box.init();
+    return box;
+  }
+
+  window.addEventListener("dice:roll", async (event) => {
+    const notation = (event as CustomEvent<{ notation?: string }>).detail
+      ?.notation;
+    if (!notation) return;
+
+    const box = await (boxPromise ??= createBox());
+    const themeColor = resolveColorToHex(
+      getComputedStyle(document.documentElement).getPropertyValue(
+        "--color-primary",
+      ),
+    );
+
+    el.style.setProperty("--dice-top", `${window.scrollY}px`);
+    await box.roll(notation, themeColor ? { themeColor } : {});
+  });
+</script>
+
+<style is:global>
+  #dice-box canvas {
+    position: absolute;
+    top: var(--dice-top, 0);
+    left: 0;
+    width: 100%;
+    height: calc(100svh - 6rem);
+  }
+</style>
