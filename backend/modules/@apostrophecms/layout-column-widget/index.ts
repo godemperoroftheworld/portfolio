@@ -4,7 +4,11 @@ import type {
   ModuleDefinition
 } from 'apostrophe';
 import { column } from '../../../lib/area.ts';
-import { groupStyles, spacingYStyle } from '../../../lib/styles/index.ts';
+import {
+  groupStyles,
+  paddingStyles,
+  spacingYStyle
+} from '../../../lib/styles/index.ts';
 
 function orderChoices(prefix: string): AposFieldChoice[] {
   return [
@@ -45,6 +49,7 @@ export default {
       spacing: groupStyles('Spacing', {
         between: spacingYStyle
       }),
+      padding: paddingStyles,
       responsiveOrder: groupStyles('Responsive order', {
         mobileOrder: orderStyle('Mobile', 'max-sm:', 'Below 40rem (640px).'),
         tabletOrder: orderStyle(
