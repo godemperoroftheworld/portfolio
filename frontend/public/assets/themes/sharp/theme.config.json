@@ -1,0 +1,24 @@
+{
+  "name": "Sharp Serif",
+  "systemName": "sharp",
+  "author": "Custom",
+  "version": "0.1",
+  "meshFile": "sharpDice.json",
+  "material": {
+    "type": "color",
+    "diffuseTexture": {
+      "light": "diffuse-light.png",
+      "dark": "diffuse-dark.png"
+    },
+    "diffuseLevel": 1
+  },
+  "diceAvailable": [
+    "d4",
+    "d6",
+    "d8",
+    "d10",
+    "d12",
+    "d20",
+    "d100"
+  ]
+}
