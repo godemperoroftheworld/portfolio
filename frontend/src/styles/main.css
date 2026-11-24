@@ -11,8 +11,8 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes:
-    light --default,
-    dark --prefersdark;
+          light --default,
+          dark --prefersdark;
 }
 
 @theme {
@@ -28,11 +28,11 @@
   :root {
     --header-height: 6rem;
     --font-fallback-sans:
-      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+            ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
     --font-fallback-mono:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+            "Courier New", monospace;
     --site-font-heading: var(--font-fallback-sans);
     --site-font-body: var(--font-fallback-sans);
     --site-font-accent: var(--font-body);
@@ -55,6 +55,34 @@
   }
   .border-r {
     border-right-width: var(--border) !important;
+  }
+
+  .bg-success {
+    color: var(--color-success-content);
+  }
+  .bg-error {
+    color: var(--color-error-content);
+  }
+  .bg-warning {
+    color: var(--color-warning-content);
+  }
+  .bg-info {
+    color: var(--color-info-content);
+  }
+  .bg-base-100, .bg-base-200, .bg-base-300 {
+    color: var(--color-base-content);
+  }
+  .bg-primary {
+    color: var(--color-primary-content);
+  }
+  .bg-secondary {
+    color: var(--color-secondary-content);
+  }
+  .bg-accent {
+    color: var(--color-accent-content);
+  }
+  .bg-neutral {
+    color: var(--color-neutral-content);
   }
 }
 
