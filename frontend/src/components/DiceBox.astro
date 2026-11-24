@@ -1,7 +1,10 @@
 ---
 ---
 
-<div id="dice-box" class="pointer-events-none absolute inset-0 z-2">
+<div
+  id="dice-box"
+  class="pointer-events-none absolute inset-0 z-2 [&_canvas]:transition [&_canvas]:duration-500"
+>
   <div
     id="dice-result"
     class="fixed z-4 toast toast-center toast-middle hidden data-hide:animate-fade-out animate-fade-in-up animate-duration-500 bg-base-200 data-crit:bg-success border border-base-300 rounded-box px-6 py-3 font-mono text-xl shadow-lg"
@@ -12,10 +15,9 @@
   import { resolveColorToHex } from "@src/utils/theme";
   import type { default as DiceBox, RollResult } from "@3d-dice/dice-box";
 
-  const FADE_DELAY = 500;
-  const FADE_DURATION = 400;
-  const TOAST_DURATION = 3000;
-  const TOAST_FADE = 500;
+  const DICE_DURATION = 1500;
+  const FADE_DURATION = 500;
+  const TOAST_DURATION = 2500;
 
   const el = document.getElementById("dice-box")!;
   const toast = document.getElementById("dice-result")!;
@@ -48,12 +50,12 @@
   function startFade() {
     fadeTimer = setTimeout(
       () => el.setAttribute("data-fading", ""),
-      FADE_DELAY,
+      DICE_DURATION,
     );
     clearTimer = setTimeout(() => {
       box.clear();
       el.removeAttribute("data-fading");
-    }, FADE_DURATION + FADE_DELAY);
+    }, FADE_DURATION + DICE_DURATION);
   }
 
   function showToast(result: RollResult, modifier: number) {
@@ -83,7 +85,7 @@
     toast.classList.remove("bg-success", "bg-error");
     toastFadeTimer = setTimeout(
       () => toast.classList.add("hidden"),
-      TOAST_FADE,
+      FADE_DURATION,
     );
   }
 
@@ -110,6 +112,10 @@
 </script>
 
 <style is:global>
+  #dice-box[data-fading] canvas {
+    opacity: 0;
+  }
+
   #dice-box canvas {
     position: absolute;
     top: var(--dice-top, 0);
@@ -118,5 +124,6 @@
     height: calc((100svh - var(--header-height)) * 2);
     transform: scale(0.5);
     transform-origin: 0 0;
+    opacity: 1;
   }
 </style>
