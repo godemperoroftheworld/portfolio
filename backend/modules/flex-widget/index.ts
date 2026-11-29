@@ -5,6 +5,7 @@ import {
   appearanceStyles,
   backgroundStyles,
   flexBoxStyles,
+  flexItemStyles,
   layerStyles,
   marginStyles,
   paddingStyles,
@@ -36,6 +37,7 @@ export default {
   styles: {
     add: {
       layout: flexBoxStyles,
+      flexItem: flexItemStyles,
       margin: marginStyles,
       padding: paddingStyles,
       size: sizeStyles,

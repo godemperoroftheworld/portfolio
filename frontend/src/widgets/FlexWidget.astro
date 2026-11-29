@@ -4,13 +4,15 @@ import {
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
+import FlexItemStyling from "./shared/FlexItemStyling.astro";
 
 const { widget = {} } = Astro.props;
 
-const attrs = stylesAttributes(widget, { class: "flex relative" });
+const attrs = stylesAttributes(widget, { class: "flex relative max-w-full" });
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
+<FlexItemStyling widget={widget} />
 <div {...attrs}>
   <AposArea area={widget.content} />
 </div>
@@ -28,11 +30,12 @@ const attrs = stylesAttributes(widget, { class: "flex relative" });
       max-width: 100%;
       min-width: 0;
 
-      > .apos-area-widget-inner,
+      & > .apos-area-widget-inner,
       > .apos-area-widget-inner > .apos-area-widget-rendered-widget,
       > .apos-area-widget-inner > .apos-area-widget-rendered-widget > * {
         display: contents;
       }
     }
   }
+
 </style>

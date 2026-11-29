@@ -20,7 +20,7 @@ const effectChoices: AposFieldChoice[] = [
   { label: 'Scale', value: 'transition hover-trigger:scale-105' },
   {
     label: 'Scale and Lift',
-    value: 'transition hover-trigger:-translate-y-1 hover-trigger:scale-105'
+    value: 'transition hover-trigger:-translate-y-0.5 hover-trigger:scale-103'
   },
   { label: 'Brighten', value: 'transition hover-trigger:brightness-110' }
 ];

@@ -8,7 +8,7 @@ import { getIconLabel, getIconName } from "../utils/icons";
 
 const { widget = {} } = Astro.props;
 
-const attrs = stylesAttributes(widget, { class: "flex leading-none" });
+const attrs = stylesAttributes(widget, { class: "flex leading-none shrink-0" });
 const iconName = getIconName(widget.icon);
 const iconLabel = getIconLabel(widget.icon);
 ---

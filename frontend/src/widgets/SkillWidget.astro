@@ -24,18 +24,40 @@ interface Props {
 const { widget } = Astro.props;
 
 const attrs = stylesAttributes(widget, {
-  class: "text-sm max-w-full relative grid size-26",
+  class: "shrink-0 min-w-fit max-w-full",
 });
 
 const character = widget.character;
-const ability = character?.abilities?.[widget.ability];
+const ability = character?.abilities?.[widget.ability]!;
 const label = widget.name ?? "Skill";
 const base = abilityModifier(ability?.score ?? 10);
 const profBonus = proficiencyBonus(character?.level ?? 1);
 const modifier = base + (widget.proficient ? profBonus : 0);
-const rollerLabel = formatModifier(modifier);
 const showRoller = widget.showRoller !== false;
+const rollerLabel = formatModifier(modifier);
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-<div {...attrs}><!-- TODO --></div>
+<div {...attrs}>
+  <div class="flex items-center">
+    <div
+      class:list={[
+        "rounded-full size-4 mr-4 shrink-0",
+        widget.proficient ? "bg-primary" : "bg-primary/25",
+      ]}
+    />
+    <span class="uppercase font-medium text-base-content/70 w-10 shrink-0">
+      {ability.abbreviation}
+    </span>
+    <span class="w-32 mr-auto">{label}</span>
+    {showRoller && (
+      <button
+        class="btn btn-square cursor-pointer"
+        data-roller
+        data-modifier={modifier}
+      >
+        {rollerLabel}
+      </button>
+    )}
+  </div>
+</div>

@@ -35,15 +35,6 @@ const { widget = {} } = Astro.props;
 const isEdit = Boolean(widget._edit && Astro.url.searchParams.get("aposEdit"));
 const speeds: Record<string, number> = { slow: 1, medium: 2, fast: 4 };
 const speed = speeds[widget.speed ?? "medium"] ?? 2;
-const slideSizes: Record<string, string> = {
-  responsive: "w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4",
-  small: "w-40 sm:w-48",
-  medium: "w-56 sm:w-64",
-  large: "w-72 sm:w-80",
-  "extra-large": "w-96 sm:w-[28rem]",
-};
-const slideSize =
-  slideSizes[widget.slideSize ?? "responsive"] ?? slideSizes.responsive;
 const attrs = stylesAttributes(widget);
 
 const items = (widget.images?.items ?? []).filter(
@@ -59,38 +50,35 @@ function imageData(item: AreaItem) {
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-<div {...attrs}>
-  <MerryGoRound
-    speed={speed}
-    direction={widget.direction === "backward" ? "backward" : "forward"}
-    pauseOnHover={widget.pauseOnHover !== false}
-    edit={isEdit}
-  >
-    {items.map((item, index) => {
-      const image = imageData(item);
+<MerryGoRound
+  {...attrs}
+  speed={speed}
+  direction={widget.direction === "backward" ? "backward" : "forward"}
+  pauseOnHover={widget.pauseOnHover !== false}
+  edit={isEdit}
+>
+  {items.map((item, index) => {
+    const image = imageData(item);
 
-      return (
-        <div class:list={["shrink-0", slideSize]}>
-          {item.type === "icon" ? (
-            <div class="flex min-h-48 items-center justify-center overflow-hidden rounded-box bg-base-200 p-8">
-              <IconWidget widget={item} />
+    return (
+      <div class:list={["shrink-0"]}>
+        {item.type === "icon" ? (
+          <IconWidget widget={item} />
+        ) : (
+          image && (
+            <div class="relative overflow-hidden rounded-box bg-base-200">
+              <div class="absolute inset-0 skeleton" aria-hidden="true" />
+              <Figure
+                image={image}
+                class="relative z-10"
+                sizes={image.srcset ? "auto" : undefined}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
+              />
             </div>
-          ) : (
-            image && (
-              <div class="relative overflow-hidden rounded-box bg-base-200">
-                <div class="absolute inset-0 skeleton" aria-hidden="true" />
-                <Figure
-                  image={image}
-                  class="relative z-10"
-                  sizes={image.srcset ? "auto" : undefined}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : "auto"}
-                />
-              </div>
-            )
-          )}
-        </div>
-      );
-    })}
-  </MerryGoRound>
-</div>
+          )
+        )}
+      </div>
+    );
+  })}
+</MerryGoRound>

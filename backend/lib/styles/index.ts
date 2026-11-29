@@ -1,6 +1,6 @@
 import type { AposStyleField } from 'apostrophe';
 import animationStyles from './animation.ts';
-import flexBoxStyles from './flex.ts';
+import flexBoxStyles, { flexItemStyles } from './flex.ts';
 import backgroundStyles, {
   backgroundColour,
   backgroundOpacity
@@ -12,7 +12,7 @@ import {
   marginXStyle
 } from './block/margin.ts';
 import { paddingXStyle, paddingYStyle } from './block/padding.ts';
-import { heightsStyle, widthsStyle } from './block/size.ts';
+import { heightsStyle, minWidthsStyle, widthsStyle } from './block/size.ts';
 import { colourStyle } from './colour.ts';
 import hoverStyles from './hover.ts';
 import { gapStyle, gapXStyle, gapYStyle, spacingYStyle } from './spacing.ts';
@@ -62,6 +62,7 @@ const paddingStyles = groupStyles('Padding', {
 
 const sizeStyles = groupStyles('Size', {
   width: widthsStyle,
+  minWidth: minWidthsStyle,
   height: heightsStyle
 });
 
@@ -106,6 +107,7 @@ export {
   marginTopStyle,
   marginXStyle,
   marginYStyles,
+  minWidthsStyle,
   paddingStyles,
   paddingXStyle,
   paddingYStyle,
@@ -120,5 +122,6 @@ export {
   widthsStyle,
   zIndexStyle,
   appearanceStyles,
-  flexBoxStyles
+  flexBoxStyles,
+  flexItemStyles
 };

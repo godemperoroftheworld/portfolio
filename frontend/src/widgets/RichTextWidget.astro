@@ -42,11 +42,18 @@ const attrs = stylesAttributes(widget, {
     }
   }
 
-  .ProseMirror :first-child {
+  .ProseMirror,
+  .rich-text :first-child {
     margin-top: 0;
   }
 
-  .ProseMirror :last-child {
+  .ProseMirror,
+  .rich-text :last-child {
     margin-bottom: 0;
+  }
+
+  /* Patch enforced prose strong colour */
+  strong {
+    color: inherit !important;
   }
 </style>

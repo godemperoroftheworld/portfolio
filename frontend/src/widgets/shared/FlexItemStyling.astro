@@ -1,0 +1,21 @@
+---
+interface Props {
+  widget?: {
+    _id?: string;
+    flexItem?: {
+      flex?: string;
+    };
+  };
+}
+
+const { widget } = Astro.props;
+
+const FLEX_VALUES = new Set(["auto", "0 1 auto", "none", "0", "1", "2"]);
+const flex = widget?.flexItem?.flex;
+const css =
+  widget?._id && flex && FLEX_VALUES.has(flex)
+    ? `[data-apos-widget-id="${widget._id}"]{flex:${flex}}`
+    : "";
+---
+
+{css && <Fragment set:html={`<style>${css}</style>`} />}

@@ -9,6 +9,7 @@ import { scaleChoices } from '../../lib/util/scale.ts';
 import {
   animationStyles,
   flexBoxStyles,
+  flexItemStyles,
   hoverStyles,
   marginStyles
 } from '../../lib/styles/index.ts';
@@ -22,11 +23,14 @@ const boxGaps: AposFieldChoice[] = scaleChoices({
   xl: '1.5rem'
 });
 
-const cardBorderColours: AposFieldChoice[] = colourChoices('[&_.card]:border', {
-  includeContent: true,
-  includeDefault: false,
-  extraClasses: (name) => `[--cutout-border-colour:var(--color-${name})]`
-});
+const cardBorderColours: AposFieldChoice[] = colourChoices(
+  '[&>div>.card]:border',
+  {
+    includeContent: true,
+    includeDefault: false,
+    extraClasses: (name) => `[--cutout-border-colour:var(--color-${name})]`
+  }
+);
 
 // Property based so it can apply to inner card-content
 const boxGapStyle: AposStyleField = {
@@ -64,51 +68,55 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Size',
         class: true,
-        def: '[&_.card]:card-md sm:w-xs lg:w-sm text-base [&_.card-title]:text-base',
+        def: '[&>div>.card]:card-md text-base [&>h2]:text-base [&>div>.card>.card-title]:text-base [&_.rich-text]:prose-sm',
         choices: [
-          {
-            label: 'Min',
-            value: '[&_.card]:card-sm text-sm size-fit [&_.card-title]:text-sm'
-          },
-          {
-            label: 'XSmall',
-            value:
-              '[&_.card]:card-sm sm:w-3xs lg:w-2xs text-sm [&_.card-title]:text-sm'
-          },
           {
             label: 'Small',
             value:
-              '[&_.card]:card-sm sm:w-2xs lg:w-xs text-sm [&_.card-title]:text-sm'
+              '[&>div>.card]:card-sm text-sm [&>h2]:text-sm [&>div>.card>.card-title]:text-sm [&_.rich-text]:prose-sm'
           },
           {
             label: 'Medium',
             value:
-              '[&_.card]:card-md sm:w-xs lg:w-sm text-base [&_.card-title]:text-base'
+              '[&>div>.card]:card-md text-base [&>h2]:text-base [&>div>.card>.card-title]:text-base [&_.rich-text]:prose-sm'
           },
           {
             label: 'Large',
             value:
-              '[&_.card]:card-lg sm:w-sm lg:w-md text-base [&_.card-title]:text-base'
+              '[&>div>.card]:card-lg text-base [&>h2]:text-base [&>div>.card>.card-title]:text-base [&_.rich-text]:prose'
           },
           {
             label: 'XLarge',
             value:
-              '[&_.card]:card-xl sm:w-md lg:w-lg text-lg [&_.card-title]:text-lg'
-          },
-          {
-            label: 'Max',
-            value: '[&_.card]:card-xl w-svw text-lg [&_.card-title]:text-lg'
+              '[&>div>.card]:card-xl text-lg [&>h2]:text-lg [&>div>.card>.card-title]:text-lg [&_.rich-text]:prose-lg'
           }
+        ]
+      },
+      width: {
+        type: 'select',
+        label: 'Width',
+        class: true,
+        def: 'w-fit',
+        choices: [
+          { label: 'Min', value: 'w-fit' },
+          { label: 'Small', value: 'sm:w-sm md:w-md' },
+          { label: 'Medium', value: 'sm:w-md md:w-lg' },
+          { label: 'Large', value: 'sm:w-lg md:w-xl' },
+          { label: 'XLarge', value: 'sm:w-xl md:w-2xl' },
+          { label: 'Max', value: 'w-full' }
         ]
       },
       aspect: {
         type: 'select',
         label: 'Aspect ratio',
         class: true,
-        def: 'aspect-[4/5] [&_.card]:aspect-[4/5]',
+        def: 'aspect-[4/5] [&>div>.card]:aspect-[4/5]',
         choices: [
-          { label: 'Card', value: 'aspect-[4/5] [&_.card]:aspect-[4/5]' },
-          { label: 'Square', value: 'aspect-square [&_.card]:aspect-square' },
+          { label: 'Card', value: 'aspect-[4/5] [&>div>.card]:aspect-[4/5]' },
+          {
+            label: 'Square',
+            value: 'aspect-square [&>div>.card]:aspect-square'
+          },
           { label: 'Fit', value: '' }
         ]
       },
@@ -119,26 +127,26 @@ const cardStyles: AposStyleField = {
         def: '',
         choices: [
           { label: 'Default', value: '' },
-          { label: 'Full', value: '[&_.card]:image-full' },
-          { label: 'Side', value: '[&_.card]:card-side' }
+          { label: 'Full', value: '[&>div>.card]:image-full' },
+          { label: 'Side', value: '[&>div>.card]:card-side' }
         ]
       },
       border: {
         type: 'select',
         label: 'Border',
         class: true,
-        def: '[&_.card]:border [&_.card]:border-solid [&_.cutout]:cutout-border',
+        def: '[&>div>.card]:border [&>div>.card]:border-solid [&>.cutout]:cutout-border',
         choices: [
           { label: 'None', value: '' },
           {
             label: 'Solid',
             value:
-              '[&_.card]:border [&_.card]:border-solid [&_.cutout]:cutout-border'
+              '[&>div>.card]:border [&>div>.card]:border-solid [&>.cutout]:cutout-border'
           },
           {
             label: 'Dashed',
             value:
-              '[&_.card]:border [&_.card]:border-dashed [&_.cutout]:cutout-border'
+              '[&>div>.card]:border [&>div>.card]:border-dashed [&>.cutout]:cutout-border'
           }
         ]
       },
@@ -146,15 +154,15 @@ const cardStyles: AposStyleField = {
         type: 'select',
         label: 'Border colour',
         class: true,
-        def: '[&_.card]:border-base-200 [--cutout-border-colour:var(--color-base-200)]',
+        def: '[&>div>.card]:border-base-200 [--cutout-border-colour:var(--color-base-200)]',
         choices: cardBorderColours
       },
       background: {
         type: 'select',
         label: 'Background',
-        def: '[&_.card]:bg-base-200',
+        def: '[&>div>.card]:bg-base-200',
         class: true,
-        choices: colourChoices('[&_.card]:bg')
+        choices: colourChoices('[&>div>.card]:bg')
       },
       shadow: {
         type: 'select',
@@ -162,11 +170,11 @@ const cardStyles: AposStyleField = {
         class: true,
         def: '',
         choices: scaleChoices({
-          xs: '[&_.card]:shadow-xs',
-          sm: '[&_.card]:shadow-sm',
-          md: '[&_.card]:shadow-md',
-          lg: '[&_.card]:shadow-lg',
-          xl: '[&_.card]:shadow-xl'
+          xs: '[&>div>.card]:shadow-xs',
+          sm: '[&>div>.card]:shadow-sm',
+          md: '[&>div>.card]:shadow-md',
+          lg: '[&>div>.card]:shadow-lg',
+          xl: '[&>div>.card]:shadow-xl'
         })
       },
       shadowColour: {
@@ -174,7 +182,7 @@ const cardStyles: AposStyleField = {
         label: 'Shadow colour',
         class: true,
         def: '',
-        choices: colourChoices('[&_.card]:shadow', { suffix: '/30' })
+        choices: colourChoices('[&>div>.card]:shadow', { suffix: '/30' })
       }
     }
   }
@@ -279,6 +287,7 @@ export default {
   styles: {
     add: {
       card: cardStyles,
+      flexItem: flexItemStyles,
       animation: animationStyles,
       hover: hoverStyles,
       contentBox: boxStyles('Content box', '.card-content'),

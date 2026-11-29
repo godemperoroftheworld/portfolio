@@ -12,9 +12,14 @@ import {
 } from "../utils/image";
 import { getLinkPath, hasLink, opensInNewTab } from "../utils/link";
 import type { AposLink } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import FlexItemStyling from "./shared/FlexItemStyling.astro";
 
 interface Props {
   widget: AposLink & {
+    _id?: string;
+    flexItem?: {
+      flex?: string;
+    };
     title?: string;
     _image?: AposImageField;
     content?: { items?: unknown[]; _edit?: boolean };
@@ -57,30 +62,31 @@ const Wrapper = linked ? "a" : "div";
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
+<FlexItemStyling widget={widget} />
 <Wrapper
   {...linkAttrs}
   {...attrs}
   class:list={[
-    "max-sm:w-full max-w-full relative grid",
-    hover3d && "hover-3d grid-cols-[repeat(3,minmax(0,1fr))]",
+    "max-sm:w-full max-w-full relative",
+    hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]",
     widget.title && widget.titleType === "ribbon" && "mt-3",
     classes,
   ]}
 >
   {widget.title && widget.titleType === "ribbon" && (
-    <h2 class="card-title cutout cutout-ribbon absolute -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
+    <h2 class="card-title cutout cutout-ribbon absolute text-nowrap -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
       {widget.title}
     </h2>
   )}
   <div
     class:list={[
-      "grid w-full",
+      "size-full",
       cutout && "cutout group/cutout",
       cutout && widget.cutoutSize,
       cutout && widget.cutoutType,
     ]}
   >
-    <div class="card w-full">
+    <div class="card size-full max-w-full">
       {widget.title && widget.titleType === "plain" && (
         <h2 class="card-title font-normal mx-auto text-center mt-2">
           {widget.title}
@@ -94,11 +100,11 @@ const Wrapper = linked ? "a" : "div";
         />
       )}
       {(hasContent || hasActions) && (
-        <div class="card-body max-sm:text-sm flex">
+        <div class="card-body flex min-w-0 max-sm:text-sm">
           {hasContent && (
             <div
               class:list={[
-                "card-content flex flex-col grow",
+                "card-content flex min-w-0 grow flex-col",
                 hasActions && "mb-auto",
               ]}
             >
@@ -132,6 +138,8 @@ const Wrapper = linked ? "a" : "div";
 </style>
 
 <style is:global>
+  @reference "../styles/main.css";
+
   div[data-field-id="widget.card.content"],
   div[data-field-id="widget.card.actions"] {
     &,
@@ -141,9 +149,41 @@ const Wrapper = linked ? "a" : "div";
     }
   }
 
-  @media (width < 40rem) {
+  /* Width patching for preview */
+  body[data-apos-generated]:not([data-breakpoint-preview-mode])
+    > div[data-apos-refreshable]
     .apos-area-widget-wrapper[data-apos-test="widget:card"] {
-      width: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    :is(
+      .apos-area-widget-inner,
+      .apos-area-widget-rendered-widget,
+      [data-apos-widget-style-wrapper-for]
+    ) {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    [data-apos-widget-style-wrapper-for] {
+      > div,
+      .card,
+      .card-body,
+      .card-content {
+        min-width: 0;
+      }
+    }
+
+    /* Prose patching */
+    .text-sm .ProseMirror {
+      @apply prose-sm;
+    }
+    .text-base .ProseMirror {
+      @apply prose-sm;
+    }
+    .text-lg .ProseMirror {
+      @apply prose-lg;
     }
   }
 </style>

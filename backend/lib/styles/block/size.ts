@@ -21,6 +21,26 @@ const widthsStyle: AposStyleField = {
   choices: widths
 };
 
+const minWidths: AposFieldChoice[] = [
+  ...scaleChoices({
+    xs: 'max-sm:min-w-full sm:min-w-2xs lg:min-w-xs',
+    sm: 'max-sm:min-w-full sm:min-w-xs lg:min-w-sm',
+    md: 'max-sm:min-w-full sm:min-w-sm lg:min-w-md',
+    lg: 'max-sm:min-w-full sm:min-w-md lg:min-w-lg',
+    xl: 'max-sm:min-w-full sm:min-w-lg lg:min-w-xl'
+  }),
+  { label: 'Full', value: 'min-w-full' },
+  { label: 'Fit', value: 'min-w-fit' }
+];
+
+const minWidthsStyle: AposStyleField = {
+  type: 'select',
+  label: 'Min width',
+  class: true,
+  def: '',
+  choices: minWidths
+};
+
 const heights: AposFieldChoice[] = [
   ...scaleChoices({
     xs: 'min-h-24 sm:min-h-32 lg:min-h-40',
@@ -41,4 +61,11 @@ const heightsStyle: AposStyleField = {
   choices: heights
 };
 
-export { widths, widthsStyle, heights, heightsStyle };
+export {
+  widths,
+  widthsStyle,
+  minWidths,
+  minWidthsStyle,
+  heights,
+  heightsStyle
+};

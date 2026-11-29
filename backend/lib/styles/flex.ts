@@ -74,4 +74,30 @@ const flexLayoutStyles: AposStyleField = {
   }
 };
 
+export const flexItemStyles: AposStyleField = {
+  type: 'object',
+  label: 'Flex item',
+  options: {
+    flat: true
+  },
+  fields: {
+    add: {
+      flex: {
+        type: 'select',
+        label: 'Flex',
+        property: 'flex',
+        def: '0 1 auto',
+        choices: [
+          { label: 'Auto', value: 'auto' },
+          { label: 'Initial', value: '0 1 auto' },
+          { label: 'None', value: 'none' },
+          { label: '0', value: '0' },
+          { label: '1', value: '1' },
+          { label: '2', value: '2' }
+        ]
+      }
+    }
+  }
+};
+
 export default flexLayoutStyles;
