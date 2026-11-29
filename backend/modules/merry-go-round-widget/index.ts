@@ -4,6 +4,7 @@ import {
   marginStyles,
   sizeStyles
 } from '../../lib/styles/index.ts';
+import { iconSizeChoices } from '../../lib/util/icons.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',
@@ -15,17 +16,122 @@ export default {
     icon: 'merry-go-round-icon',
     stylesWrapper: false
   },
+  init(self: any) {
+    // Convert the old area of image/icon widgets into arrays of image and
+    // icon fields. Kept idempotent so it is safe to run more than once.
+    self.apos.migration.add(
+      'merry-go-round-widget:slides-to-arrays',
+      async () => {
+        await self.apos.migration.eachWidget(
+          {},
+          5,
+          async (doc: any, widget: any, dotPath: string) => {
+            if (widget.type !== 'merry-go-round') {
+              return;
+            }
+            if (Array.isArray(widget.images)) {
+              return;
+            }
+
+            const items = widget.images?.items;
+            if (!Array.isArray(items) || !items.length) {
+              return;
+            }
+
+            const images = [];
+            const icons = [];
+
+            for (const item of items) {
+              if (item.type === 'icon' && item.icon) {
+                icons.push({
+                  _id: self.apos.util.generateId(),
+                  metaType: 'arrayItem',
+                  icon: item.icon
+                });
+              } else if (item.type === '@apostrophecms/image' && item._image) {
+                images.push({
+                  _id: self.apos.util.generateId(),
+                  metaType: 'arrayItem',
+                  _image: item._image
+                });
+              }
+            }
+
+            if (!images.length && !icons.length) {
+              return;
+            }
+
+            const iconSize =
+              items.find((item: any) => item.iconStyle?.size)?.iconStyle
+                ?.size ?? 'size-8';
+
+            await self.apos.doc.db.updateOne(
+              { _id: doc._id },
+              {
+                $set: {
+                  [`${dotPath}.slideType`]: icons.length ? 'icon' : 'image',
+                  [`${dotPath}.images`]: images,
+                  [`${dotPath}.icons`]: icons,
+                  [`${dotPath}.iconSize`]: iconSize
+                }
+              }
+            );
+          }
+        );
+      }
+    );
+  },
   fields: {
     add: {
+      slideType: {
+        type: 'select',
+        label: 'Slide type',
+        choices: [
+          { label: 'Images', value: 'image' },
+          { label: 'Icons', value: 'icon' }
+        ],
+        def: 'image'
+      },
       images: {
-        type: 'area',
-        label: 'Slides',
-        options: {
-          widgets: {
-            '@apostrophecms/image': {},
-            icon: {}
+        type: 'array',
+        label: 'Images',
+        help: 'Each image becomes one slide.',
+        fields: {
+          add: {
+            _image: {
+              type: 'relationship',
+              label: 'Image',
+              withType: '@apostrophecms/image',
+              max: 1,
+              required: true
+            }
           }
-        }
+        },
+        if: { slideType: 'image' }
+      },
+      icons: {
+        type: 'array',
+        label: 'Icons',
+        help: 'Each icon becomes one slide.',
+        fields: {
+          add: {
+            icon: {
+              type: 'icon',
+              label: 'Icon',
+              required: true,
+              def: 'lucide:heart'
+            }
+          }
+        },
+        if: { slideType: 'icon' }
+      },
+      iconSize: {
+        type: 'select',
+        label: 'Icon size',
+        help: 'Applies to every icon in the carousel.',
+        choices: iconSizeChoices({ includeDefault: false }),
+        def: 'size-8',
+        if: { slideType: 'icon' }
       },
       speed: {
         type: 'select',
@@ -50,28 +156,12 @@ export default {
         type: 'boolean',
         label: 'Pause on hover',
         def: true
-      },
-      slideSize: {
-        type: 'select',
-        label: 'Slide width',
-        choices: [
-          { label: 'Responsive', value: 'responsive' },
-          { label: 'Small', value: 'small' },
-          { label: 'Medium', value: 'medium' },
-          { label: 'Large', value: 'large' },
-          { label: 'Extra large', value: 'extra-large' }
-        ],
-        def: 'responsive'
       }
     },
     group: {
-      images: {
+      slides: {
         label: 'Slides',
-        fields: ['images']
-      },
-      display: {
-        label: 'Display',
-        fields: ['slideSize']
+        fields: ['slideType', 'images', 'icons', 'iconSize']
       },
       behaviour: {
         label: 'Behaviour',

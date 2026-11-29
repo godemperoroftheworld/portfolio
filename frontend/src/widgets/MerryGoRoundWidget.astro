@@ -4,30 +4,33 @@ import {
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
 import Figure from "../components/Figure.astro";
+import Icon from "../components/Icon.astro";
 import MerryGoRound from "../components/MerryGoRound.astro";
+import { getIconName } from "../utils/icons";
 import {
   getFirstImage,
   getImageView,
   type AposImageField,
 } from "../utils/image";
-import IconWidget from "./IconWidget.astro";
 
-interface AreaItem {
-  type: string;
-  _id: string;
-  caption?: string;
+interface ImageSlide {
   _image?: AposImageField;
+}
+
+interface IconSlide {
   icon?: string;
 }
 
 interface Props {
   widget: {
     _edit?: boolean;
-    images?: { items?: AreaItem[] };
+    slideType?: "image" | "icon";
+    images?: ImageSlide[];
+    icons?: IconSlide[];
+    iconSize?: string;
     speed?: string;
     direction?: string;
     pauseOnHover?: boolean;
-    slideSize?: string;
   };
 }
 
@@ -37,15 +40,16 @@ const speeds: Record<string, number> = { slow: 1, medium: 2, fast: 4 };
 const speed = speeds[widget.speed ?? "medium"] ?? 2;
 const attrs = stylesAttributes(widget);
 
-const items = (widget.images?.items ?? []).filter(
-  (item) => item.type === "icon" || item.type === "@apostrophecms/image",
-);
+const slideType = widget.slideType === "icon" ? "icon" : "image";
+const iconSize = widget.iconSize || "size-8";
+const images = Array.isArray(widget.images) ? widget.images : [];
+const icons = Array.isArray(widget.icons) ? widget.icons : [];
 
-function imageData(item: AreaItem) {
-  const image = getFirstImage(item._image);
+function imageData(slide: ImageSlide) {
+  const image = getFirstImage(slide._image);
   if (!image) return undefined;
 
-  return getImageView(image, { alt: item.caption });
+  return getImageView(image);
 }
 ---
 
@@ -57,28 +61,35 @@ function imageData(item: AreaItem) {
   pauseOnHover={widget.pauseOnHover !== false}
   edit={isEdit}
 >
-  {items.map((item, index) => {
-    const image = imageData(item);
+  {slideType === "icon"
+    ? icons.map((slide) => (
+        <div class="shrink-0">
+          <Icon
+            name={getIconName(slide.icon)}
+            class={iconSize}
+            aria-hidden="true"
+            focusable="false"
+          />
+        </div>
+      ))
+    : images.map((slide, index) => {
+        const image = imageData(slide);
 
-    return (
-      <div class:list={["shrink-0"]}>
-        {item.type === "icon" ? (
-          <IconWidget widget={item} />
-        ) : (
-          image && (
-            <div class="relative overflow-hidden rounded-box bg-base-200">
-              <div class="absolute inset-0 skeleton" aria-hidden="true" />
-              <Figure
-                image={image}
-                class="relative z-10"
-                sizes={image.srcset ? "auto" : undefined}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchpriority={index === 0 ? "high" : "auto"}
-              />
-            </div>
-          )
-        )}
-      </div>
-    );
-  })}
+        return (
+          <div class="shrink-0">
+            {image && (
+              <div class="relative overflow-hidden rounded-box bg-base-200">
+                <div class="absolute inset-0 skeleton" aria-hidden="true" />
+                <Figure
+                  image={image}
+                  class="relative z-10"
+                  sizes={image.srcset ? "auto" : undefined}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                />
+              </div>
+            )}
+          </div>
+        );
+      })}
 </MerryGoRound>
