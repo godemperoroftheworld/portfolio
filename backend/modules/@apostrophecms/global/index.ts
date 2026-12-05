@@ -1,6 +1,7 @@
 import type { AposField, ModuleDefinition } from 'apostrophe';
 import { layout, media } from '../../../lib/area.ts';
 import { link } from '../../../lib/fields/link.ts';
+import { navLinkFields } from '../../../lib/fields/nav-links.ts';
 import { getSocialNetwork, socialNetworks } from '../../../lib/socials.ts';
 import { abilities } from '../../../lib/stats.ts';
 
@@ -89,31 +90,7 @@ export default {
         min: 0,
         max: 10,
         fields: {
-          add: {
-            label: {
-              type: 'string',
-              label: 'Label',
-              required: true
-            },
-            ...link,
-            children: {
-              type: 'array',
-              label: 'Sub-links',
-              help: 'Links shown in a dropdown under this item. The parent link still navigates; the arrow button opens the dropdown.',
-              min: 0,
-              max: 10,
-              fields: {
-                add: {
-                  label: {
-                    type: 'string',
-                    label: 'Label',
-                    required: true
-                  },
-                  ...link
-                }
-              }
-            }
-          }
+          add: navLinkFields
         }
       },
       socialLinks: {

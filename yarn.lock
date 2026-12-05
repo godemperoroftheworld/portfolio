@@ -9225,6 +9225,7 @@ __metadata:
     eslint-plugin-astro: "npm:^3.2.1"
     eslint-plugin-better-tailwindcss: "npm:^4.9.1"
     eslint-plugin-jsx-a11y-x: "npm:^0.2.0"
+    gumshoejs: "npm:^5.1.2"
     maplibre-gl: "npm:^6.20.0"
     prettier: "npm:^3.9.10"
     prettier-plugin-astro: "npm:^1.1.1"
@@ -9578,6 +9579,13 @@ __metadata:
   version: 4.2.12
   resolution: "graceful-fs@npm:4.2.12"
   checksum: 10c0/a4e2ccd9fe7ed384ed0d466363028978c1b1537f0719db826dfa6a850abd8fc418596f14d9a9609f830ba8137df3da1acc1132a6afd635d8633fbe53530c3e6d
+  languageName: node
+  linkType: hard
+
+"gumshoejs@npm:^5.1.2":
+  version: 5.1.2
+  resolution: "gumshoejs@npm:5.1.2"
+  checksum: 10c0/57975c3ed265e8ffa9b554c71fcce6dd828e16ed0c6369f417a0bfe411197854fb1b84d0c8580f8fc186ed79622d966c7c0c1e4622e93b5937fc6f0dc08e9adc
   languageName: node
   linkType: hard
 

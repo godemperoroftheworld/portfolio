@@ -12,11 +12,12 @@ const { link, wide } = Astro.props;
 const pathname = Astro.url.pathname;
 
 const children = (link.children ?? []).filter(
-  (child) => child.label && hasLink(child),
+  (child) => child.label && (hasLink(child) || child.id),
 );
 const hasChildren = children.length > 0;
 
 const isCurrent = (item: NavLink, recur = true): boolean => {
+  if (item.id) return false;
   if (
     item.children?.length &&
     recur &&
@@ -29,6 +30,8 @@ const isCurrent = (item: NavLink, recur = true): boolean => {
 
 const linkClasses = (item: NavLink) => [
   "btn btn-ghost text-lg",
+  "[.nav-active_&]:text-primary",
+  "[.nav-active_&]:font-bold",
   isCurrent(item, false) && "font-bold!",
   isCurrent(item) && "border-transparent! bg-transparent! text-primary",
   wide && "h-12 min-w-58",
@@ -37,12 +40,14 @@ const linkClasses = (item: NavLink) => [
 const linkAttrs = (item: NavLink, extra = "") => {
   const newTab = opensInNewTab(item.linkTarget as string[] | undefined);
   const active = isCurrent(item);
-  const href = getLinkPath(item);
+  const anchorId = item.id?.trim();
+  const href = anchorId ? `#${anchorId}` : getLinkPath(item);
 
   return {
     href,
-    target: newTab ? "_blank" : undefined,
-    rel: newTab ? "noopener noreferrer" : undefined,
+    target: newTab && !anchorId ? "_blank" : undefined,
+    rel: newTab && !anchorId ? "noopener noreferrer" : undefined,
+    "data-scroll-to": anchorId || undefined,
     class: [linkClasses(item).filter(Boolean).join(" "), extra]
       .filter(Boolean)
       .join(" "),

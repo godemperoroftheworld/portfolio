@@ -11,8 +11,8 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes:
-          light --default,
-          dark --prefersdark;
+    light --default,
+    dark --prefersdark;
 }
 
 @theme {
@@ -28,15 +28,41 @@
   :root {
     --header-height: 6rem;
     --font-fallback-sans:
-            ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-            "Helvetica Neue", Arial, sans-serif;
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
     --font-fallback-mono:
-            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-            "Courier New", monospace;
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
     --site-font-heading: var(--font-fallback-sans);
     --site-font-body: var(--font-fallback-sans);
     --site-font-accent: var(--font-body);
     --site-font-mono: var(--font-fallback-mono);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+    scroll-snap-type: y proximity;
+  }
+
+  main > div:last-child > * {
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (width >= 48rem) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+
+    main > div:last-child > * {
+      scroll-snap-stop: always;
+    }
   }
 }
 
@@ -69,7 +95,9 @@
   .bg-info {
     color: var(--color-info-content);
   }
-  .bg-base-100, .bg-base-200, .bg-base-300 {
+  .bg-base-100,
+  .bg-base-200,
+  .bg-base-300 {
     color: var(--color-base-content);
   }
   .bg-primary {

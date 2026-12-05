@@ -39,7 +39,10 @@ const title = siteTitle || "Astro CMS Quickstart";
   aria-label="Main navigation"
 >
   <div class="navbar-start min-w-fit">
-    <a class="btn btn-ghost font-heading text-xl uppercase" href={homeHref}>
+    <a
+      class="btn btn-ghost font-heading text-xl uppercase hover:text-primary"
+      href={homeHref}
+    >
       {logoView ? (
         <img
           src={logoView.src}
@@ -69,7 +72,7 @@ const title = siteTitle || "Astro CMS Quickstart";
       <button
         type="button"
         id="mobile-menu"
-        class="btn swap btn-square swap-rotate btn-ghost"
+        class="btn swap btn-square swap-rotate btn-ghost btn-lg"
         aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
@@ -134,6 +137,8 @@ const title = siteTitle || "Astro CMS Quickstart";
 </nav>
 
 <script>
+  import Gumshoe from "gumshoejs";
+
   const setMenuOpen = (open: boolean) => {
     const toggle = document.getElementById("mobile-menu");
     const group = toggle?.closest<HTMLElement>(".group");
@@ -149,6 +154,12 @@ const title = siteTitle || "Astro CMS Quickstart";
     setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element | null)?.closest("#mobile-menu-panel a"))
+      return;
+    setMenuOpen(false);
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const toggle = document.getElementById("mobile-menu");
@@ -156,6 +167,28 @@ const title = siteTitle || "Astro CMS Quickstart";
       setMenuOpen(false);
       toggle.focus();
     }
+  });
+
+  const header = document.querySelector<HTMLElement>("header");
+
+  if (document.querySelector("[data-scroll-to]")) {
+    new Gumshoe("[data-scroll-to]", {
+      navClass: "nav-active",
+      contentClass: "nav-active-section",
+      offset: () => header?.getBoundingClientRect().height ?? 0,
+    });
+  }
+
+  document.addEventListener("gumshoeActivate", (event) => {
+    (
+      event as CustomEvent<{ link?: HTMLAnchorElement }>
+    ).detail?.link?.setAttribute("aria-current", "location");
+  });
+
+  document.addEventListener("gumshoeDeactivate", (event) => {
+    (
+      event as CustomEvent<{ link?: HTMLAnchorElement }>
+    ).detail?.link?.removeAttribute("aria-current");
   });
 </script>
 

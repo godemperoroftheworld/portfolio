@@ -1,6 +1,9 @@
 ---
 import AposLayout from "@apostrophecms/apostrophe-astro/components/layouts/AposLayout.astro";
-import type { AposData } from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import type {
+  AposData,
+  NavLink,
+} from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import SEO from "../components/SEO.astro";
@@ -24,7 +27,9 @@ const homeHref = aposData.home?._url
 const site = aposData.global;
 const siteTitle = site?.siteTitle ?? "Astro CMS Quickstart";
 const organizationName = site?.seoJsonLdOrganization?.name ?? siteTitle;
-const links = site?.navLinks ?? [];
+const links: NavLink[] = aposData.page?.navbarLinks?.length
+  ? aposData.page.navbarLinks
+  : (site?.navLinks ?? []);
 const socials = (site?.socialLinks ?? []).filter(hasLink);
 const showNavbarSocials = site?.showSocialsInNavbar !== false;
 const showFooterSocials = site?.showSocialsInFooter !== false;

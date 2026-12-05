@@ -1,5 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
 import { full } from '../../../lib/area.ts';
+import { navLinkFields } from '../../../lib/fields/nav-links.ts';
 
 export default {
   options: {
@@ -7,6 +8,16 @@ export default {
   },
   fields: {
     add: {
+      navbarLinks: {
+        type: 'array',
+        label: 'Navbar Links',
+        help: 'Override the global navigation links on this page. Leave empty to use the global links.',
+        min: 0,
+        max: 10,
+        fields: {
+          add: navLinkFields
+        }
+      },
       main: {
         type: 'area',
         options: {
@@ -17,7 +28,7 @@ export default {
     group: {
       basics: {
         label: 'Basics',
-        fields: ['title', 'main']
+        fields: ['title', 'navbarLinks', 'main']
       }
     }
   }

@@ -4,6 +4,7 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     type?: string;
     _url?: string;
     _children?: AposPage[];
+    navbarLinks?: NavLink[];
     // Other
     [key: string]: unknown;
   }
@@ -25,6 +26,7 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
   }
 
   export interface NavLink extends AposLink {
+    id?: string;
     children?: NavLink[];
   }
 

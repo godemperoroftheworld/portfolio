@@ -22,6 +22,11 @@ export default {
   },
   fields: {
     add: {
+      id: {
+        type: 'string',
+        label: 'ID',
+        help: 'Anchor ID for in-page navigation to this section.'
+      },
       content: {
         type: 'area',
         label: 'Content',

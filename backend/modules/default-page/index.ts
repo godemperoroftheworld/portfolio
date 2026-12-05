@@ -1,5 +1,6 @@
 import type { ModuleDefinition } from 'apostrophe';
 import { full } from '../../lib/area.ts';
+import { navLinkFields } from '../../lib/fields/nav-links.ts';
 
 export default {
   extend: '@apostrophecms/page-type',
@@ -14,6 +15,16 @@ export default {
         default: true,
         help: 'Adds spacing above the first widget on the page.'
       },
+      navbarLinks: {
+        type: 'array',
+        label: 'Navbar Links',
+        help: 'Override the global navigation links on this page. Leave empty to use the global links.',
+        min: 0,
+        max: 10,
+        fields: {
+          add: navLinkFields
+        }
+      },
       main: {
         type: 'area',
         options: {
@@ -24,7 +35,7 @@ export default {
     group: {
       basics: {
         label: 'Basics',
-        fields: ['title', 'topMargin', 'main']
+        fields: ['title', 'topMargin', 'navbarLinks', 'main']
       }
     }
   }
