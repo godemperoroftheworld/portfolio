@@ -1,6 +1,6 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import type { ComputedRef, Ref } from "vue";
-import { onBeforeUnmount, onMounted, watch } from "vue";
+import { onBeforeUnmount, onMounted } from "vue";
 import type { LinkedEvent } from "./types";
 
 const DESKTOP_QUERY = "(min-width: 48rem)";
@@ -8,17 +8,24 @@ const DESKTOP_QUERY = "(min-width: 48rem)";
 interface UseTimelineCarouselOptions {
   viewportEl: Readonly<Ref<HTMLDivElement | null>>;
   events: ComputedRef<LinkedEvent[]>;
-  activeEvent: Ref<LinkedEvent | null>;
   onSelect: (event: LinkedEvent) => void;
 }
 
 export function useTimelineCarousel({
   viewportEl,
   events,
-  activeEvent,
   onSelect,
 }: UseTimelineCarouselOptions) {
   let embla: EmblaCarouselType | null = null;
+
+  function scrollTo(event: LinkedEvent | null | undefined) {
+    if (!event || !embla) return;
+
+    const index = events.value.findIndex(
+      (item) => item.item.id === event.item.id,
+    );
+    if (index >= 0) embla.scrollTo(index);
+  }
 
   onMounted(() => {
     const viewport = viewportEl.value;
@@ -38,15 +45,10 @@ export function useTimelineCarousel({
     });
   });
 
-  watch(activeEvent, (event) => {
-    const index = event
-      ? events.value.findIndex((item) => item.item.id === event.item.id)
-      : -1;
-    if (index >= 0) embla?.scrollTo(index);
-  });
-
   onBeforeUnmount(() => {
     embla?.destroy();
     embla = null;
   });
+
+  return { scrollTo };
 }

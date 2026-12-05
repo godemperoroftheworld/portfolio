@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full flex flex-wrap gap-6 sm:gap-8 lg:gap-12">
+  <div class="size-full flex flex-wrap gap-6 sm:gap-8 lg:gap-12">
     <div
-      class="flex-2 relative cutout cutout-border max-w-3xl cutout-lg cutout-border-primary hover:-translate-y-1 transition-transform duration-300 min-w-sm"
+      class="flex-2 relative cutout cutout-border max-w-3xl cutout-lg cutout-border-primary hover:-translate-y-1 transition-transform duration-300 min-w-xs sm:min-w-sm"
     >
       <div
         ref="mapEl"
@@ -9,27 +9,46 @@
       >
         <div
           v-if="activeEvent?.item"
-          class="absolute z-2 w-full bg-base-200 p-4 sm:p-6 border-t border-t-primary bottom-0 flex items-center justify-between animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
+          class="absolute z-2 w-full bg-base-200 p-4 sm:p-6 max-sm:pt-8 border-t border-t-primary bottom-0 flex items-end justify-between gap-2 animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
         >
+          <button
+            class="md:hidden btn btn-ghost btn-sm pt-2 absolute transition-transform top-0 left-1/2 -translate-x-1/2"
+            @click="isExpanded = !isExpanded"
+          >
+            <span
+              class="transition-transform duration-300 text-primary text-base"
+              :class="{
+                'rotate-180': !isExpanded,
+              }"
+            >
+              V
+            </span>
+          </button>
           <div
             class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
           >
             <button
-              class="btn disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
+              class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
               :disabled="!activeEvent.prev"
               @click="selectEvent(activeEvent.prev)"
             >
               << Back
             </button>
           </div>
-          <span class="font-body text-center text-[0.9375rem]">
+          <span
+            class="font-body text-center text-[0.9375rem] my-auto"
+            :class="{
+              'max-md:overflow-hidden max-md:text-nowrap max-md:text-ellipsis':
+                !isExpanded,
+            }"
+          >
             {{ activeEvent.item.description || "—" }}
           </span>
           <div
             class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
           >
             <button
-              class="btn disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
+              class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
               :disabled="!activeEvent.next"
               @click="selectEvent(activeEvent.next)"
             >
@@ -41,12 +60,12 @@
     </div>
     <div
       ref="carouselEl"
-      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto max-md:overflow-clip max-md:[overflow-clip-margin:16px] justify-center"
+      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto max-md:overflow-clip max-md:[overflow-clip-margin:16px] max-md:mask-b-from-80% max-md:mask-size-[calc(100%_+_32px)_calc(100%_+_32px)] max-md:mask-position-[-16px_-16px] max-md:mask-no-repeat max-md:mask-no-clip justify-center"
       role="region"
       aria-roledescription="carousel"
       aria-label="Timeline events"
     >
-      <div class="w-full flex flex-col gap-4 sm:gap-6 md:gap-8 max-md:h-72">
+      <div class="w-full flex flex-col gap-4 sm:gap-6 md:gap-8 max-md:h-64">
         <div
           v-for="event in events"
           :key="event.item.id"
@@ -62,7 +81,7 @@
             class="group-data-active:scale-110 absolute -left-6 sm:-left-8 -ml-px -translate-x-1/2 top-11 -translate-y-1/2 border border-primary size-4 bg-base-100 rotate-45 group-hover:scale-120! transition-transform duration-300"
           />
           <div
-            class="md:group-data-active:translate-x-2 max-md:group-data-active:scale-102 max-md:not-group-data-active:opacity-75 cutout cutout-border cutout-md cutout-border-primary md:group-hover:translate-x-2 transition-all duration-300"
+            class="md:group-data-active:translate-x-2 max-md:group-data-active:scale-103 max-md:not-group-data-active:opacity-75 cutout cutout-border cutout-md cutout-border-primary md:group-hover:translate-x-2 transition-all duration-300"
           >
             <div class="card card-sm bg-base-200">
               <div class="card-body">
@@ -98,7 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useTemplateRef } from "vue";
+import { computed, ref, useTemplateRef, watch } from "vue";
 import { toLinked } from "@src/utils/list.ts";
 import type { LinkedEvent, TimelineEvent } from "./types";
 import { useTimelineCarousel } from "./use-timeline-carousel";
@@ -113,21 +132,31 @@ const carouselEl = useTemplateRef<HTMLDivElement>("carouselEl");
 
 const events = computed(() => toLinked(props.events ?? []));
 const activeEvent = ref<LinkedEvent | null>(null);
+const isExpanded = ref(false);
 
 const { flyTo } = useTimelineMap({ mapEl, events, onSelect: selectEvent });
 
-useTimelineCarousel({
+const { scrollTo } = useTimelineCarousel({
   viewportEl: carouselEl,
   events,
-  activeEvent,
-  onSelect: selectEvent,
+  onSelect: (event) => {
+    activeEvent.value = event;
+  },
+});
+
+watch(activeEvent, (event) => {
+  if (!event) return;
+
+  isExpanded.value = false;
+  flyTo(event);
 });
 
 function selectEvent(event: LinkedEvent | null | undefined) {
   if (!event) return;
 
   activeEvent.value = event;
-  flyTo(event);
+  isExpanded.value = false;
+  scrollTo(event);
 }
 
 function isActive(event: TimelineEvent) {
