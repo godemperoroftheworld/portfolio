@@ -1,59 +1,66 @@
 <template>
   <div class="size-full flex flex-wrap gap-6 sm:gap-8 lg:gap-12">
     <div
-      class="flex-2 relative cutout cutout-border max-w-3xl cutout-lg cutout-border-primary hover:-translate-y-1 transition-transform duration-300 min-w-xs sm:min-w-sm"
+      class="flex-2 relative max-w-3xl min-w-xs sm:min-w-sm mt-3 hover:-translate-y-1 transition-transform duration-300"
     >
-      <div
-        ref="mapEl"
-        class="size-full bg-base-200 skeleton aspect-video md:aspect-square relative"
+      <h2
+        class="card-title cutout cutout-ribbon absolute text-nowrap -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content"
       >
+        History
+      </h2>
+      <div class="h-full cutout cutout-border cutout-lg cutout-border-primary">
         <div
-          v-if="activeEvent?.item"
-          class="absolute z-2 w-full bg-base-200 p-4 sm:p-6 max-sm:pt-8 border-t border-t-primary bottom-0 flex items-end justify-between gap-2 animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
+          ref="mapEl"
+          class="size-full bg-base-200 skeleton aspect-video md:aspect-square relative"
         >
-          <button
-            class="md:hidden btn btn-ghost btn-sm pt-2 absolute transition-transform top-0 left-1/2 -translate-x-1/2"
-            @click="isExpanded = !isExpanded"
+          <div
+            v-if="activeEvent?.item"
+            class="absolute z-2 w-full bg-base-200 p-4 sm:p-6 max-sm:pt-8 border-t border-t-primary bottom-0 flex items-end justify-between gap-2 animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
           >
+            <button
+              class="md:hidden btn btn-ghost btn-sm pt-2 absolute transition-transform top-0 left-1/2 -translate-x-1/2"
+              @click="isExpanded = !isExpanded"
+            >
+              <span
+                class="transition-transform duration-300 text-primary text-base"
+                :class="{
+                  'rotate-180': !isExpanded,
+                }"
+              >
+                V
+              </span>
+            </button>
+            <div
+              class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
+            >
+              <button
+                class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
+                :disabled="!activeEvent.prev"
+                @click="selectEvent(activeEvent.prev)"
+              >
+                << Back
+              </button>
+            </div>
             <span
-              class="transition-transform duration-300 text-primary text-base"
+              class="font-body text-center text-[0.9375rem] my-auto"
               :class="{
-                'rotate-180': !isExpanded,
+                'max-md:overflow-hidden max-md:text-nowrap max-md:text-ellipsis':
+                  !isExpanded,
               }"
             >
-              V
+              {{ activeEvent.item.description || "—" }}
             </span>
-          </button>
-          <div
-            class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
-          >
-            <button
-              class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
-              :disabled="!activeEvent.prev"
-              @click="selectEvent(activeEvent.prev)"
+            <div
+              class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
             >
-              << Back
-            </button>
-          </div>
-          <span
-            class="font-body text-center text-[0.9375rem] my-auto"
-            :class="{
-              'max-md:overflow-hidden max-md:text-nowrap max-md:text-ellipsis':
-                !isExpanded,
-            }"
-          >
-            {{ activeEvent.item.description || "—" }}
-          </span>
-          <div
-            class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
-          >
-            <button
-              class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
-              :disabled="!activeEvent.next"
-              @click="selectEvent(activeEvent.next)"
-            >
-              Next >>
-            </button>
+              <button
+                class="btn shrink-0 text-nowrap disabled:cursor-not-allowed disabled:border-0! disabled:bg-base-300!"
+                :disabled="!activeEvent.next"
+                @click="selectEvent(activeEvent.next)"
+              >
+                Next >>
+              </button>
+            </div>
           </div>
         </div>
       </div>
