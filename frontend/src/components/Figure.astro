@@ -42,7 +42,7 @@ const linkRel =
   link?.rel ?? (link?.target === "_blank" ? "noopener noreferrer" : undefined);
 ---
 
-<figure class={className}>
+<figure class:list={[className, "skeleton bg-base-200"]}>
   {link ? (
     <a
       href={link.url}
