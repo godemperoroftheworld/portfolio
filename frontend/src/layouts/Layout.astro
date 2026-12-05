@@ -23,6 +23,7 @@ const homeHref = aposData.home?._url
 
 const site = aposData.global;
 const siteTitle = site?.siteTitle ?? "Astro CMS Quickstart";
+const organizationName = site?.seoJsonLdOrganization?.name ?? siteTitle;
 const links = site?.navLinks ?? [];
 const socials = (site?.socialLinks ?? []).filter(hasLink);
 const showNavbarSocials = site?.showSocialsInNavbar !== false;
@@ -62,7 +63,7 @@ const localizations = aposData.localizations ?? [];
     />
   </header>
 
-  <main slot="main" class="flex flex-1 bg-base-100 pb-6 relative">
+  <main slot="main" class="relative flex flex-1 bg-base-100 pb-6">
     <DiceBox />
     <div
       class:list={[
@@ -76,7 +77,7 @@ const localizations = aposData.localizations ?? [];
 
   <Footer
     slot="afterMain"
-    siteTitle={siteTitle}
+    organizationName={organizationName}
     socials={showFooterSocials ? socials : []}
     area={site?.footer}
   />

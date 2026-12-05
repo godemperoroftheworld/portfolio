@@ -7,14 +7,14 @@ import type {
 import SocialIcons from "./SocialIcons.astro";
 
 interface Props {
-  siteTitle?: string;
+  organizationName?: string;
   socials?: AposSocialLink[];
   showSocials?: boolean;
   area?: AposAreaData;
 }
 
 const {
-  siteTitle = "Astro CMS Quickstart",
+  organizationName = "Astro CMS Quickstart",
   socials = [],
   showSocials = true,
   area,
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
       />
     )}
     <span>
-      © {year} {siteTitle}
+      © {year} {organizationName}
     </span>
   </div>
 </footer>

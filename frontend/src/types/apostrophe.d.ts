@@ -61,7 +61,10 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     // SEO
     seoSiteCanonicalUrl: string;
     seoSocialProfiles: string;
-    seoJsonLdOrganization: string;
+    seoJsonLdOrganization: {
+      name?: string;
+      [key: string]: unknown;
+    } | null;
     seoSiteDescription: string;
     seoSiteName: string;
     llmsTxtSelection: string;
