@@ -13,16 +13,16 @@ const newTab = linked && opensInNewTab(props.linkTarget);
 const Wrapper = linked ? "a" : "div";
 ---
 
-<div class:list={["flex flex-col group", props.class]}>
+<div class:list={["group flex flex-col", props.class]}>
   <Wrapper
     href={linked ? getLinkPath(props) : undefined}
     target={newTab ? "_blank" : undefined}
     rel={newTab ? "noopener noreferrer" : undefined}
-    class="transition border-b-primary border-b group-hover:border-b-base-content overflow-hidden text-wrap duration-300"
+    class="border-b border-b-primary text-wrap transition duration-300 group-hover:border-b-base-content"
   >
     {props.text}
   </Wrapper>
-  <div class="text-right text-primary group-hover:text-base-content! group-hover:scale-105 font-heading text-base not-italic duration-300">
+  <div class="text-right font-heading text-base text-primary not-italic duration-300 group-hover:scale-105 group-hover:text-base-content!">
     {props.label}
   </div>
 </div>

@@ -242,6 +242,7 @@
 [&_>_.card]:hover-trigger:brightness-110
 [&_>_.card]:hover-trigger:scale-103
 [&_>_.card]:hover-trigger:scale-105
+[&_>_.card]:hover-trigger:translate-x-1
 [&_>_.card]:lg:mb-12!
 [&_>_.card]:lg:mb-16!
 [&_>_.card]:lg:mb-3!
@@ -547,6 +548,7 @@ hover-trigger:-translate-y-1
 hover-trigger:brightness-110
 hover-trigger:scale-103
 hover-trigger:scale-105
+hover-trigger:translate-x-1
 italic
 lg:gap-12
 lg:gap-16

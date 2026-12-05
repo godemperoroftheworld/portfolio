@@ -12,6 +12,7 @@ import {
   getImageView,
   type AposImageField,
 } from "../utils/image";
+import { getIconLabel } from "@src/utils/icons.ts";
 
 interface ImageSlide {
   _image?: AposImageField;
@@ -63,13 +64,18 @@ function imageData(slide: ImageSlide) {
 >
   {slideType === "icon"
     ? icons.map((slide) => (
-        <div class="shrink-0">
-          <Icon
-            name={getIconName(slide.icon)}
-            class={iconSize}
-            aria-hidden="true"
-            focusable="false"
-          />
+        <div>
+          <div class="flex shrink-0 flex-col items-center justify-center pt-1 transition-[scale] duration-300 hover:scale-110">
+            <Icon
+              name={getIconName(slide.icon)}
+              class={iconSize}
+              aria-hidden="true"
+              focusable="false"
+            />
+            <span class="text-sm text-base-content/50">
+              {getIconLabel(slide.icon)}
+            </span>
+          </div>
         </div>
       ))
     : images.map((slide, index) => {

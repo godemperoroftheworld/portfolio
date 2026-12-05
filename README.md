@@ -204,6 +204,22 @@ The Icon widget uses a shared icon picker backed by [Iconify](https://icon-sets.
 
 To add another Iconify set, install `@iconify-json/<set>` in both `backend` and `frontend`, then register it in `ICON_SETS` in `backend/lib/util/icons.ts`. Astro Icon detects installed sets automatically.
 
+## Location
+
+The `location` field type stores coordinates as JSON:
+
+```json
+{ "lat": 43.6532, "lng": -79.3832, "zoom": 12 }
+```
+
+Use it in a widget or other schema:
+
+```js
+location: { type: 'location', label: 'Location' }
+```
+
+The admin picker uses Leaflet with OpenStreetMap tiles, so no API key is required. Click the map or drag the marker to set the location.
+
 ## Media
 
 - Local uploads work out of the box.

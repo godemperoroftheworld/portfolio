@@ -17,6 +17,7 @@ const whenChoices: AposFieldChoice[] = [
 
 const effectChoices: AposFieldChoice[] = [
   { label: 'Lift', value: 'transition hover-trigger:-translate-y-1' },
+  { label: 'Slide', value: 'transition hover-trigger:translate-x-1' },
   { label: 'Scale', value: 'transition hover-trigger:scale-105' },
   {
     label: 'Scale and Lift',

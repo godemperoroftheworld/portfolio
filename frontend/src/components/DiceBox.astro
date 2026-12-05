@@ -64,7 +64,11 @@
     const isCrit = roll === 20;
     const isFail = roll === 1;
     const total = (roll + modifier) * (isCrit ? 2 : 1);
-    const sumText = `${roll} + ${modifier}`;
+    let sumText = `${roll}`;
+    if (modifier !== 0) {
+      sumText += modifier > 0 ? " + " : " - ";
+      sumText += `${Math.abs(modifier)}`;
+    }
 
     clearTimeout(toastTimer);
     clearTimeout(toastFadeTimer);
@@ -101,7 +105,10 @@
       ),
     );
     el.style.setProperty("--dice-top", `${window.scrollY}px`);
-    const [result] = await box.roll({ qty: 1, sides: 20, modifier }, { themeColor });
+    const [result] = await box.roll(
+      { qty: 1, sides: 20, modifier },
+      { themeColor },
+    );
 
     showToast(result, modifier ?? 0);
     startFade();

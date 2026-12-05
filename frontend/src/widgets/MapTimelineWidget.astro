@@ -1,0 +1,43 @@
+---
+import "maplibre-gl/dist/maplibre-gl.css";
+import MapTimeline from "../components/timeline/MapTimeline.vue";
+import { getIconSvg } from "../utils/icons";
+import { getLocation } from "../utils/location";
+
+interface TimelineEvent {
+  _id: string;
+  title: string;
+  icon?: string;
+  location?: string;
+  description?: string;
+  startDate: string;
+  endDate?: string;
+}
+
+interface Props {
+  widget: {
+    events?: TimelineEvent[];
+  };
+}
+
+const { widget = {} } = Astro.props;
+
+const events = (widget.events ?? []).map((event) => ({
+  id: event._id,
+  title: event.title,
+  icon: getIconSvg(event.icon),
+  dateLabel: [event.startDate, event.endDate]
+    .filter((date): date is string => Boolean(date))
+    .map((date) =>
+      new Date(date).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      }),
+    )
+    .join(" – "),
+  location: getLocation(event.location),
+  description: event.description,
+}));
+---
+
+<MapTimeline client:visible events={events} />

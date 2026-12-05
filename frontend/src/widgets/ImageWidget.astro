@@ -4,7 +4,6 @@ import {
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
-import placeholderImg from "../../public/images/image-widget-placeholder.png";
 import Figure from "../components/Figure.astro";
 import { getFirstImage, getImageView } from "../utils/image";
 
@@ -16,14 +15,13 @@ interface Link {
 }
 
 const { widget = {} } = Astro.props;
-const placeholder = widget?.aposPlaceholder;
 const imageObj = getFirstImage(widget?._image);
 
-const view = getImageView(placeholder ? undefined : imageObj, {
-  src: placeholder ? placeholderImg.src : undefined,
-  srcset: !placeholder,
-  aspectRatio: true,
-});
+const view = imageObj
+  ? getImageView(imageObj, {
+      aspectRatio: true,
+    })
+  : undefined;
 
 const imageAttrs = stylesAttributes(widget, {
   class: "img-widget__image",
@@ -35,7 +33,7 @@ let link: Link | undefined = {
   target: widget.linkTarget,
   rel: null,
 };
-const image = {
+const image = view && {
   ...view,
   style: imageAttrs.class,
   inlineStyle: imageAttrs.style,
@@ -62,4 +60,4 @@ switch (widget.linkTo) {
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-<Figure image={image} link={link} caption={widget.caption} />
+{image && <Figure image={image} link={link} caption={widget.caption} />}

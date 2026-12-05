@@ -6,6 +6,7 @@ import icon from "astro-icon";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import { loadEnv } from "vite";
+import vue from "@astrojs/vue";
 
 const { APOS_BUILD, APOS_HOST, APOS_EXTERNAL_FRONT_KEY } = loadEnv(
   process.env.NODE_ENV || "development",
@@ -42,9 +43,11 @@ export default defineConfig({
     ssr: {
       noExternal: ["@apostrophecms/apostrophe-astro"],
     },
+    optimizeDeps: { exclude: ["maplibre-gl"] },
   },
   integrations: [
     icon(),
+    vue(),
     apostropheIntegration({
       aposHost: APOS_HOST,
       widgetsMapping: "./src/widgets",

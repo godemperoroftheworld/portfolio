@@ -3,5 +3,5 @@
     "eslint --fix --no-warn-ignored",
     "prettier --write"
   ],
-  "*.{css,json,jsonc,md,yml,yaml}": "prettier --write"
+  "*.{css,json,jsonc,md,yml,yaml,vue}": "prettier --write"
 }

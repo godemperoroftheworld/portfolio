@@ -46,6 +46,8 @@ apostrophe({
     'accordion-widget': {},
     'icon-field': {},
     'icon-widget': {},
+    'location-field': {},
+    'map-timeline-widget': {},
     'labeled-text-widget': {},
     'separator-widget': {},
     'embed-widget': {},

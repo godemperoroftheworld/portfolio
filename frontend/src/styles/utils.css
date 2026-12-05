@@ -70,7 +70,8 @@
   );
 }
 @utility cutout-border {
-  padding: var(--border);
+  --cutout-border-width: var(--border);
+  padding: var(--cutout-border-width);
   background-color: var(--cutout-border-colour, var(--color-base-200));
 
   & > :first-child {
@@ -79,7 +80,10 @@
 }
 
 @utility cutout-border-* {
-  --cutout-border-colour: --value(--color-*, [color]);
+  --cutout-border-alpha: calc(--modifier(integer) * 1%);
+  --cutout-border-colour: --alpha(
+    --value(--color-*, [color]) / var(--cutout-border-alpha, 100%)
+  );
 }
 
 @utility cutout-sm {

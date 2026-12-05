@@ -12,6 +12,7 @@ export const media = {
   card: {},
   kpi: {},
   skill: {},
+  'map-timeline': {},
   separator: {}
 };
 

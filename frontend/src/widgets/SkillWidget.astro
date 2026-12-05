@@ -28,7 +28,8 @@ const attrs = stylesAttributes(widget, {
 });
 
 const character = widget.character;
-const ability = character?.abilities?.[widget.ability]!;
+const abilities = character!.abilities!;
+const ability = abilities[widget.ability];
 const label = widget.name ?? "Skill";
 const base = abilityModifier(ability?.score ?? 10);
 const profBonus = proficiencyBonus(character?.level ?? 1);
@@ -42,14 +43,14 @@ const rollerLabel = formatModifier(modifier);
   <div class="flex items-center">
     <div
       class:list={[
-        "rounded-full size-4 mr-4 shrink-0",
+        "mr-4 size-4 shrink-0 rounded-full",
         widget.proficient ? "bg-primary" : "bg-primary/25",
       ]}
     />
-    <span class="uppercase font-medium text-base-content/70 w-10 shrink-0">
+    <span class="w-10 shrink-0 font-medium text-base-content/50 uppercase">
       {ability.abbreviation}
     </span>
-    <span class="w-32 mr-auto">{label}</span>
+    <span class="mr-auto w-32">{label}</span>
     {showRoller && (
       <button
         class="btn btn-square cursor-pointer"
