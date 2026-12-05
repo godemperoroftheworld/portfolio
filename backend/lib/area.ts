@@ -12,18 +12,20 @@ export const media = {
   card: {},
   kpi: {},
   skill: {},
-  'map-timeline': {},
   separator: {}
 };
 
 export const content = {
   ...media,
   'image-gallery': {},
-  'merry-go-round': {}
+  'merry-go-round': {},
+  'map-timeline': {}
 };
 
 export const column = {
   ...media,
+  'image-gallery': {},
+  'merry-go-round': {},
   flex: {}
 };
 

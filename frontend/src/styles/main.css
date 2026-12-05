@@ -54,16 +54,6 @@
       scroll-behavior: auto;
     }
   }
-
-  @media (width >= 48rem) {
-    html {
-      scroll-snap-type: y mandatory;
-    }
-
-    main > div:last-child > * {
-      scroll-snap-stop: always;
-    }
-  }
 }
 
 @layer utilities {
