@@ -42,6 +42,7 @@ apostrophe({
     'flex-widget': {},
     'image-gallery-widget': {},
     'merry-go-round-widget': {},
+    'carousel-widget': {},
     'text-widget': {},
     'accordion-widget': {},
     'icon-field': {},

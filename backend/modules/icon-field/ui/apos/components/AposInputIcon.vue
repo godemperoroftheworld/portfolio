@@ -7,6 +7,15 @@
     :display-options="displayOptions"
   >
     <template #body>
+      <div
+        v-if="selected"
+        class="mb-2 flex items-center gap-2 rounded border border-border bg-muted/50 p-2"
+      >
+        <Icon :icon="selected" class="size-6 shrink-0" />
+        <span class="truncate text-xs text-muted-foreground">
+          {{ selected }}
+        </span>
+      </div>
       <input
         :id="uid"
         v-model="query"
@@ -121,7 +130,11 @@ async function fetchIcons(): Promise<void> {
     const { icons: results } = (await apos.http.get('/api/v1/icons', {
       qs
     })) as { icons: string[] };
-    icons.value = results ?? [];
+    const list = results ?? [];
+    if (!query.value && selected.value && !list.includes(selected.value)) {
+      list.unshift(selected.value);
+    }
+    icons.value = list;
   } catch {
     icons.value = [];
     failed.value = true;

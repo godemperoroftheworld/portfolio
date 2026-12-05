@@ -83,32 +83,6 @@ export default {
   },
   fields: {
     add: {
-      slideType: {
-        type: 'select',
-        label: 'Slide type',
-        choices: [
-          { label: 'Images', value: 'image' },
-          { label: 'Icons', value: 'icon' }
-        ],
-        def: 'image'
-      },
-      images: {
-        type: 'array',
-        label: 'Images',
-        help: 'Each image becomes one slide.',
-        fields: {
-          add: {
-            _image: {
-              type: 'relationship',
-              label: 'Image',
-              withType: '@apostrophecms/image',
-              max: 1,
-              required: true
-            }
-          }
-        },
-        if: { slideType: 'image' }
-      },
       icons: {
         type: 'array',
         label: 'Icons',
@@ -122,16 +96,14 @@ export default {
               def: 'lucide:heart'
             }
           }
-        },
-        if: { slideType: 'icon' }
+        }
       },
       iconSize: {
         type: 'select',
         label: 'Icon size',
         help: 'Applies to every icon in the carousel.',
         choices: iconSizeChoices({ includeDefault: false }),
-        def: 'size-8',
-        if: { slideType: 'icon' }
+        def: 'size-8'
       },
       speed: {
         type: 'select',
@@ -156,16 +128,28 @@ export default {
         type: 'boolean',
         label: 'Pause on hover',
         def: true
+      },
+      gap: {
+        type: 'select',
+        label: 'Gap',
+        choices: [
+          { label: 'None', value: '0' },
+          { label: 'Small', value: '8' },
+          { label: 'Medium', value: '16' },
+          { label: 'Large', value: '24' },
+          { label: 'XLarge', value: '32' }
+        ],
+        def: '16'
       }
     },
     group: {
       slides: {
         label: 'Slides',
-        fields: ['slideType', 'images', 'icons', 'iconSize']
+        fields: ['icons', 'iconSize']
       },
       behaviour: {
         label: 'Behaviour',
-        fields: ['speed', 'direction', 'pauseOnHover']
+        fields: ['speed', 'direction', 'pauseOnHover', 'gap']
       }
     }
   },

@@ -3,20 +3,10 @@ import {
   stylesAttributes,
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
-import Figure from "../components/Figure.astro";
 import Icon from "../components/Icon.astro";
 import MerryGoRound from "../components/MerryGoRound.astro";
 import { getIconName } from "../utils/icons";
-import {
-  getFirstImage,
-  getImageView,
-  type AposImageField,
-} from "../utils/image";
 import { getIconLabel } from "@src/utils/icons.ts";
-
-interface ImageSlide {
-  _image?: AposImageField;
-}
 
 interface IconSlide {
   icon?: string;
@@ -25,13 +15,12 @@ interface IconSlide {
 interface Props {
   widget: {
     _edit?: boolean;
-    slideType?: "image" | "icon";
-    images?: ImageSlide[];
     icons?: IconSlide[];
     iconSize?: string;
     speed?: string;
     direction?: string;
     pauseOnHover?: boolean;
+    gap?: string;
   };
 }
 
@@ -41,17 +30,16 @@ const speeds: Record<string, number> = { slow: 1, medium: 2, fast: 4 };
 const speed = speeds[widget.speed ?? "medium"] ?? 2;
 const attrs = stylesAttributes(widget);
 
-const slideType = widget.slideType === "icon" ? "icon" : "image";
 const iconSize = widget.iconSize || "size-8";
-const images = Array.isArray(widget.images) ? widget.images : [];
+const labelSizes: Record<string, string> = {
+  "size-4": "text-[0.5rem]",
+  "size-5": "text-[0.625rem]",
+  "size-6": "text-xs",
+  "size-8": "text-sm",
+  "size-10": "text-base",
+};
+const labelSize = labelSizes[iconSize] ?? "text-sm";
 const icons = Array.isArray(widget.icons) ? widget.icons : [];
-
-function imageData(slide: ImageSlide) {
-  const image = getFirstImage(slide._image);
-  if (!image) return undefined;
-
-  return getImageView(image);
-}
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
@@ -60,42 +48,22 @@ function imageData(slide: ImageSlide) {
   speed={speed}
   direction={widget.direction === "backward" ? "backward" : "forward"}
   pauseOnHover={widget.pauseOnHover !== false}
+  gap={Number(widget.gap ?? 16)}
   edit={isEdit}
 >
-  {slideType === "icon"
-    ? icons.map((slide) => (
-        <div>
-          <div class="flex shrink-0 flex-col items-center justify-center pt-1 transition-[scale] duration-300 hover:scale-110">
-            <Icon
-              name={getIconName(slide.icon)}
-              class={iconSize}
-              aria-hidden="true"
-              focusable="false"
-            />
-            <span class="text-sm text-base-content/50">
-              {getIconLabel(slide.icon)}
-            </span>
-          </div>
-        </div>
-      ))
-    : images.map((slide, index) => {
-        const image = imageData(slide);
-
-        return (
-          <div class="shrink-0">
-            {image && (
-              <div class="relative overflow-hidden rounded-box bg-base-200">
-                <div class="absolute inset-0 skeleton" aria-hidden="true" />
-                <Figure
-                  image={image}
-                  class="relative z-10"
-                  sizes={image.srcset ? "auto" : undefined}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchpriority={index === 0 ? "high" : "auto"}
-                />
-              </div>
-            )}
-          </div>
-        );
-      })}
+  {icons.map((slide) => (
+    <div>
+      <div class="flex shrink-0 flex-col items-center justify-center pt-1 transition-[scale] duration-300 hover:scale-110">
+        <Icon
+          name={getIconName(slide.icon)}
+          class={iconSize}
+          aria-hidden="true"
+          focusable="false"
+        />
+        <span class={`${labelSize} text-base-content/50`}>
+          {getIconLabel(slide.icon)}
+        </span>
+      </div>
+    </div>
+  ))}
 </MerryGoRound>

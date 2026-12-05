@@ -3,6 +3,7 @@ interface Props {
   speed?: number;
   direction?: "forward" | "backward";
   pauseOnHover?: boolean;
+  gap?: number;
   edit?: boolean;
   label?: string;
 }
@@ -10,9 +11,12 @@ interface Props {
 const {
   speed = 2,
   direction = "forward",
+  gap = 16,
   edit = false,
   label = "Merry-go-round",
 } = Astro.props;
+
+const halfGap = gap / 2;
 ---
 
 <div
@@ -25,16 +29,18 @@ const {
   aria-label={label}
 >
   <div class="overflow-hidden" data-embla-viewport>
-    <div class="flex [&>*]:px-2">
+    <div
+      class="flex *:px-(--merry-half-gap)"
+      style={`--merry-half-gap: ${halfGap}px`}
+    >
       <slot />
     </div>
   </div>
 </div>
 
 <script>
-  import EmblaCarousel from "embla-carousel";
   import AutoScroll from "embla-carousel-auto-scroll";
-  import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
+  import { createCarousel } from "@src/composables/use-carousel";
 
   document
     .querySelectorAll<HTMLElement>("[data-merry-go-round]")
@@ -42,14 +48,16 @@ const {
       const viewport = root.querySelector<HTMLElement>("[data-embla-viewport]");
       if (!viewport) return;
 
-      EmblaCarousel(viewport, { loop: true, dragFree: true }, [
-        AutoScroll({
-          speed: Number(root.dataset.speed ?? 2) * 0.5,
-          direction:
-            root.dataset.direction === "backward" ? "backward" : "forward",
-          stopOnInteraction: true,
-        }),
-        WheelGesturesPlugin({ forceWheelAxis: "x" }),
-      ]);
+      createCarousel(viewport, {
+        options: { loop: true, dragFree: true },
+        plugins: [
+          AutoScroll({
+            speed: Number(root.dataset.speed ?? 2) * 0.5,
+            direction:
+              root.dataset.direction === "backward" ? "backward" : "forward",
+            stopOnInteraction: true,
+          }),
+        ],
+      });
     });
 </script>

@@ -3,6 +3,7 @@ import { link } from '../../lib/fields/link.ts';
 import {
   animationStyles,
   colourStyle,
+  flexItemStyles,
   fontStyle,
   fontWeightStyle,
   hoverStyles,
@@ -81,6 +82,7 @@ export default {
   styles: {
     add: {
       typography: typographyStyles,
+      flexItem: flexItemStyles,
       margin: marginStyles,
       layer: layerStyles,
       animation: animationStyles,

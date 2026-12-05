@@ -1,0 +1,96 @@
+---
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
+
+const { widget = {} } = Astro.props;
+const attrs = stylesAttributes(widget, {
+  class:
+    "w-full overflow-x-clip overflow-y-visible mask-x-from-80% mask-size-[100%_calc(100%_+_64px)] mask-position-[0_-32px] mask-no-repeat mask-no-clip",
+});
+
+const align = ["start", "center", "end"].includes(widget.align)
+  ? widget.align
+  : "start";
+const containScroll =
+  widget.containScroll === "false"
+    ? false
+    : widget.containScroll === "keepSnaps"
+      ? "keepSnaps"
+      : "trimSnaps";
+const options = JSON.stringify({ align, containScroll });
+---
+
+<Fragment set:html={stylesElements(widget)} is:inline />
+<div
+  {...attrs}
+  data-carousel
+  data-carousel-options={options}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Carousel"
+>
+  <div class="flex gap-4 *:shrink-0 *:transition-transform *:duration-300 sm:gap-6 md:gap-8">
+    <AposArea area={widget.cards} />
+  </div>
+</div>
+
+<script>
+  import { createCarousel } from "@src/composables/use-carousel";
+  import type { EmblaCarouselType } from "embla-carousel";
+
+  const setActive = (embla: EmblaCarouselType) => {
+    const progress = embla.scrollProgress();
+    const active = embla
+      .scrollSnapList()
+      .reduce(
+        (best, snap, index, snaps) =>
+          Math.abs(snap - progress) < Math.abs(snaps[best] - progress)
+            ? index
+            : best,
+        0,
+      );
+
+    embla
+      .slideNodes()
+      .forEach((slide, index) =>
+        slide.classList.toggle("scale-105", index === active),
+      );
+  };
+
+  document
+    .querySelectorAll<HTMLElement>("[data-carousel]:not([data-carousel-ready])")
+    .forEach((viewport) => {
+      viewport.dataset.carouselReady = "";
+
+      const options = viewport.dataset.carouselOptions
+        ? JSON.parse(viewport.dataset.carouselOptions)
+        : {};
+
+      const embla = createCarousel(viewport, {
+        options: {
+          align: "start",
+          containScroll: "trimSnaps",
+          ...options,
+          slides: ":scope > *:not(style)",
+        },
+      });
+
+      embla.on("scroll", () => setActive(embla));
+      setActive(embla);
+    });
+</script>
+
+<style is:global>
+  div[data-field-id="widget.carousel.cards"] .apos-areas-widgets-list {
+    display: flex;
+    gap: 1rem;
+
+    & > .apos-area-widget-wrapper {
+      flex: none;
+      max-width: fit-content !important;
+    }
+  }
+</style>

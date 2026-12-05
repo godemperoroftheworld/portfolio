@@ -82,3 +82,18 @@ const linkRel =
   )}
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
+
+<script>
+  document
+    .querySelectorAll<HTMLImageElement>("figure.skeleton img")
+    .forEach((img) => {
+      const clearSkeleton = () =>
+        img.closest("figure")?.classList.remove("skeleton");
+
+      if (img.complete && img.naturalWidth > 0) {
+        clearSkeleton();
+      } else {
+        img.addEventListener("load", clearSkeleton, { once: true });
+      }
+    });
+</script>

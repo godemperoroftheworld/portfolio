@@ -15,7 +15,7 @@ export function useTimelineCarousel({
   events,
   onSelect,
 }: UseTimelineCarouselOptions) {
-  const { scrollTo: scrollToIndex } = useCarousel(viewportEl, {
+  const embla = useCarousel(viewportEl, {
     options: {
       axis: "y",
       align: "center",
@@ -30,12 +30,12 @@ export function useTimelineCarousel({
   });
 
   function scrollTo(event: LinkedEvent | null | undefined) {
-    if (!event) return;
+    if (!event || !embla.value) return;
 
     const index = events.value.findIndex(
       (item) => item.item.id === event.item.id,
     );
-    if (index >= 0) scrollToIndex(index);
+    if (index >= 0) embla.value.scrollTo(index);
   }
 
   return { scrollTo };

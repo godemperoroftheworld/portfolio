@@ -19,13 +19,12 @@ export const content = {
   ...media,
   'image-gallery': {},
   'merry-go-round': {},
-  'map-timeline': {}
+  'map-timeline': {},
+  carousel: {}
 };
 
 export const column = {
-  ...media,
-  'image-gallery': {},
-  'merry-go-round': {},
+  ...content,
   flex: {}
 };
 

@@ -266,6 +266,7 @@
 [&_>_.card]:md:w-2xl
 [&_>_.card]:md:w-lg
 [&_>_.card]:md:w-md
+[&_>_.card]:md:w-sm
 [&_>_.card]:md:w-xl
 [&_>_.card]:mt-1!
 [&_>_.card]:mt-2!
@@ -297,6 +298,7 @@
 [&_>_.card]:sm:w-md
 [&_>_.card]:sm:w-sm
 [&_>_.card]:sm:w-xl
+[&_>_.card]:sm:w-xs
 [&_>_.card]:text-base
 [&_>_.card]:text-lg
 [&_>_.card]:text-sm
@@ -634,6 +636,7 @@ md:prose-xl
 md:w-2xl
 md:w-lg
 md:w-md
+md:w-sm
 md:w-xl
 min-h-24
 min-h-32

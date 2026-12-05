@@ -13,6 +13,7 @@ import ContainerWidget from "./ContainerWidget.astro";
 import FlexWidget from "./FlexWidget.astro";
 import ImageGalleryWidget from "./ImageGalleryWidget.astro";
 import MerryGoRoundWidget from "./MerryGoRoundWidget.astro";
+import CarouselWidget from "./CarouselWidget.astro";
 import MapTimelineWidget from "./MapTimelineWidget.astro";
 import TextWidget from "./TextWidget.astro";
 import LabeledTextWidget from "./LabeledTextWidget.astro";
@@ -38,6 +39,7 @@ const widgetComponents = {
   flex: FlexWidget,
   "image-gallery": ImageGalleryWidget,
   "merry-go-round": MerryGoRoundWidget,
+  carousel: CarouselWidget,
   "map-timeline": MapTimelineWidget,
   text: TextWidget,
   "labeled-text": LabeledTextWidget,
