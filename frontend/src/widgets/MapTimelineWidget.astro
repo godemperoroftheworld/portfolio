@@ -1,5 +1,9 @@
 ---
 import "maplibre-gl/dist/maplibre-gl.css";
+import {
+  stylesAttributes,
+  stylesElements,
+} from "@apostrophecms/apostrophe-astro/helpers/universal";
 import MapTimeline from "../components/timeline/MapTimeline.vue";
 import { getIconSvg } from "../utils/icons";
 import { getLocation } from "../utils/location";
@@ -22,6 +26,8 @@ interface Props {
 
 const { widget = {} } = Astro.props;
 
+const attrs = stylesAttributes(widget);
+
 const events = (widget.events ?? []).map((event) => ({
   id: event._id,
   title: event.title,
@@ -40,4 +46,5 @@ const events = (widget.events ?? []).map((event) => ({
 }));
 ---
 
-<MapTimeline client:visible events={events} />
+<Fragment set:html={stylesElements(widget)} is:inline />
+<MapTimeline {...attrs} client:visible events={events} />

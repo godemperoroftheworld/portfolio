@@ -48,6 +48,17 @@ export default {
           { label: 'Allow extra scroll', value: 'false' }
         ],
         def: 'trimSnaps'
+      },
+      startAt: {
+        type: 'select',
+        label: 'Start at',
+        help: 'Which card is centred when the carousel first loads.',
+        choices: [
+          { label: 'First', value: 'first' },
+          { label: 'Middle', value: 'middle' },
+          { label: 'Last', value: 'last' }
+        ],
+        def: 'first'
       }
     },
     group: {
@@ -57,7 +68,7 @@ export default {
       },
       behaviour: {
         label: 'Behaviour',
-        fields: ['align', 'containScroll']
+        fields: ['align', 'containScroll', 'startAt']
       }
     }
   },

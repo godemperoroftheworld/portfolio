@@ -258,16 +258,15 @@
 [&_>_.card]:lg:mx-3!
 [&_>_.card]:lg:mx-4!
 [&_>_.card]:lg:mx-8!
+[&_>_.card]:lg:w-2xl
+[&_>_.card]:lg:w-lg
+[&_>_.card]:lg:w-md
+[&_>_.card]:lg:w-xl
 [&_>_.card]:mb-1!
 [&_>_.card]:mb-2!
 [&_>_.card]:mb-4!
 [&_>_.card]:mb-6!
 [&_>_.card]:mb-8!
-[&_>_.card]:md:w-2xl
-[&_>_.card]:md:w-lg
-[&_>_.card]:md:w-md
-[&_>_.card]:md:w-sm
-[&_>_.card]:md:w-xl
 [&_>_.card]:mt-1!
 [&_>_.card]:mt-2!
 [&_>_.card]:mt-4!
@@ -305,6 +304,7 @@
 [&_>_.card]:transition
 [&_>_.card]:w-fit
 [&_>_.card]:w-full
+[&_>_.card]:xl:w-sm
 [--cutout-border-colour:var(--color-accent)]
 [--cutout-border-colour:var(--color-accent-content)]
 [--cutout-border-colour:var(--color-base-100)]
@@ -611,6 +611,7 @@ lg:stack-y-4
 lg:stack-y-8
 lg:text-5xl
 lg:text-6xl
+lg:w-2xl
 lg:w-lg
 lg:w-md
 lg:w-sm
@@ -633,11 +634,6 @@ md:prose
 md:prose-2xl
 md:prose-lg
 md:prose-xl
-md:w-2xl
-md:w-lg
-md:w-md
-md:w-sm
-md:w-xl
 min-h-24
 min-h-32
 min-h-48
@@ -833,6 +829,7 @@ to-warning
 transition
 w-fit
 w-full
+xl:w-sm
 z-1
 z-10
 z-2

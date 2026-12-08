@@ -99,11 +99,11 @@ const cardStyles: AposStyleField = {
         def: 'w-fit',
         choices: [
           { label: 'Min', value: 'w-fit' },
-          { label: 'XSmall', value: 'sm:w-xs md:w-sm' },
-          { label: 'Small', value: 'sm:w-sm md:w-md' },
-          { label: 'Medium', value: 'sm:w-md md:w-lg' },
-          { label: 'Large', value: 'sm:w-lg md:w-xl' },
-          { label: 'XLarge', value: 'sm:w-xl md:w-2xl' },
+          { label: 'XSmall', value: 'sm:w-xs xl:w-sm' },
+          { label: 'Small', value: 'sm:w-sm lg:w-md' },
+          { label: 'Medium', value: 'sm:w-md lg:w-lg' },
+          { label: 'Large', value: 'sm:w-lg lg:w-xl' },
+          { label: 'XLarge', value: 'sm:w-xl lg:w-2xl' },
           { label: 'Max', value: 'w-full' }
         ]
       },
@@ -268,6 +268,12 @@ export default {
           { label: 'Ribbon', value: 'ribbon' },
           { label: 'Plain', value: 'plain' }
         ]
+      },
+      fullWidthMobile: {
+        type: 'boolean',
+        label: 'Full width on mobile',
+        help: 'Stretch the card to the full width below 40rem (640px).',
+        def: true
       }
     },
     group: {
@@ -277,7 +283,14 @@ export default {
       },
       variant: {
         label: 'Variant',
-        fields: ['titleType', 'cutout', 'cutoutType', 'cutoutSize', 'hover3d']
+        fields: [
+          'titleType',
+          'cutout',
+          'cutoutType',
+          'cutoutSize',
+          'hover3d',
+          'fullWidthMobile'
+        ]
       },
       link: {
         label: 'Link',

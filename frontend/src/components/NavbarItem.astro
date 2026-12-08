@@ -29,7 +29,7 @@ const isCurrent = (item: NavLink, recur = true): boolean => {
 };
 
 const linkClasses = (item: NavLink) => [
-  "btn btn-ghost text-lg",
+  "btn btn-ghost text-lg bg-base-100 border-0",
   "[.nav-active_&]:text-primary",
   "[.nav-active_&]:font-bold",
   isCurrent(item, false) && "font-bold!",
@@ -100,7 +100,7 @@ const submenuId = `nav-submenu-${crypto.randomUUID()}`;
     </ul>
   </li>
 ) : (
-  <li>
+  <li class="cutout not-hover:p-(--border) hover:cutout-border hover:cutout-border-primary">
     <a {...linkAttrs(link)}>{link.label}</a>
   </li>
 )}

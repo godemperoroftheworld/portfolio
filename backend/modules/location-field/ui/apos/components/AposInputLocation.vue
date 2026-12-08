@@ -63,6 +63,16 @@ let map: L.Map | null = null;
 let marker: L.Marker | null = null;
 let resizeObserver: ResizeObserver | null = null;
 
+const markerIcon = L.divIcon({
+  className: '',
+  html: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 24 36" aria-hidden="true">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 24 12 24s12-15 12-24c0-6.63-5.37-12-12-12z" fill="var(--a-primary, #2563eb)"/>
+    <circle cx="12" cy="12" r="5" fill="white"/>
+  </svg>`,
+  iconSize: [28, 36],
+  iconAnchor: [14, 36]
+});
+
 const current = computed<Location | null>({
   get: () => (model.value.data ? JSON.parse(model.value.data) : null),
   set: (value) => {
@@ -75,6 +85,7 @@ function setMarker(value: Location, center = false) {
 
   if (!marker) {
     marker = L.marker([value.lat, value.lng], {
+      icon: markerIcon,
       draggable: !readOnly.value
     }).addTo(map);
     marker.on('dragend', () => {

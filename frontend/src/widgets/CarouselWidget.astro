@@ -20,7 +20,15 @@ const containScroll =
     : widget.containScroll === "keepSnaps"
       ? "keepSnaps"
       : "trimSnaps";
-const options = JSON.stringify({ align, containScroll });
+const startAt = widget.startAt ?? "first";
+const cardCount = widget.cards?.items?.length ?? 0;
+const startIndex =
+  startAt === "middle"
+    ? Math.floor(cardCount / 2)
+    : startAt === "last"
+      ? Math.max(cardCount - 1, 0)
+      : 0;
+const options = JSON.stringify({ align, containScroll, startIndex });
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />

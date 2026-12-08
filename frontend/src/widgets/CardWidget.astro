@@ -29,6 +29,7 @@ interface Props {
     cutoutSize?: string;
     cutoutType?: string;
     titleType?: "ribbon" | "plain";
+    fullWidthMobile?: boolean;
   };
 }
 
@@ -48,6 +49,7 @@ const hasActions = Boolean(widget.actions?.items?.length);
 
 const hover3d = Boolean(widget.hover3d);
 const cutout = Boolean(widget.cutout);
+const fullWidthMobile = widget.fullWidthMobile !== false;
 const linked = hasLink(widget);
 const newTab = linked && opensInNewTab(widget.linkTarget);
 
@@ -67,35 +69,39 @@ const Wrapper = linked ? "a" : "div";
   {...linkAttrs}
   {...attrs}
   class:list={[
-    "max-sm:w-full max-w-full relative",
-    hover3d && "hover-3d grid grid-cols-[repeat(3,minmax(0,1fr))]",
+    "relative max-w-full",
+    fullWidthMobile && "max-sm:w-full",
+    hover3d && "hover-3d grid grid-cols-3",
     widget.title && widget.titleType === "ribbon" && "mt-3",
     classes,
   ]}
 >
   {widget.title && widget.titleType === "ribbon" && (
-    <h2 class="card-title cutout cutout-ribbon absolute text-nowrap -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content">
+    <h2 class="absolute top-0 left-1/2 z-2 card-title -translate-1/2 cutout bg-primary px-4! text-nowrap text-primary-content cutout-ribbon">
       {widget.title}
     </h2>
   )}
   <div
     class:list={[
       "size-full",
-      cutout && "cutout group/cutout",
+      cutout && "group/cutout cutout",
       cutout && widget.cutoutSize,
       cutout && widget.cutoutType,
     ]}
   >
     <div class="card size-full max-w-full">
       {widget.title && widget.titleType === "plain" && (
-        <h2 class="card-title font-normal mx-auto text-center mt-2">
+        <h2 class="mx-auto mt-2 card-title text-center font-normal">
           {widget.title}
         </h2>
       )}
       {imageData && (
         <Figure
           image={imageData}
-          class="w-full [&_img]:w-full"
+          class:list={[
+            "w-full [&_img]:w-full",
+            hasContent && "aspect-video object-cover",
+          ]}
           sizes={imageData.srcset ? "auto" : undefined}
         />
       )}

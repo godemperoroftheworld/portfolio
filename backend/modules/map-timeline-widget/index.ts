@@ -1,4 +1,9 @@
 import type { ModuleDefinition } from 'apostrophe';
+import {
+  animationStyles,
+  marginStyles,
+  paddingStyles
+} from '../../lib/styles/index.ts';
 
 export default {
   extend: '@apostrophecms/widget-type',
@@ -55,6 +60,13 @@ export default {
         label: 'Events',
         fields: ['events']
       }
+    }
+  },
+  styles: {
+    add: {
+      margin: marginStyles,
+      padding: paddingStyles,
+      animation: animationStyles
     }
   }
 } satisfies ModuleDefinition;
