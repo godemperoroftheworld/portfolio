@@ -1,0 +1,32 @@
+.animate-typewriter {
+  --typewriter-steps: 40;
+  --typewriter-width: 40ch;
+  --typewriter-duration: 3s;
+  overflow: hidden;
+  border-right: var(--border) solid currentColor;
+  white-space: nowrap;
+  animation-name: typing, blink-caret;
+  animation-duration: var(--typewriter-duration), 0.75s;
+  animation-timing-function: steps(var(--typewriter-steps), end), step-end;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: backwards;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--typewriter-width);
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: currentColor;
+  }
+}

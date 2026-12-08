@@ -153,6 +153,7 @@ export default {
       },
       monoFont: {
         ...googleFontField,
+        monospace: true,
         label: 'Monospace font (optional)',
         help: 'Used by the "font-mono" utility. Leave blank to use the system monospace stack.'
       },

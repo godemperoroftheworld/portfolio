@@ -14,6 +14,7 @@ export const socialNetworks: readonly SocialNetwork[] = [
   { value: 'pinterest', label: 'Pinterest', icon: 'simple-icons:pinterest' },
   { value: 'spotify', label: 'Spotify', icon: 'simple-icons:spotify' },
   { value: 'linkedin', label: 'LinkedIn', icon: 'lucide:linkedin' },
+  { value: 'github', label: 'GitHub', icon: 'simple-icons:github' },
   { value: 'letterboxd', label: 'Letterboxd', icon: 'simple-icons:letterboxd' },
   { value: 'phone', label: 'Phone', icon: 'lucide:phone' },
   { value: 'cv', label: 'CV', icon: 'lucide:file-text' },

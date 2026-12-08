@@ -161,15 +161,6 @@
 [&_>_.card]:animate-contract-horizontally
 [&_>_.card]:animate-contract-vertically
 [&_>_.card]:animate-dancing
-[&_>_.card]:animate-delay-0
-[&_>_.card]:animate-delay-1000
-[&_>_.card]:animate-delay-1250
-[&_>_.card]:animate-delay-1500
-[&_>_.card]:animate-delay-1750
-[&_>_.card]:animate-delay-2000
-[&_>_.card]:animate-delay-250
-[&_>_.card]:animate-delay-500
-[&_>_.card]:animate-delay-750
 [&_>_.card]:animate-expand-horizontally
 [&_>_.card]:animate-expand-vertically
 [&_>_.card]:animate-fade-in
@@ -222,6 +213,7 @@
 [&_>_.card]:animate-swing-drop-in
 [&_>_.card]:animate-tada
 [&_>_.card]:animate-tilt
+[&_>_.card]:animate-typewriter
 [&_>_.card]:animate-vertical-bounce
 [&_>_.card]:animate-wobble
 [&_>_.card]:animate-zoom-in
@@ -332,15 +324,6 @@ animate-bouncing
 animate-contract-horizontally
 animate-contract-vertically
 animate-dancing
-animate-delay-0
-animate-delay-1000
-animate-delay-1250
-animate-delay-1500
-animate-delay-1750
-animate-delay-2000
-animate-delay-250
-animate-delay-500
-animate-delay-750
 animate-expand-horizontally
 animate-expand-vertically
 animate-fade-in
@@ -393,6 +376,7 @@ animate-swing
 animate-swing-drop-in
 animate-tada
 animate-tilt
+animate-typewriter
 animate-vertical-bounce
 animate-wobble
 animate-zoom-in

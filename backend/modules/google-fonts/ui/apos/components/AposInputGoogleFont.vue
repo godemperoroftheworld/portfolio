@@ -147,6 +147,7 @@ interface Props {
     disabled?: boolean;
     required?: boolean;
     placeholder?: string;
+    monospace?: boolean;
   } & Record<string, unknown>;
   serverError?: string | Record<string, unknown>;
   modifiers?: string[];
@@ -184,10 +185,13 @@ const selected = computed({
 const effectiveError = computed(() => localError.value || props.serverError);
 
 const filtered = computed(() => {
+  const available = props.field.monospace
+    ? fonts.value.filter((font) => font.category === 'monospace')
+    : fonts.value;
   const term = search.value.trim().toLowerCase();
   const matches = term
-    ? fonts.value.filter((font) => font.family.toLowerCase().includes(term))
-    : fonts.value;
+    ? available.filter((font) => font.family.toLowerCase().includes(term))
+    : available;
   return matches.slice(0, MAX_RESULTS);
 });
 

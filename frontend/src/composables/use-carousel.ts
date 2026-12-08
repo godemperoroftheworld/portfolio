@@ -17,26 +17,21 @@ export function createCarousel(
   viewport: HTMLElement,
   { options = {}, onSelect, plugins = [] }: UseCarouselOptions = {},
 ) {
-  const handleWheel = (event: WheelEvent) => {
-    // Prevents scroll propagation
-    event.stopPropagation();
-    event.preventDefault();
-  };
   const stopDragStart = (event: Event) => event.stopPropagation();
 
-  viewport.addEventListener("wheel", handleWheel, { passive: false });
   viewport.addEventListener("touchstart", stopDragStart, { passive: true });
   viewport.addEventListener("mousedown", stopDragStart);
 
   const embla = EmblaCarousel(viewport, options, [
     WheelGesturesPlugin({
       forceWheelAxis: options.axis === "y" ? "y" : "x",
+      active: options.active,
+      breakpoints: options.breakpoints,
     }),
     ...plugins,
   ]);
 
   embla.on("destroy", () => {
-    viewport.removeEventListener("wheel", handleWheel);
     viewport.removeEventListener("touchstart", stopDragStart);
     viewport.removeEventListener("mousedown", stopDragStart);
   });

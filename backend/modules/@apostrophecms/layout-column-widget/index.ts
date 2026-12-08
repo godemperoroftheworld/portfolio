@@ -5,6 +5,7 @@ import type {
 } from 'apostrophe';
 import { column } from '../../../lib/area.ts';
 import {
+  animationStyles,
   groupStyles,
   paddingStyles,
   spacingYStyle
@@ -58,7 +59,8 @@ export default {
           'From 40rem (640px) to under 64rem (1024px).'
         ),
         desktopOrder: orderStyle('Desktop', 'lg:', 'From 64rem (1024px) up.')
-      })
+      }),
+      animation: animationStyles
     }
   }
 } satisfies ModuleDefinition;

@@ -1,7 +1,7 @@
 <template>
   <div class="size-full flex flex-wrap gap-6 sm:gap-8 lg:gap-12">
     <div
-      class="flex-2 relative max-w-3xl min-w-xs sm:min-w-sm mt-3 hover:-translate-y-1 transition-transform duration-300"
+      class="flex-2 relative max-w-3xl min-w-xs sm:min-w-sm mt-3 hover:-translate-y-1 transition-transform duration-300 enable-trig animate-zoom-in animate-delay-150"
     >
       <h2
         class="card-title cutout cutout-ribbon absolute text-nowrap -translate-1/2 left-1/2 top-0 bg-primary z-2 px-4! text-primary-content"
@@ -67,7 +67,7 @@
     </div>
     <div
       ref="carouselEl"
-      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto max-md:overflow-clip max-md:[overflow-clip-margin:16px] max-md:mask-b-from-80% max-md:mask-size-[calc(100%_+_32px)_calc(100%_+_32px)] max-md:mask-position-[-16px_-16px] max-md:mask-no-repeat max-md:mask-no-clip justify-center"
+      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto max-md:overflow-clip max-md:[overflow-clip-margin:16px] max-md:mask-b-from-80% max-md:mask-size-[calc(100%_+_32px)_calc(100%_+_32px)] max-md:mask-position-[-16px_-16px] max-md:mask-no-repeat max-md:mask-no-clip justify-center enable-trig animate-fade-in-right animate-delay-250"
       role="region"
       aria-roledescription="carousel"
       aria-label="Timeline events"

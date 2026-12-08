@@ -174,7 +174,8 @@ const animationChoices: AposFieldChoice[] = [
     value: 'animate-flip-vertical'
   },
   { label: 'Flip x', value: 'animate-flip-x' },
-  { label: 'Flip y', value: 'animate-flip-y' }
+  { label: 'Flip y', value: 'animate-flip-y' },
+  { label: 'Typewriter', value: 'animate-typewriter' }
 ];
 
 const animationStyles: AposStyleField = {
@@ -202,21 +203,15 @@ const animationStyles: AposStyleField = {
         if: { animation: { $exists: true, $ne: '' } }
       },
       delay: {
-        type: 'select',
+        type: 'range',
         label: 'Delay',
-        def: 'animate-delay-250',
-        class: true,
-        choices: [
-          { label: '0 ms', value: 'animate-delay-0' },
-          { label: '250 ms', value: 'animate-delay-250' },
-          { label: '500 ms', value: 'animate-delay-500' },
-          { label: '750 ms', value: 'animate-delay-750' },
-          { label: '1000 ms', value: 'animate-delay-1000' },
-          { label: '1250 ms', value: 'animate-delay-1250' },
-          { label: '1500 ms', value: 'animate-delay-1500' },
-          { label: '1750 ms', value: 'animate-delay-1750' },
-          { label: '2000 ms', value: 'animate-delay-2000' }
-        ],
+        help: 'Added before the animation starts.',
+        min: 0,
+        max: 5000,
+        step: 50,
+        def: 250,
+        property: 'animation-delay',
+        unit: 'ms',
         if: { animation: { $exists: true, $ne: '' } }
       }
     }

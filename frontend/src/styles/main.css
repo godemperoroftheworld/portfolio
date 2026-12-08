@@ -4,6 +4,7 @@
 @import "./prose.css";
 @import "./trig.css";
 @import "./utils.css";
+@import "./type.css";
 
 /* Classes from the BE module. Generated via yarn safelist */
 @source "./safelist.generated.txt";
