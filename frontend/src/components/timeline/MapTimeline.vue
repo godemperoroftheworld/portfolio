@@ -15,20 +15,27 @@
         >
           <div
             v-if="activeEvent?.item"
-            class="absolute z-2 w-full bg-base-200 p-4 sm:p-6 max-sm:pt-8 border-t border-t-primary bottom-0 flex items-end justify-between gap-2 animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
+            class="absolute z-2 w-full bg-base-200 p-4 md:p-6 max-md:pt-8 border-t border-t-primary bottom-0 flex items-end justify-between gap-2 animate-slide-in-bottom animate-slide-distance-[100%] animate-duration-300"
           >
             <button
               class="md:hidden btn btn-ghost btn-sm pt-2 absolute transition-transform top-0 left-1/2 -translate-x-1/2"
               @click="isExpanded = !isExpanded"
             >
-              <span
-                class="transition-transform duration-300 text-primary text-base"
-                :class="{
-                  'rotate-180': !isExpanded,
-                }"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-8 text-primary transition-transform duration-300"
+                :class="{ 'rotate-180': !isExpanded }"
+                aria-hidden="true"
+                focusable="false"
               >
-                V
-              </span>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
             <div
               class="cutout cutout-border cutout-sm has-[:disabled]:cutout-border-primary/70"
