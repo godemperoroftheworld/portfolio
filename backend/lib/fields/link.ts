@@ -20,10 +20,10 @@ export const link = {
       linkType: 'page'
     }
   },
-  linkFile: {
-    type: 'attachment',
+  _linkFile: {
+    type: 'relationship',
+    withType: '@apostrophecms/file',
     label: 'File',
-    group: 'office',
     max: 1,
     if: {
       linkType: 'file'

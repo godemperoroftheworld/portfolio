@@ -4,7 +4,7 @@ type WrappedUrl = { _url?: string };
 
 function getPath(link: AposLink, type: "file" | "page"): string | undefined {
   const file: Array<WrappedUrl> | WrappedUrl | undefined =
-    type === "file" ? link.linkFile : link._linkPage;
+    type === "file" ? link._linkFile : link._linkPage;
   return Array.isArray(file) ? file[0]?._url : file?._url;
 }
 

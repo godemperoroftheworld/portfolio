@@ -19,7 +19,7 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     label?: string;
     linkType?: string;
     _linkPage?: Array<{ _url?: string }> | { _url?: string };
-    linkFile?: Array<{ _url?: string }> | { _url?: string };
+    _linkFile?: Array<{ _url?: string }> | { _url?: string };
     linkUrl?: string;
     linkTarget?: string[];
     [key: string]: unknown;
