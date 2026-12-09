@@ -23,7 +23,7 @@ const stripTrailingSlash = (url: string) =>
 ---
 
 <select
-  class:list={["lang-picker select w-fit", className]}
+  class:list={["lang-picker select w-fit cursor-pointer", className]}
   aria-label="Language"
 >
   <option value={i18n.locale} selected>
@@ -34,7 +34,7 @@ const stripTrailingSlash = (url: string) =>
       value={localization.locale}
       data-url={stripTrailingSlash(localization.homePageUrl)}
     >
-      {localization.label}
+      {LOCALE_MAP[localization.locale]} {localization.label}
     </option>
   ))}
 </select>
