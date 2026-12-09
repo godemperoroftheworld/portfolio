@@ -92,7 +92,7 @@ const title = siteTitle || "Astro CMS Quickstart";
       </button>
       <div
         id="mobile-menu-panel"
-        class="fixed top-(--header-height) left-0 hidden h-[calc(100svh-var(--header-height))] w-dvw origin-top scale-95 flex-col items-center gap-8 rounded-box bg-base-100 p-8 opacity-0 transition transition-discrete duration-200 group-data-open:flex group-data-open:scale-100 group-data-open:opacity-100 motion-reduce:transition-none starting:group-data-open:scale-95 starting:group-data-open:opacity-0"
+        class="fixed top-(--header-height) left-0 hidden content-height w-dvw origin-top scale-95 flex-col items-center gap-8 rounded-box bg-base-100 p-8 opacity-0 transition transition-discrete duration-200 group-data-open:flex group-data-open:scale-100 group-data-open:opacity-100 motion-reduce:transition-none starting:group-data-open:scale-95 starting:group-data-open:opacity-0"
       >
         {localizations.length > 1 && (
           <LangPicker

@@ -22,7 +22,7 @@
   }
 }
 
-@utility hero-height {
+@utility content-height {
   min-height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
 }
 
