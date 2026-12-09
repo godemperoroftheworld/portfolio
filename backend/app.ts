@@ -12,6 +12,10 @@ apostrophe({
         locales: {
           en: {
             label: 'English'
+          },
+          fr: {
+            label: 'Français',
+            prefix: '/fr'
           }
         }
       }

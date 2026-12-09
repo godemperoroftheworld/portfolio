@@ -7,11 +7,19 @@ interface Props {
   localizations?: AposLocale[];
 }
 
+const LOCALE_MAP: Record<string, string> = {
+  en: "🇨🇦",
+  fr: "🇫🇷",
+};
+
 const { class: className, i18n, localizations = [] } = Astro.props;
 
 const otherLocalizations = localizations.filter(
   (localization) => localization.locale !== i18n.locale,
 );
+
+const stripTrailingSlash = (url: string) =>
+  url.endsWith("/") && url.length > 1 ? url.slice(0, -1) : url;
 ---
 
 <select
@@ -19,10 +27,13 @@ const otherLocalizations = localizations.filter(
   aria-label="Language"
 >
   <option value={i18n.locale} selected>
-    {i18n.label}
+    {LOCALE_MAP[i18n.locale]} {i18n.label}
   </option>
   {otherLocalizations.map((localization) => (
-    <option value={localization.locale} data-url={localization.homePageUrl}>
+    <option
+      value={localization.locale}
+      data-url={stripTrailingSlash(localization.homePageUrl)}
+    >
       {localization.label}
     </option>
   ))}
