@@ -40,7 +40,7 @@ export function useTimelineMap({
 
     map.value?.flyTo({
       center: [event.item.location.lng, event.item.location.lat],
-      zoom: 8,
+      zoom: 12,
     });
   }
 
