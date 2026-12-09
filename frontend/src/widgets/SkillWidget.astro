@@ -15,7 +15,7 @@ interface Props {
     _id: string;
     ability: string;
     name: string;
-    proficient: boolean;
+    proficiency?: "none" | "proficient" | "expertise";
     showRoller: boolean;
     character?: AposCharacter;
   };
@@ -32,8 +32,12 @@ const abilities = character!.abilities!;
 const ability = abilities[widget.ability];
 const label = widget.name ?? "Skill";
 const base = abilityModifier(ability?.score ?? 10);
+const proficiency = widget.proficiency ?? "none";
+const isProficient = proficiency !== "none";
+const hasExpertise = proficiency === "expertise";
 const profBonus = proficiencyBonus(character?.level ?? 1);
-const modifier = base + (widget.proficient ? profBonus : 0);
+const modifier =
+  base + (hasExpertise ? profBonus * 2 : isProficient ? profBonus : 0);
 const showRoller = widget.showRoller !== false;
 const rollerLabel = formatModifier(modifier);
 ---
@@ -44,7 +48,11 @@ const rollerLabel = formatModifier(modifier);
     <div
       class:list={[
         "mr-4 size-4 shrink-0 rounded-full",
-        widget.proficient ? "bg-primary" : "bg-primary/25",
+        hasExpertise
+          ? "bg-primary ring-2 ring-primary ring-offset-2 ring-offset-base-100"
+          : isProficient
+            ? "bg-primary"
+            : "bg-primary/25",
       ]}
     />
     <span class="w-10 shrink-0 font-medium text-base-content/50 uppercase">

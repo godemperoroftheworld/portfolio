@@ -34,11 +34,16 @@ export default {
         help: 'For example Athletics or Deception.',
         required: true
       },
-      proficient: {
-        type: 'boolean',
-        label: 'Proficient',
-        help: "Adds the character's proficiency bonus to the skill modifier.",
-        def: false
+      proficiency: {
+        type: 'select',
+        label: 'Proficiency',
+        help: 'Proficient adds the proficiency bonus. Expertise doubles it.',
+        choices: [
+          { label: 'None', value: 'none' },
+          { label: 'Proficient', value: 'proficient' },
+          { label: 'Expertise', value: 'expertise' }
+        ],
+        def: 'none'
       },
       showRoller: {
         type: 'boolean',
@@ -49,7 +54,7 @@ export default {
     group: {
       content: {
         label: 'Content',
-        fields: ['ability', 'name', 'proficient', 'showRoller']
+        fields: ['ability', 'name', 'proficiency', 'showRoller']
       }
     }
   },
