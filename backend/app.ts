@@ -20,11 +20,6 @@ apostrophe({
         }
       }
     },
-    '@apostrophecms/image': {
-      options: {
-        localized: false
-      }
-    },
     '@apostrophecms/video-widget': {},
     '@apostrophecms/url': {},
     '@apostrophecms/styles': {},
