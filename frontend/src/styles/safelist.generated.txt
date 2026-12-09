@@ -294,8 +294,13 @@
 [&_>_.card]:text-lg
 [&_>_.card]:text-sm
 [&_>_.card]:transition
+[&_>_.card]:w-2xs
 [&_>_.card]:w-fit
 [&_>_.card]:w-full
+[&_>_.card]:w-lg:
+[&_>_.card]:w-md
+[&_>_.card]:w-sm
+[&_>_.card]:w-xs
 [&_>_.card]:xl:w-sm
 [--cutout-border-colour:var(--color-accent)]
 [--cutout-border-colour:var(--color-accent-content)]
@@ -811,8 +816,13 @@ to-success
 to-transparent
 to-warning
 transition
+w-2xs
 w-fit
 w-full
+w-lg:
+w-md
+w-sm
+w-xs
 xl:w-sm
 z-1
 z-10

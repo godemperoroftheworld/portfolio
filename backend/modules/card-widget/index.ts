@@ -99,11 +99,11 @@ const cardStyles: AposStyleField = {
         def: 'w-fit',
         choices: [
           { label: 'Min', value: 'w-fit' },
-          { label: 'XSmall', value: 'sm:w-xs xl:w-sm' },
-          { label: 'Small', value: 'sm:w-sm lg:w-md' },
-          { label: 'Medium', value: 'sm:w-md lg:w-lg' },
-          { label: 'Large', value: 'sm:w-lg lg:w-xl' },
-          { label: 'XLarge', value: 'sm:w-xl lg:w-2xl' },
+          { label: 'XSmall', value: 'w-2xs sm:w-xs xl:w-sm' },
+          { label: 'Small', value: 'w-xs sm:w-sm lg:w-md' },
+          { label: 'Medium', value: 'w-sm sm:w-md lg:w-lg' },
+          { label: 'Large', value: 'w-md sm:w-lg lg:w-xl' },
+          { label: 'XLarge', value: 'w-lg: sm:w-xl lg:w-2xl' },
           { label: 'Max', value: 'w-full' }
         ]
       },

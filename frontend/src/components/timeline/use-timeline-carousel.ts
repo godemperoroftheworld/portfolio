@@ -2,8 +2,6 @@ import type { ComputedRef, Ref } from "vue";
 import { useCarousel } from "../../composables/use-carousel";
 import type { LinkedEvent } from "./types";
 
-const DESKTOP_QUERY = "(min-width: 48rem)";
-
 interface UseTimelineCarouselOptions {
   viewportEl: Readonly<Ref<HTMLDivElement | null>>;
   events: ComputedRef<LinkedEvent[]>;
@@ -19,9 +17,9 @@ export function useTimelineCarousel({
     options: {
       axis: "y",
       align: "center",
-      breakpoints: {
-        [DESKTOP_QUERY]: { active: false },
-      },
+      skipSnaps: false,
+      dragFree: false,
+      duration: 18,
     },
     onSelect: (api) => {
       const event = events.value[api.selectedScrollSnap()];

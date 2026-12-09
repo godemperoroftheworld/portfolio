@@ -67,12 +67,12 @@
     </div>
     <div
       ref="carouselEl"
-      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto max-md:overflow-clip max-md:[overflow-clip-margin:16px] max-md:mask-b-from-80% max-md:mask-size-[calc(100%_+_32px)_calc(100%_+_32px)] max-md:mask-position-[-16px_-16px] max-md:mask-no-repeat max-md:mask-no-clip justify-center enable-trig animate-fade-in-right animate-delay-250"
+      class="flex flex-1 border-l border-l-primary pl-6 sm:pl-8 max-md:py-12 py-8 min-w-3xs max-w-xs box-content max-lg:mx-auto overflow-clip [overflow-clip-margin:16px] mask-b-from-80% mask-t-from-95% max-md:mask-size-[calc(100%+32px)_calc(100%+32px)] mask-size-[calc(100%+32px)_100%] max-md:mask-[-16px_-16px] mask-[-16px_0px] mask-no-repeat mask-no-clip justify-center enable-trig animate-fade-in-right animate-delay-250 md:mt-3"
       role="region"
       aria-roledescription="carousel"
       aria-label="Timeline events"
     >
-      <div class="w-full flex flex-col gap-4 sm:gap-6 md:gap-8 max-md:h-64">
+      <div class="w-full flex flex-col gap-4 h-64">
         <div
           v-for="event in events"
           :key="event.item.id"
@@ -105,7 +105,7 @@
                   </div>
                   <div class="flex flex-col">
                     <span
-                      class="md:group-data-active:text-primary uppercase font-heading text-lg group-hover:scale-105 duration-300"
+                      class="group-data-active:text-primary uppercase font-heading text-lg group-hover:scale-105 duration-300"
                     >
                       {{ event.item.title }}
                     </span>

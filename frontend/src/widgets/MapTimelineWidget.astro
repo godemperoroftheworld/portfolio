@@ -38,6 +38,7 @@ const events = (widget.events ?? []).map((event) => ({
       new Date(date).toLocaleDateString("en-US", {
         month: "short",
         year: "numeric",
+        timeZone: "UTC",
       }),
     )
     .join(" – "),

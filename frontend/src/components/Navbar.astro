@@ -179,16 +179,34 @@ const title = siteTitle || "Astro CMS Quickstart";
     });
   }
 
+  const setUrlHash = (hash: string) => {
+    if (!hash || window.location.hash === hash) return;
+    history.replaceState(history.state, "", hash);
+  };
+
+  const clearUrlHash = () => {
+    if (!window.location.hash) return;
+    history.replaceState(
+      history.state,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  };
+
   document.addEventListener("gumshoeActivate", (event) => {
-    (
-      event as CustomEvent<{ link?: HTMLAnchorElement }>
-    ).detail?.link?.setAttribute("aria-current", "location");
+    const link = (event as CustomEvent<{ link?: HTMLAnchorElement }>).detail
+      ?.link;
+    link?.setAttribute("aria-current", "location");
+    if (link?.hash) setUrlHash(link.hash);
   });
 
   document.addEventListener("gumshoeDeactivate", (event) => {
     (
       event as CustomEvent<{ link?: HTMLAnchorElement }>
     ).detail?.link?.removeAttribute("aria-current");
+    requestAnimationFrame(() => {
+      if (!document.querySelector(".nav-active")) clearUrlHash();
+    });
   });
 </script>
 
