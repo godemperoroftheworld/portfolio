@@ -11,7 +11,7 @@ import Fonts from "@src/components/Fonts.astro";
 import ThemeStyles from "@src/components/ThemeStyles.astro";
 import { hasLink } from "../utils/link";
 import "@src/styles/main.css";
-import DiceBox from "@src/components/DiceBox.astro";
+import DiceBox from "@src/components/dice/DiceBox.vue";
 
 interface Props {
   aposData: AposData;
@@ -69,7 +69,7 @@ const localizations = aposData.localizations ?? [];
   </header>
 
   <main slot="main" class="relative flex flex-1 bg-base-100 pb-6">
-    <DiceBox />
+    <DiceBox client:idle />
     <div
       class:list={[
         "mx-auto w-full flex-1 space-y-6",
