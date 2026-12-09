@@ -42,8 +42,9 @@ import L from 'leaflet';
 interface Location {
   lat: number;
   lng: number;
-  zoom: number;
 }
+
+const DEFAULT_ZOOM = 12;
 
 const props = defineProps<{
   field: { readOnly?: boolean; disabled?: boolean } & Record<string, unknown>;
@@ -90,14 +91,14 @@ function setMarker(value: Location, center = false) {
     }).addTo(map);
     marker.on('dragend', () => {
       const point = marker!.getLatLng();
-      current.value = { lat: point.lat, lng: point.lng, zoom: map!.getZoom() };
+      current.value = { lat: point.lat, lng: point.lng };
     });
   } else {
     marker.setLatLng([value.lat, value.lng]);
   }
 
   if (center) {
-    map.setView([value.lat, value.lng], value.zoom);
+    map.setView([value.lat, value.lng], DEFAULT_ZOOM);
   }
 }
 
@@ -114,7 +115,7 @@ onMounted(() => {
 
   map = L.map(mapEl.value, {
     center: value ? [value.lat, value.lng] : [0, 20],
-    zoom: value?.zoom ?? 2
+    zoom: value ? DEFAULT_ZOOM : 2
   });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
@@ -124,8 +125,7 @@ onMounted(() => {
     if (readOnly.value) return;
     const next = {
       lat: event.latlng.lat,
-      lng: event.latlng.lng,
-      zoom: map!.getZoom()
+      lng: event.latlng.lng
     };
     current.value = next;
     setMarker(next);

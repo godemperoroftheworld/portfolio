@@ -4,7 +4,6 @@ import type { LinkedItem } from "@src/utils/list.ts";
 export interface TimelineLocation {
   lat: number;
   lng: number;
-  zoom?: number;
 }
 
 export interface TimelineEvent {
