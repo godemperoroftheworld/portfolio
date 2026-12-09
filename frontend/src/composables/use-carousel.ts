@@ -11,11 +11,17 @@ interface UseCarouselOptions {
   options?: EmblaOptionsType;
   onSelect?: (embla: EmblaCarouselType, index: number) => void;
   plugins?: EmblaPluginType[];
+  wheelGestures?: boolean;
 }
 
 export function createCarousel(
   viewport: HTMLElement,
-  { options = {}, onSelect, plugins = [] }: UseCarouselOptions = {},
+  {
+    options = {},
+    onSelect,
+    plugins = [],
+    wheelGestures = true,
+  }: UseCarouselOptions = {},
 ) {
   const stopDragStart = (event: Event) => event.stopPropagation();
 
@@ -23,11 +29,15 @@ export function createCarousel(
   viewport.addEventListener("mousedown", stopDragStart);
 
   const embla = EmblaCarousel(viewport, options, [
-    WheelGesturesPlugin({
-      forceWheelAxis: options.axis === "y" ? "y" : "x",
-      active: options.active,
-      breakpoints: options.breakpoints,
-    }),
+    ...(wheelGestures
+      ? [
+          WheelGesturesPlugin({
+            forceWheelAxis: options.axis === "y" ? "y" : "x",
+            active: options.active,
+            breakpoints: options.breakpoints,
+          }),
+        ]
+      : []),
     ...plugins,
   ]);
 
@@ -45,14 +55,19 @@ export function createCarousel(
 
 export function useCarousel(
   viewportEl: Readonly<Ref<HTMLElement | null>>,
-  { options = {}, onSelect, plugins }: UseCarouselOptions = {},
+  { options = {}, onSelect, plugins, wheelGestures }: UseCarouselOptions = {},
 ) {
   const embla = shallowRef<EmblaCarouselType | null>(null);
 
   onMounted(() => {
     const viewport = viewportEl.value;
     if (viewport) {
-      embla.value = createCarousel(viewport, { options, onSelect, plugins });
+      embla.value = createCarousel(viewport, {
+        options,
+        onSelect,
+        plugins,
+        wheelGestures,
+      });
     }
   });
 

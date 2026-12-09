@@ -78,6 +78,7 @@
       role="region"
       aria-roledescription="carousel"
       aria-label="Timeline events"
+      @wheel="onWheel"
     >
       <div class="w-full flex flex-col gap-4 h-64">
         <div
@@ -150,7 +151,7 @@ const isExpanded = ref(false);
 
 const { flyTo } = useTimelineMap({ mapEl, events, onSelect: selectEvent });
 
-const { scrollTo } = useTimelineCarousel({
+const { scrollTo, onWheel } = useTimelineCarousel({
   viewportEl: carouselEl,
   events,
   onSelect: (event) => {
