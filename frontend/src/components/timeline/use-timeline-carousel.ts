@@ -35,6 +35,16 @@ export function useTimelineCarousel({
     const api = embla.value;
     if (!api || event.ctrlKey || event.deltaY === 0) return;
 
+    // Ignore events outside element viewport
+    if (
+      !viewportEl.value?.contains(
+        document.elementFromPoint(event.clientX, event.clientY),
+      )
+    ) {
+      wheelDelta = 0;
+      return;
+    }
+
     const goNext = event.deltaY > 0;
     // Ignore overscroll
     if (goNext && !api.canScrollNext()) return;
