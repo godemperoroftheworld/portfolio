@@ -5,6 +5,7 @@
   "private": true,
   "description": "Astro frontend for the Astro CMS Quickstart.",
   "license": "MIT",
+  "packageManager": "yarn@4.18.1",
   "engines": {
     "node": ">=22.12.0"
   },
