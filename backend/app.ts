@@ -4,7 +4,10 @@ import apostrophe, { type AposConfig } from 'apostrophe';
 apostrophe({
   root: import.meta,
   shortName: 'astro-cms-quickstart',
+  bundles: ['@apostrophecms/blog'],
   modules: {
+    '@apostrophecms/blog': {},
+    '@apostrophecms/blog-page': {},
     '@apostrophecms/vite': {},
     '@apostrophecms/i18n': {
       options: {
@@ -34,7 +37,6 @@ apostrophe({
         seoGoogleAnalytics: true
       }
     },
-    'default-page': {},
     'hero-widget': {},
     'button-widget': {},
     'container-widget': {},
