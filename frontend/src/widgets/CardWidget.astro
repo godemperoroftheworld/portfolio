@@ -84,12 +84,17 @@ const Wrapper = linked ? "a" : "div";
   <div
     class:list={[
       "size-full",
-      cutout && "group/cutout cutout",
+      cutout && "group/cutout cutout cutout-border cutout-border-primary",
       cutout && widget.cutoutSize,
       cutout && widget.cutoutType,
     ]}
   >
-    <div class="card size-full max-w-full">
+    <div
+      class:list={[
+        "card size-full max-w-full",
+        !cutout && "border border-primary",
+      ]}
+    >
       {widget.title && widget.titleType === "plain" && (
         <h2 class="mx-auto mt-2 card-title text-center font-normal">
           {widget.title}
@@ -100,13 +105,15 @@ const Wrapper = linked ? "a" : "div";
           image={imageData}
           class:list={[
             "w-full [&_img]:w-full",
-            hasContent && "aspect-video object-cover",
+            hasContent
+              ? "aspect-video object-cover"
+              : "h-full [&_img]:h-full [&_img]:object-cover",
           ]}
           sizes={imageData.srcset ? "auto" : undefined}
         />
       )}
       {(hasContent || hasActions) && (
-        <div class="card-body flex min-w-0 max-sm:text-sm">
+        <div class="card-body flex min-w-0 bg-base-200 max-sm:text-sm">
           {hasContent && (
             <div
               class:list={[
@@ -131,7 +138,7 @@ const Wrapper = linked ? "a" : "div";
 </Wrapper>
 
 <style>
-  .aspect-square {
+  .aspect-square:not(.hover-3d) {
     &::before {
       content: "";
       grid-area: 1 / 1;

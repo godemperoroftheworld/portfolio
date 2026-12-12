@@ -23,11 +23,12 @@
     "migrate": "cross-env NODE_ENV=production node app @apostrophecms/migration:migrate"
   },
   "nodemonConfig": {
-    "delay": 1000,
-    "verbose": true,
+    "delay": 300,
+    "verbose": false,
     "watch": [
       "./app.js",
-      "./modules/**/*",
+      "./modules/**/*.js",
+      "./modules/**/*.html",
       "./lib/**/*.js",
       "./views/**/*.html"
     ],
@@ -43,9 +44,10 @@
       "public/apos-frontend/*.js",
       "data/"
     ],
-    "ext": "json, js, html, scss, vue"
+    "ext": "js,json,html"
   },
   "dependencies": {
+    "@apostrophecms/blog": "^1.0.6",
     "@apostrophecms/seo": "^1.7.1",
     "@apostrophecms/sitemap": "^1.5.1",
     "@apostrophecms/vite": "^1.1.0",

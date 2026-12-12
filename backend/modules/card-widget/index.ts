@@ -23,15 +23,6 @@ const boxGaps: AposFieldChoice[] = scaleChoices({
   xl: '1.5rem'
 });
 
-const cardBorderColours: AposFieldChoice[] = colourChoices(
-  '[&>div>.card]:border',
-  {
-    includeContent: true,
-    includeDefault: false,
-    extraClasses: (name) => `[--cutout-border-colour:var(--color-${name})]`
-  }
-);
-
 // Property based so it can apply to inner card-content
 const boxGapStyle: AposStyleField = {
   type: 'select',
@@ -131,39 +122,6 @@ const cardStyles: AposStyleField = {
           { label: 'Full', value: '[&>div>.card]:image-full' },
           { label: 'Side', value: '[&>div>.card]:card-side' }
         ]
-      },
-      border: {
-        type: 'select',
-        label: 'Border',
-        class: true,
-        def: '[&>div>.card]:border [&>div>.card]:border-solid [&>.cutout]:cutout-border',
-        choices: [
-          { label: 'None', value: '' },
-          {
-            label: 'Solid',
-            value:
-              '[&>div>.card]:border [&>div>.card]:border-solid [&>.cutout]:cutout-border'
-          },
-          {
-            label: 'Dashed',
-            value:
-              '[&>div>.card]:border [&>div>.card]:border-dashed [&>.cutout]:cutout-border'
-          }
-        ]
-      },
-      borderColour: {
-        type: 'select',
-        label: 'Border colour',
-        class: true,
-        def: '[&>div>.card]:border-base-200 [--cutout-border-colour:var(--color-base-200)]',
-        choices: cardBorderColours
-      },
-      background: {
-        type: 'select',
-        label: 'Background',
-        def: '[&>div>.card]:bg-base-200',
-        class: true,
-        choices: colourChoices('[&>div>.card]:bg')
       },
       shadow: {
         type: 'select',

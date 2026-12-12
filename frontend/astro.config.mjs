@@ -42,6 +42,7 @@ export default defineConfig({
     },
     ssr: {
       noExternal: ["@apostrophecms/apostrophe-astro"],
+      external: ["@waline/client", "@waline/client/component"],
     },
     optimizeDeps: { exclude: ["maplibre-gl"] },
   },

@@ -1,4 +1,6 @@
 declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
+  import type { AposImageField } from "../utils/image";
+
   export interface AposPage {
     title?: string;
     type?: string;
@@ -12,6 +14,19 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
   export interface AposAreaData {
     _edit?: boolean;
     items?: Array<Record<string, unknown>>;
+    [key: string]: unknown;
+  }
+
+  export interface AposPiece {
+    _id?: string;
+    title?: string;
+    slug?: string;
+    type?: string;
+    _url?: string;
+    publishedAt?: string;
+    description?: string;
+    _image?: AposImageField;
+    main?: AposAreaData;
     [key: string]: unknown;
   }
 
@@ -94,7 +109,6 @@ declare module "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js" {
     locale?: string;
     i18n: AposLocale;
     localizations?: Array<AposLocale>;
-    piece?: Record<string, unknown>;
     user?: Record<string, unknown> | null;
     query?: Record<string, unknown>;
     redirect?: boolean;

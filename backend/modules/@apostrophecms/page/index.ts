@@ -18,12 +18,12 @@ export default {
   options: {
     types: [
       {
-        name: 'default-page',
-        label: 'Default'
-      },
-      {
         name: '@apostrophecms/home-page',
         label: 'Home'
+      },
+      {
+        name: '@apostrophecms/blog-page',
+        label: 'Blog'
       }
     ]
   },

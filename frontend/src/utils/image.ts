@@ -43,15 +43,17 @@ export interface ImageView {
   height?: number | string;
   objectPosition: string;
   aspectRatio?: string;
+  style?: string;
 }
 
 export interface ImageViewOptions {
+  src?: string;
+  srcset?: boolean;
   alt?: string | null;
   size?: string;
-  srcset?: boolean;
-  src?: string;
   aspectRatio?: boolean;
   fallbackPosition?: string;
+  class?: string;
 }
 
 export function getFirstImage(field?: AposImageField): AposImage | undefined {
@@ -80,6 +82,7 @@ export function getImageView(
     objectPosition: getFocalPoint(target, options.fallbackPosition),
     aspectRatio:
       options.aspectRatio && width && height ? `${width}/${height}` : undefined,
+    style: options.class,
   };
 }
 

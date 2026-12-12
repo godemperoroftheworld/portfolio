@@ -21,3 +21,4 @@ modules/**/index.js
 modules/**/lib/**/*.js
 lib/**/*.js
 types/**/*.js
+.tsbuildinfo

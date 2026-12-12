@@ -16,6 +16,8 @@ const attrs = stylesAttributes(widget, {
 <div {...attrs} set:html={content} />
 
 <style is:global>
+  @reference "../styles/main.css";
+
   .rich-text,
   .ProseMirror {
     h1 {
@@ -39,6 +41,10 @@ const attrs = stylesAttributes(widget, {
       &:hover {
         color: var(--color-primary);
       }
+    }
+
+    figure {
+      @apply skeleton cutout cutout-lg;
     }
   }
 

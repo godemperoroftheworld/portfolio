@@ -1,0 +1,33 @@
+---
+import AposArea from "@apostrophecms/apostrophe-astro/components/AposArea.astro";
+import type {
+  AposData,
+  AposPage,
+  AposPiece,
+} from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
+import "@waline/client/waline.css";
+import WalineWrapper from "@src/components/WalineWrapper.vue";
+
+interface Props {
+  aposData: AposData & {
+    page: AposPage;
+    piece: AposPiece;
+  };
+}
+
+const {
+  aposData: { piece },
+} = Astro.props;
+---
+
+<div class="flex flex-col gap-4 max-sm:p-4 sm:p-6 md:p-8">
+  <div class="text-center font-heading text-3xl text-primary">
+    {piece.title}
+  </div>
+  <div class="text-base-content [&_figure]:mx-auto [&_figure]:max-w-full [&_figure]:max-md:w-lg [&_figure]:md:w-xl">
+    <AposArea area={piece.main} />
+  </div>
+  <div>
+    <WalineWrapper client:visible path={Astro.url.pathname} />
+  </div>
+</div>

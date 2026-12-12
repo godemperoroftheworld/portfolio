@@ -55,7 +55,11 @@ const backendPages = new Set(
 );
 const frontendPages = objectKeys(read("frontend/src/templates/index.ts"));
 
-compare("Page types", backendPages, frontendPages);
+// Handle blog edge case
+const normalizedFrontendPages = new Set(
+  [...frontendPages].map((key) => key.replace(/:(?:index|show)$/, "")),
+);
+compare("Page types", backendPages, normalizedFrontendPages);
 // #endregion
 
 // #region Theme tokens
