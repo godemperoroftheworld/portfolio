@@ -45,6 +45,8 @@ export function useTimelineMap({
   }
 
   onMounted(async () => {
+    if (import.meta.env.SSR) return;
+
     const container = mapEl.value;
     if (!container || !import.meta.env.PUBLIC_MAPTILER_STYLE_URL) return;
 
