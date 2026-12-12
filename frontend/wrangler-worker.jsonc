@@ -1,0 +1,49 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "frontend",
+  "main": "./dist/server/entry.mjs",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["dist/server/**/*.js", "dist/server/**/*.mjs"],
+    },
+  ],
+  "build": {
+    "watch_dir": "./dist/server",
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client",
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+    },
+  ],
+  "images": {
+    "binding": "IMAGES",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+  "vars": {
+    "APOS_HOST": "https://cms.tenzin.me",
+    "PUBLIC_MAPTILER_STYLE_URL": "https://api.maptiler.com/maps/01a22604-6dd2-7229-bef0-0d2341bcd4e1/style.json?key=vgViv1Bnl1z128VfbGsg",
+    "PUBLIC_WALINE_SERVER_URL": "https://comments.tenzin.me",
+    "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGr1JV97eBKcd24l",
+  },
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "SESSION",
+      },
+    ],
+    "images": {
+      "binding": "IMAGES",
+    },
+  },
+}

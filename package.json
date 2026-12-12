@@ -14,7 +14,6 @@
     "dev": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend dev\" \"yarn workspace frontend dev\"",
     "build": "yarn build-frontend && yarn build-backend",
     "build-frontend": "yarn workspace frontend build",
-    "build-frontend:worker": "yarn workspace frontend build:worker",
     "build-frontend:static": "yarn workspace frontend build:static",
     "build-backend": "yarn workspace backend build",
     "migrate": "yarn workspace backend migrate",
