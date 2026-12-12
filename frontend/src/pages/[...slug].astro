@@ -9,9 +9,11 @@ import {
 } from "@apostrophecms/apostrophe-astro/helpers/server";
 
 export async function getStaticPaths() {
+  const aposExternalFrontKey = process.env.APOS_EXTERNAL_FRONT_KEY!;
+
   return getAllStaticPaths({
     aposHost: getAposHost(),
-    aposExternalFrontKey: import.meta.env.APOS_EXTERNAL_FRONT_KEY,
+    aposExternalFrontKey,
   });
 }
 

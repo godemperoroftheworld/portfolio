@@ -1,6 +1,5 @@
 interface ImportMetaEnv {
   readonly APOS_BUILD: string;
-  readonly APOS_EXTERNAL_FRONT_KEY: string;
   readonly PUBLIC_MAPTILER_STYLE_URL: string;
 }
 

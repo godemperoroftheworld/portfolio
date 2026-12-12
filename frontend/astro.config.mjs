@@ -34,6 +34,13 @@ export default defineConfig({
       : node({ mode: "standalone" }),
   vite: {
     plugins: [tailwindcss()],
+    environments: {
+      prerender: {
+        resolve: {
+          noExternal: ["cookie"],
+        },
+      },
+    },
     resolve: {
       alias: [
         { find: /^@src\//, replacement: `${srcDir}/` },
