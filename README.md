@@ -4,15 +4,13 @@ My personal, D&D character sheet portfolio!
 
 ## Stack
 
-- **Frontend:** Astro 7, TypeScript, Tailwind CSS 4, daisyUI.
+- **Frontend:** Astro 7, TypeScript, Tailwind CSS 4, daisyUI, Vue, MapLibre, and `@3d-dice/dice-box`
 - **Backend:** ApostropheCMS 4 with the official Astro bridge
-
-Some FE stuff also uses Vue, MapLibre, and @3d-dice/dice-box
 
 ## Requirements
 
-- Node.js `>=22.12.0` 
-- Yarn 4 through Corepack: `corepack enable`
+- Node.js `>=22.12.0`
+- Yarn 4 via Corepack: `corepack enable`
 
 ## Local development
 
@@ -23,14 +21,14 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Generate the secrets and put the **same** front key in both env files:
+Generate the secrets and use the same `APOS_EXTERNAL_FRONT_KEY` in both env files:
 
 ```bash
 openssl rand -base64 32   # APOS_EXTERNAL_FRONT_KEY
 openssl rand -hex 32      # APOS_SESSION_SECRET
 ```
 
-The timeline map needs a MapLibre style URL. Get a MapTiler key (or use another style) and set `PUBLIC_MAPTILER_STYLE_URL` in `frontend/.env`. Without it, the map is skipped and the rest of the timeline still works.
+Optionally set `PUBLIC_MAPTILER_STYLE_URL` in `frontend/.env` for the timeline map.
 
 Create the first admin user:
 
@@ -55,34 +53,33 @@ yarn dev
 | Variable | Purpose |
 | --- | --- |
 | `APOS_HOST` | Apostrophe backend URL. Defaults to `http://localhost:3000`. |
-| `APOS_EXTERNAL_FRONT_KEY` | Shared secret for the Astro ↔ Apostrophe connection. Must match the backend. |
-| `PUBLIC_MAPTILER_STYLE_URL` | MapLibre style URL for the timeline map. Optional. |
+| `APOS_EXTERNAL_FRONT_KEY` | Shared Astro ↔ Apostrophe secret. Must match the backend. |
+| `PUBLIC_MAPTILER_STYLE_URL` | Optional MapLibre style URL for the timeline map. |
+| `PUBLIC_WALINE_SERVER_URL` | Optional Waline comment server URL. |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Optional Turnstile site key for the comment form. |
 
 ### `backend/.env`
 
 | Variable | Purpose |
 | --- | --- |
-| `APOS_EXTERNAL_FRONT_KEY` | Shared secret for the Astro ↔ Apostrophe connection. Must match the frontend. |
+| `APOS_EXTERNAL_FRONT_KEY` | Shared Astro ↔ Apostrophe secret. Must match the frontend. |
 | `APOS_SESSION_SECRET` | Signs admin sessions. |
 | `APOS_DEV` | `1` for local development. |
-| `APOS_DEFAULT_DB_ADAPTER` | Database adapter. Defaults to `sqlite`. Ignored when `APOS_DB_URI` is set. |
-| `APOS_DB_URI` | Optional full database URI. Overrides the adapter, e.g. `mongodb://user:password@localhost:27017/portfolio`. Also supports `sqlite://` and `postgres://`. |
+| `APOS_DEFAULT_DB_ADAPTER` | Database adapter. Defaults to `sqlite`; ignored when `APOS_DB_URI` is set. |
+| `APOS_DB_URI` | Optional database URI, such as `mongodb://`, `sqlite://`, or `postgres://`. |
 | `APOS_BASE_URL` | Public URL of the Astro frontend. |
 | `APOS_STATIC_BASE_URL` | Public URL used for static builds. |
 
-Uploads use the local filesystem by default. Set `APOS_S3_ENDPOINT`, `APOS_S3_REGION`, `APOS_S3_BUCKET`, `APOS_S3_KEY`, and `APOS_S3_SECRET` to use S3-compatible storage; `APOS_S3_CDN_URL` is optional.
-
-Publishing can notify a deploy hook. Set `APOS_WEBHOOK_URL` and optionally `APOS_WEBHOOK_SECRET` and `APOS_WEBHOOK_THROTTLE_MS`.
+Uploads use the local filesystem by default. Set the `APOS_S3_*` variables to use S3-compatible storage.
 
 ## Scripts
 
 | Command | What it does |
 | --- | --- |
 | `yarn dev` | Runs the backend and Astro dev server together. |
-| `yarn build` | Builds the SSR frontend and backend assets. |
-| `yarn build-frontend` | Builds only the Astro frontend. |
+| `yarn build` | Builds the Cloudflare Worker frontend and backend assets. |
+| `yarn build-frontend` | Builds the Cloudflare Worker frontend. |
 | `yarn build-frontend:static` | Builds a static frontend. Requires a running backend at `APOS_HOST`. |
-| `yarn build-frontend:worker` | Builds the Cloudflare Worker frontend. |
 | `yarn build-backend` | Builds the Apostrophe backend. |
 | `yarn serve` | Serves the Node builds locally. |
 | `yarn serve-backend` | Serves only the backend. |
@@ -93,49 +90,29 @@ Publishing can notify a deploy hook. Set `APOS_WEBHOOK_URL` and optionally `APOS
 
 ## Project layout
 
-```
+```text
 portfolio/
-├── backend/          ApostropheCMS app, modules, widgets, and migrations
-│   ├── app.ts        Module and locale configuration
-│   ├── lib/          Shared field, style, and stats helpers
-│   └── modules/      Project widgets plus core module overrides
-├── frontend/         Astro site
-│   ├── src/
-│   │   ├── components/   Shared UI, theme, fonts, dice box, timeline map
-│   │   ├── layouts/      Apostrophe layout wrapper
-│   │   ├── pages/        Catch-all CMS route
-│   │   ├── templates/    Page type registry
-│   │   ├── widgets/      Widget registry and components
-│   │   └── styles/       Tailwind entry point and generated safelist
-│   └── public/           Static assets
-├── webhook/          Optional Cloudflare Worker for publish-triggered rebuilds
-└── scripts/          Contract and safelist generation
+├── backend/     ApostropheCMS app, modules, widgets, and migrations
+├── frontend/    Astro site
+├── webhook/     Optional Cloudflare Worker for publish-triggered rebuilds
+└── scripts/     Contract and safelist generation
 ```
-
-## Content and localization
-
-Pages and content are edited through the Apostrophe CMS admin interface.
-Theme and font are also configured there!
-
-
-To add a new widget, create the module in `backend/modules/`, register it in `backend/app.ts`, add the Astro component in `frontend/src/widgets/`, and register it in `frontend/src/widgets/index.ts`.
-
-Run `yarn safelist` after changing backend style choices, so tailwind can pick up those classes.
 
 ## Deployment
 
 ### Node SSR
 
 ```bash
-yarn build
+yarn build-backend
+APOS_BUILD= yarn workspace frontend astro build
 yarn serve
 ```
 
-BE listens on `3000` and FE on `4321` by default
+The backend runs on port `3000` and the frontend on `4321` by default.
 
 ### Static frontend
 
-The static build is the public, indexable site. Build and run the backend first:
+The static build is the public, indexable site. Start the backend first:
 
 ```bash
 yarn build-backend
@@ -148,21 +125,23 @@ Then build the frontend:
 yarn build-frontend:static
 ```
 
-Deploy `frontend/dist/` to any static host (like CloudFlare pages).
+Deploy `frontend/dist/` to any static host, such as Cloudflare Pages.
 
 ### Cloudflare Workers
 
-Worker builds are meant for the admin/editor frontend.
+Worker builds are for the admin/editor frontend.
 
 ```bash
-yarn build-frontend:worker
+yarn build-frontend
 cd frontend
 yarn deploy
 ```
 
+`yarn deploy` uses `frontend/wrangler-worker.jsonc`.
+
 ### Publish webhook
 
-After a publish, Apostrophe can call `APOS_WEBHOOK_URL`, which is usually a deploy hook that rebuilds the static frontend. The optional `webhook/` Worker is a small proxy for a Cloudflare deploy hook:
+After a publish, Apostrophe can call `APOS_WEBHOOK_URL`, usually a deploy hook that rebuilds the static frontend. The optional `webhook/` Worker proxies a Cloudflare deploy hook:
 
 ```bash
 cd webhook
@@ -170,10 +149,6 @@ cp .dev.vars.example .dev.vars
 # set CLOUDFLARE_HOOK
 yarn deploy
 ```
-
-## Commits
-
-Commits run lint-staged, regenerate the safelist, run contract checks, and type-check both workspaces. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## License
 
