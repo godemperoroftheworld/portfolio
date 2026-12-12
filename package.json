@@ -7,6 +7,7 @@
   "license": "MIT",
   "workspaces": [
     "backend",
+    "comments",
     "frontend",
     "webhook"
   ],
@@ -17,6 +18,8 @@
     "build-frontend:static": "yarn workspace frontend build:static",
     "build-backend": "yarn workspace backend build",
     "migrate": "yarn workspace backend migrate",
+    "dev-comments": "yarn workspace comments dev",
+    "deploy-comments": "yarn workspace comments deploy",
     "serve": "concurrently -k --names \"backend,frontend\" --prefix-colors \"blue,green\" \"yarn workspace backend serve\" \"yarn workspace frontend serve\"",
     "serve-backend": "yarn workspace backend serve",
     "check": "node scripts/check-contracts.mjs && node --experimental-strip-types scripts/generate-safelist.mjs --check",
@@ -31,6 +34,9 @@
     "concurrently": "^10.0.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1"
+  },
+  "resolutions": {
+    "@waline/core": "portal:./comments/vendor/waline-core"
   },
   "packageManager": "yarn@4.18.1",
   "engines": {

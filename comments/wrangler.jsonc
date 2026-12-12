@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-comments",
+  "main": "index.js",
+  "compatibility_date": "2026-09-30",
+  "preview_urls": false,
+  "workers_dev": false,
+  "vars": {
+    "AUTHOR_EMAIL": "pelletier@tenzin.live",
+    "GRAVATAR_STR": "https://www.gravatar.com/avatar/{{mail|md5}}?d=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwalkxcode%2Fdashboard-icons%2Fpng%2Fwizarr.png",
+    "SENDER_EMAIL": "blog@tenzin.live",
+    "SENDER_NAME": "Tenzin Pelletier",
+    "SERVER_URL": "https://comments.tenzin.me",
+    "SITE_URL": "https://www.tenzin.me",
+    "SECURE_DOMAINS": "tenzin.me,www.tenzin.me,comments.tenzin.me,tenzin.live,www.tenzin.live",
+    "COMMENT_AUDIT": "false",
+    "IPQPS": "20",
+  },
+  "routes": [
+    {
+      "pattern": "comments.tenzin.me",
+      "custom_domain": true,
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog",
+      "database_id": "0c33a8fa-a830-420c-9b52-24bcd461673f",
+      "migrations_dir": "../node_modules/@waline/worker/migrations",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+    },
+  },
+}

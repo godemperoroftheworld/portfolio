@@ -87,12 +87,15 @@ Uploads use the local filesystem by default. Set the `APOS_S3_*` variables to us
 | `yarn check` | Checks widget/page/theme contracts and the generated safelist. |
 | `yarn safelist` | Regenerates `frontend/src/styles/safelist.generated.txt`. |
 | `yarn migrate` | Runs Apostrophe database migrations. |
+| `yarn dev-comments` | Runs the Waline comments Worker locally. |
+| `yarn deploy-comments` | Migrates the remote D1 database and deploys the comments Worker. |
 
 ## Project layout
 
 ```text
 portfolio/
 ├── backend/     ApostropheCMS app, modules, widgets, and migrations
+├── comments/    Waline comment server on Cloudflare Workers (D1)
 ├── frontend/    Astro site
 ├── webhook/     Optional Cloudflare Worker for publish-triggered rebuilds
 └── scripts/     Contract and safelist generation
@@ -149,6 +152,19 @@ cp .dev.vars.example .dev.vars
 # set CLOUDFLARE_HOOK
 yarn deploy
 ```
+
+### Comments
+
+The `comments/` Worker serves Waline on `comments.tenzin.me` with a Cloudflare D1 database:
+
+```bash
+cp comments/.env.example comments/.env
+# set JWT_TOKEN
+yarn workspace comments db:migrate:local
+yarn dev-comments
+```
+
+Deploy with `yarn deploy-comments` (runs remote D1 migrations first). See `comments/README.md` for details.
 
 ## License
 
