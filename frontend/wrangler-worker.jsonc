@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
-  "name": "frontend",
+  "name": "portfolio-editor",
   "main": "./dist/server/entry.mjs",
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat"],
@@ -13,6 +13,7 @@
     }
   ],
   "build": {
+    "command": "APOS_HOST=https://cms.tenzin.me yarn build",
     "watch_dir": "./dist/server"
   },
   "assets": {
