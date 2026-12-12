@@ -1,8 +1,3 @@
-interface ImportMetaEnv {
-  readonly APOS_BUILD: string;
-  readonly PUBLIC_MAPTILER_STYLE_URL: string;
-}
-
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }

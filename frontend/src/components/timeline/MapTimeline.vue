@@ -140,6 +140,7 @@ import { useTimelineMap } from "./use-timeline-map";
 
 const props = defineProps<{
   events?: TimelineEvent[];
+  styleUrl?: string;
 }>();
 
 const mapEl = useTemplateRef<HTMLDivElement>("mapEl");
@@ -149,7 +150,12 @@ const events = computed(() => toLinked(props.events ?? []));
 const activeEvent = ref<LinkedEvent | null>(null);
 const isExpanded = ref(false);
 
-const { flyTo } = useTimelineMap({ mapEl, events, onSelect: selectEvent });
+const { flyTo } = useTimelineMap({
+  mapEl,
+  events,
+  styleUrl: props.styleUrl,
+  onSelect: selectEvent,
+});
 
 const { scrollTo, onWheel } = useTimelineCarousel({
   viewportEl: carouselEl,

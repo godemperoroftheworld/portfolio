@@ -6,12 +6,14 @@ import type { LinkedEvent } from "./types";
 interface UseTimelineMapOptions {
   mapEl: Readonly<Ref<HTMLDivElement | null>>;
   events: ComputedRef<LinkedEvent[]>;
+  styleUrl?: string;
   onSelect: (event: LinkedEvent) => void;
 }
 
 export function useTimelineMap({
   mapEl,
   events,
+  styleUrl,
   onSelect,
 }: UseTimelineMapOptions) {
   const map = shallowRef<MapLibreMap | null>(null);
@@ -48,7 +50,7 @@ export function useTimelineMap({
     if (import.meta.env.SSR) return;
 
     const container = mapEl.value;
-    if (!container || !import.meta.env.PUBLIC_MAPTILER_STYLE_URL) return;
+    if (!container || !styleUrl) return;
 
     const { AttributionControl, LngLatBounds, Map, Marker } =
       await import("maplibre-gl");
@@ -57,7 +59,7 @@ export function useTimelineMap({
 
     map.value = new Map({
       container,
-      style: import.meta.env.PUBLIC_MAPTILER_STYLE_URL,
+      style: styleUrl,
       center: [0, 0],
       zoom: 2,
       rollEnabled: false,

@@ -1,5 +1,6 @@
 ---
 import "maplibre-gl/dist/maplibre-gl.css";
+import { getSecret } from "astro:env/server";
 import {
   stylesAttributes,
   stylesElements,
@@ -27,6 +28,7 @@ interface Props {
 const { widget = {} } = Astro.props;
 
 const attrs = stylesAttributes(widget);
+const styleUrl = getSecret("PUBLIC_MAPTILER_STYLE_URL");
 
 const events = (widget.events ?? []).map((event) => ({
   id: event._id,
@@ -48,4 +50,4 @@ const events = (widget.events ?? []).map((event) => ({
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-<MapTimeline {...attrs} client:visible events={events} />
+<MapTimeline {...attrs} client:visible events={events} styleUrl={styleUrl} />

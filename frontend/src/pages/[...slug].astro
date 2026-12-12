@@ -1,6 +1,7 @@
 ---
 import aposPageFetch from "@apostrophecms/apostrophe-astro/lib/aposPageFetch.js";
 import AposTemplate from "@apostrophecms/apostrophe-astro/components/AposTemplate.astro";
+import { getSecret } from "astro:env/server";
 import Layout from "../layouts/Layout.astro";
 
 import {
@@ -9,11 +10,9 @@ import {
 } from "@apostrophecms/apostrophe-astro/helpers/server";
 
 export async function getStaticPaths() {
-  const aposExternalFrontKey = process.env.APOS_EXTERNAL_FRONT_KEY!;
-
   return getAllStaticPaths({
     aposHost: getAposHost(),
-    aposExternalFrontKey,
+    aposExternalFrontKey: getSecret("APOS_EXTERNAL_FRONT_KEY")!,
   });
 }
 
