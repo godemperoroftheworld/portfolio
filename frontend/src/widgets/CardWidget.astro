@@ -71,7 +71,7 @@ const Wrapper = linked ? "a" : "div";
   class:list={[
     "relative max-w-full",
     fullWidthMobile && "max-sm:w-full",
-    hover3d && "hover-3d grid grid-cols-3",
+    hover3d ? "hover-3d grid grid-cols-3" : "flex",
     widget.title && widget.titleType === "ribbon" && "mt-3",
     classes,
   ]}
@@ -83,15 +83,15 @@ const Wrapper = linked ? "a" : "div";
   )}
   <div
     class:list={[
-      "size-full",
-      cutout && "group/cutout cutout cutout-border cutout-border-primary",
+      cutout &&
+        "group/cutout flex max-w-full flex-1 cutout cutout-border cutout-border-primary",
       cutout && widget.cutoutSize,
       cutout && widget.cutoutType,
     ]}
   >
     <div
       class:list={[
-        "card size-full max-w-full",
+        "card flex max-w-full flex-1",
         !cutout && "border border-primary",
       ]}
     >
@@ -113,11 +113,11 @@ const Wrapper = linked ? "a" : "div";
         />
       )}
       {(hasContent || hasActions) && (
-        <div class="card-body flex min-w-0 bg-base-200 max-sm:text-sm">
+        <div class="card-body flex bg-base-200 max-sm:text-sm">
           {hasContent && (
             <div
               class:list={[
-                "card-content flex min-w-0 grow flex-col",
+                "card-content flex grow flex-col",
                 hasActions && "mb-auto",
               ]}
             >
