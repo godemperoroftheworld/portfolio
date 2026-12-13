@@ -27,6 +27,11 @@ export default {
         label: 'ID',
         help: 'Anchor ID for in-page navigation to this section.'
       },
+      fixedHeight: {
+        type: 'boolean',
+        label: 'Fixed height',
+        def: false
+      },
       content: {
         type: 'area',
         label: 'Content',

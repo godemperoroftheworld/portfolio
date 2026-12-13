@@ -25,6 +25,9 @@
 @utility content-height {
   min-height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
 }
+@utility content-fixed-height {
+  height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
+}
 
 /* Hover */
 @custom-variant hover-trigger {
