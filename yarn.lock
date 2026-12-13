@@ -9621,6 +9621,7 @@ __metadata:
     "@iconify-json/lucide": "npm:^1.2.152"
     "@iconify-json/simple-icons": "npm:^1.2.102"
     "@iconify/utils": "npm:^3.1.7"
+    "@iconify/vue": "npm:^5.0.5"
     "@tailwindcss/typography": "npm:^0.5.20"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@types/culori": "npm:^4"

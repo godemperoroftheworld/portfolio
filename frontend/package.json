@@ -33,6 +33,7 @@
     "@iconify-json/lucide": "^1.2.152",
     "@iconify-json/simple-icons": "^1.2.102",
     "@iconify/utils": "^3.1.7",
+    "@iconify/vue": "^5.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@waline/client": "patch:@waline/client@npm%3A3.16.3#~/.yarn/patches/@waline-client-npm-3.16.3-a40ce96426.patch",
     "astro": "^7.4.0",

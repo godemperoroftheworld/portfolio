@@ -20,8 +20,6 @@ export function useTimelineCarousel({
     options: {
       axis: "y",
       align: "center",
-      skipSnaps: false,
-      dragFree: false,
       duration: 18,
     },
     onSelect: (api) => {
