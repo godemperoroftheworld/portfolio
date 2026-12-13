@@ -4,7 +4,7 @@
   "private": true,
   "description": "A content-first starter built with Astro and ApostropheCMS.",
   "type": "module",
-  "license": "MIT",
+  "license": "AGPLv3",
   "workspaces": [
     "backend",
     "comments",

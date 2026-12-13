@@ -8,4 +8,6 @@ yarn db:migrate:local
 yarn dev
 ```
 
-Deploy with `yarn deploy` (runs remote D1 migrations first). After the first deploy, register the admin account at `/ui/`. See the root README for workspace-wide commands.
+Deploy with `yarn deploy`. 
+
+After the first deploy, register the admin account at `/ui/`.
