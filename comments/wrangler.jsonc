@@ -12,9 +12,9 @@
     "SENDER_NAME": "Tenzin Pelletier",
     "SERVER_URL": "https://comments.tenzin.me",
     "SITE_URL": "https://www.tenzin.me",
-    "SECURE_DOMAINS": "tenzin.me,www.tenzin.me,comments.tenzin.me,tenzin.live,www.tenzin.live",
+    "SECURE_DOMAINS": "tenzin.me,tenzin.live,/^([a-z0-9-]+\\.)*tenzin\\.(me|live)$/",
     "COMMENT_AUDIT": "false",
-    "IPQPS": "20",
+    "IPQPS": "20"
   },
   "routes": [
     {

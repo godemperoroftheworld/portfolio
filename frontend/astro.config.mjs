@@ -42,6 +42,7 @@ export default defineConfig({
       },
     },
     resolve: {
+      dedupe: ["vue"],
       alias: [
         { find: /^@src\//, replacement: `${srcDir}/` },
         { find: /^@root\//, replacement: `${rootDir}/` },
