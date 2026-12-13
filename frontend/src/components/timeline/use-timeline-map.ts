@@ -1,6 +1,7 @@
-import type { Map as MapLibreMap } from "maplibre-gl";
+import { setWorkerUrl, type Map as MapLibreMap } from "maplibre-gl";
 import type { ComputedRef, Ref } from "vue";
 import { h, onBeforeUnmount, onMounted, render, shallowRef } from "vue";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { LinkedEvent } from "./types";
 
 interface UseTimelineMapOptions {
@@ -48,6 +49,8 @@ export function useTimelineMap({
 
   onMounted(async () => {
     if (import.meta.env.SSR) return;
+
+    setWorkerUrl(workerUrl);
 
     const container = mapEl.value;
     if (!container || !styleUrl) return;
