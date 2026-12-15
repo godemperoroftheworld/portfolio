@@ -58,6 +58,10 @@
     scroll-snap-type: y proximity;
   }
 
+  html:has(body.no-scroll-snap) {
+    scroll-snap-type: none;
+  }
+
   main > div:last-child > * {
     scroll-snap-align: start;
   }
