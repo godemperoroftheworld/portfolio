@@ -15,18 +15,18 @@
 }
 
 @utility apos-height {
-  min-height: calc(100svh - var(--apos-height, 0px));
+  min-height: calc(100dvh - var(--apos-height, 0px));
 
   @media (width >= 48rem) {
-    height: calc(100svh - var(--apos-height, 0px));
+    height: calc(100dvh - var(--apos-height, 0px));
   }
 }
 
 @utility content-height {
-  min-height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
+  min-height: calc(100dvh - var(--header-height) - var(--apos-height, 0px));
 }
 @utility content-fixed-height {
-  height: calc(100svh - var(--header-height) - var(--apos-height, 0px));
+  height: calc(100dvh - var(--header-height) - var(--apos-height, 0px));
 }
 
 /* Hover */
