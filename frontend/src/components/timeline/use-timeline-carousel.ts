@@ -21,6 +21,7 @@ export function useTimelineCarousel({
       axis: "y",
       align: "center",
       duration: 18,
+      skipSnaps: true,
     },
     onSelect: (api) => {
       const event = events.value[api.selectedScrollSnap()];
