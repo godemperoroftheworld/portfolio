@@ -59,7 +59,7 @@ const title = siteTitle || "Astro CMS Quickstart";
     </a>
   </div>
 
-  <div class="navbar-center max-md:hidden">
+  <div class="navbar-center max-lg:hidden">
     <ul class="menu menu-horizontal gap-2 menu-lg">
       {links.map((link) => (
         <NavbarItem link={link} />
@@ -68,7 +68,7 @@ const title = siteTitle || "Astro CMS Quickstart";
   </div>
 
   <div class="navbar-end">
-    <div class="group md:hidden">
+    <div class="group lg:hidden">
       <button
         type="button"
         id="mobile-menu"
@@ -122,13 +122,13 @@ const title = siteTitle || "Astro CMS Quickstart";
     {socials.length > 0 && (
       <SocialIcons
         socials={socials}
-        class="gap-2 max-md:hidden"
+        class="gap-2 max-xl:hidden"
         label="Social media"
       />
     )}
     {localizations.length > 1 && (
       <LangPicker
-        class="ml-4 select-sm max-md:hidden"
+        class="ml-4 select-sm max-lg:hidden"
         i18n={i18n}
         localizations={localizations}
       />
