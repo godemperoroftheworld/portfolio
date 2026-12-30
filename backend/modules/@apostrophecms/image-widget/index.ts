@@ -10,6 +10,14 @@ export default {
   options: {
     stylesWrapper: false
   },
+  fields: {
+    add: {
+      lazy: {
+        type: 'boolean',
+        def: true
+      }
+    }
+  },
   styles: {
     add: {
       margin: marginStyles,
