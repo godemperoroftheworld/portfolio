@@ -12,6 +12,10 @@
     {
       "pattern": "www.tenzin.me",
       "custom_domain": true
+    },
+    {
+      "pattern": "tenzin.me",
+      "custom_domain": true
     }
   ],
   "observability": {
