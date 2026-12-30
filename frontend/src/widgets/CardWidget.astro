@@ -22,6 +22,7 @@ interface Props {
     };
     title?: string;
     _image?: AposImageField;
+    imageLazy?: boolean;
     content?: { items?: unknown[]; _edit?: boolean };
     actions?: { items?: unknown[]; _edit?: boolean };
     hover3d?: boolean;
@@ -46,6 +47,7 @@ const classes = attrsClass.split(/\s+/).filter(Boolean);
 
 const hasContent = Boolean(widget.content?.items?.length);
 const hasActions = Boolean(widget.actions?.items?.length);
+const imageLazy = widget.imageLazy !== false;
 
 const hover3d = Boolean(widget.hover3d);
 const cutout = Boolean(widget.cutout);
@@ -110,6 +112,8 @@ const Wrapper = linked ? "a" : "div";
               : "h-full [&_img]:h-full [&_img]:object-cover",
           ]}
           sizes={imageData.srcset ? "auto" : undefined}
+          fetchpriority={imageLazy ? "auto" : "high"}
+          loading={imageLazy ? "lazy" : "eager"}
         />
       )}
       {(hasContent || hasActions) && (
@@ -189,10 +193,7 @@ const Wrapper = linked ? "a" : "div";
     }
 
     /* Prose patching */
-    .text-sm .ProseMirror {
-      @apply prose-sm;
-    }
-    .text-base .ProseMirror {
+    :is(.text-sm, .text-base) .ProseMirror {
       @apply prose-sm;
     }
     .text-lg .ProseMirror {

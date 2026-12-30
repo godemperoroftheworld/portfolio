@@ -5,8 +5,28 @@ import {
   stylesElements,
 } from "@apostrophecms/apostrophe-astro/helpers/universal";
 import Figure from "../components/Figure.astro";
-import { getFirstImage, getImageView } from "../utils/image";
+import {
+  type AposImageField,
+  getFirstImage,
+  getImageView,
+} from "../utils/image";
 
+interface Widget {
+  _image?: AposImageField;
+  linkHref?: string;
+  linkHrefTitle?: string;
+  linkTarget?: string;
+  caption?: string;
+  linkTo: string;
+  linkTitle?: string;
+  target?: string;
+  lazy?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [prop: string]: any;
+}
+interface Props {
+  widget: Widget;
+}
 interface Link {
   url: string;
   title?: string;
@@ -14,7 +34,8 @@ interface Link {
   rel?: string | null;
 }
 
-const { widget = {} } = Astro.props;
+const { widget } = Astro.props;
+const lazy = widget.lazy !== false;
 const imageObj = getFirstImage(widget?._image);
 
 const view = imageObj
@@ -28,7 +49,7 @@ const imageAttrs = stylesAttributes(widget, {
 }) as { class?: string; style?: string };
 
 let link: Link | undefined = {
-  url: widget.linkHref,
+  url: widget.linkHref!,
   title: widget.linkHrefTitle || widget.caption,
   target: widget.linkTarget,
   rel: null,
@@ -60,4 +81,12 @@ switch (widget.linkTo) {
 ---
 
 <Fragment set:html={stylesElements(widget)} is:inline />
-{image && <Figure image={image} link={link} caption={widget.caption} />}
+{image && (
+  <Figure
+    image={image}
+    link={link}
+    caption={widget.caption}
+    fetchpriority={lazy ? "auto" : "high"}
+    loading={lazy ? "lazy" : "eager"}
+  />
+)}

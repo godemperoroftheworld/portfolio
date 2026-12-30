@@ -169,6 +169,11 @@ export default {
         withType: '@apostrophecms/image',
         max: 1
       },
+      imageLazy: {
+        type: 'boolean',
+        label: 'Lazy Image',
+        def: true
+      },
       content: {
         type: 'area',
         label: 'Content',
@@ -237,7 +242,7 @@ export default {
     group: {
       content: {
         label: 'Content',
-        fields: ['title', '_image', 'content', 'actions']
+        fields: ['title', '_image', 'imageLazy', 'content', 'actions']
       },
       variant: {
         label: 'Variant',

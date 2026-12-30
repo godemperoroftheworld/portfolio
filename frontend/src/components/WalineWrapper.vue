@@ -6,19 +6,21 @@ import {
   onMounted,
   ref,
 } from "vue";
+import walineCssUrl from "@waline/client/waline.css?url";
+import { loadStyle } from "@src/utils/load-style";
 
 interface Props {
   path: string;
 }
 const { path } = defineProps<Props>();
 
-const Waline = defineAsyncComponent<DefineComponent<WalineProps>>(() => {
+const Waline = defineAsyncComponent<DefineComponent<WalineProps>>(async () => {
   if (import.meta.env.SSR) {
-    return Promise.resolve({} as DefineComponent<WalineProps>);
+    return {} as DefineComponent<WalineProps>;
   }
-  return import("@waline/client/component").then(
-    (m) => m.Waline as unknown as DefineComponent<WalineProps>,
-  );
+  await loadStyle(walineCssUrl);
+  return (await import("@waline/client/component"))
+    .Waline as unknown as DefineComponent<WalineProps>;
 });
 
 const SERVER_URL = import.meta.env.PUBLIC_WALINE_SERVER_URL;
@@ -41,10 +43,6 @@ onMounted(() => (mounted.value = true));
     />
   </div>
 </template>
-
-<style>
-@import "@waline/client/style";
-</style>
 
 <style scoped>
 .waline {

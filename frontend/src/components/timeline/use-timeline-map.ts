@@ -1,7 +1,9 @@
-import { setWorkerUrl, type Map as MapLibreMap } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import type { ComputedRef, Ref } from "vue";
 import { h, onBeforeUnmount, onMounted, render, shallowRef } from "vue";
+import maplibreCssUrl from "maplibre-gl/dist/maplibre-gl.css?url";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import { loadStyle } from "@src/utils/load-style";
 import type { LinkedEvent } from "./types";
 
 interface UseTimelineMapOptions {
@@ -50,13 +52,13 @@ export function useTimelineMap({
   onMounted(async () => {
     if (import.meta.env.SSR) return;
 
-    setWorkerUrl(workerUrl);
-
     const container = mapEl.value;
     if (!container || !styleUrl) return;
 
-    const { AttributionControl, LngLatBounds, Map, Marker } =
+    await loadStyle(maplibreCssUrl);
+    const { AttributionControl, LngLatBounds, Map, Marker, setWorkerUrl } =
       await import("maplibre-gl");
+    setWorkerUrl(workerUrl);
 
     if (!container.isConnected) return;
 
